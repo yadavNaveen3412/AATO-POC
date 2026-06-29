@@ -1,0 +1,41 @@
+services:
+  app:
+    build:
+      context: ./backend
+    container_name: aato_poc_app
+    user: "${DOCKER_UID}:${DOCKER_GID}"
+    stdin_open: true
+    tty: true
+    environment:
+      HOME: /tmp
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./backend:/var/www
+    depends_on:
+      - db
+  frontend:
+    build:
+      context: ./frontend
+    container_name: aato_poc_frontend
+    ports:
+      - "5173:5173"
+    volumes:
+      - ./frontend:/app
+      - /app/node_modules # Anonymous volume to protect container node_modules
+  db:
+    image: mariadb:latest
+    container_name: aato_poc_db
+    restart: always
+    environment:
+      MARIADB_ROOT_PASSWORD: argusadmin
+      MARIADB_DATABASE: aatopoc
+      MARIADB_USER: aato_user
+      MARIADB_PASSWORD: secure_password
+    ports:
+      - "3306:3306"
+    volumes:
+      - aatopoc_mariadb_data:/var/lib/mysql
+
+volumes:
+  aatopoc_mariadb_data:
