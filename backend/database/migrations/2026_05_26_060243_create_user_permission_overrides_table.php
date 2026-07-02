@@ -37,12 +37,7 @@ return new class extends Migration {
 
             // Prevent duplicate override entries
             $table->unique(
-                [
-                    'user_id',
-                    'permission_id',
-                    'effect',
-                    'scope'
-                ],
+                ['user_id', 'permission_id'],
                 'user_perm_override_unique'
             );
         });
