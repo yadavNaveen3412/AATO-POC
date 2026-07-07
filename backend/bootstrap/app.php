@@ -18,6 +18,7 @@ return Application::configure(basePath: dirname(__DIR__))
             'permission' => \App\Http\Middleware\PermissionMiddleware::class,
             'admin' => \App\Http\Middleware\AdminMiddleware::class,
             'workflow' => \App\Http\Middleware\WorkflowMiddleware::class,
+            'audit.user' => \App\Http\Middleware\SetAuditUserContext::class,
         ]);
     })
     ->withExceptions(function (Exceptions $exceptions): void {

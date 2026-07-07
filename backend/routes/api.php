@@ -26,7 +26,7 @@ Route::post('/login', [AuthController::class, 'login']);
 | Authenticated Routes
 |--------------------------------------------------------------------------
 */
-Route::middleware('auth:sanctum')->group(function () {
+Route::middleware(['auth:sanctum', 'audit.user'])->group(function () {
 
     /*
     |--------------------------------------------------------------------------
