@@ -4,6 +4,7 @@ import { useDisclosure } from '@mantine/hooks'
 import { IconPlus, IconBook } from '@tabler/icons-react'
 import CourseList from './CourseList'
 import CourseModal from './CourseModal'
+import AuditToggle from '../../components/AuditToggle'
 
 // In real app: const canCreate = usePermission('courses.create')
 // const canEdit   = usePermission('courses.edit')
@@ -11,6 +12,9 @@ import CourseModal from './CourseModal'
 const canCreate = true
 const canEdit   = true
 const canDelete = true
+
+// Tables audited for the Courses page
+const AUDIT_TABLES = ['courses']
 
 export default function CoursesPage() {
   const [createOpen, { open: openCreate, close: closeCreate }] = useDisclosure(false)
@@ -43,23 +47,27 @@ export default function CoursesPage() {
           </p>
         </div>
 
-        {canCreate && (
-          <Button
-            leftSection={<IconPlus size={14} />}
-            size="sm"
-            onClick={openCreate}
-            styles={{
-              root: {
-                background: 'var(--accent-blue)',
-                fontSize: '0.82rem',
-                fontWeight: 600,
-                height: 36,
-              },
-            }}
-          >
-            Create Course
-          </Button>
-        )}
+        <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+          <AuditToggle tables={AUDIT_TABLES} label="Courses Audit Trail" />
+
+          {canCreate && (
+            <Button
+              leftSection={<IconPlus size={14} />}
+              size="sm"
+              onClick={openCreate}
+              styles={{
+                root: {
+                  background: 'var(--accent-blue)',
+                  fontSize: '0.82rem',
+                  fontWeight: 600,
+                  height: 36,
+                },
+              }}
+            >
+              Create Course
+            </Button>
+          )}
+        </div>
       </div>
 
       <CourseList

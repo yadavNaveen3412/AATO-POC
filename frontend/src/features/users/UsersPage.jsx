@@ -4,6 +4,10 @@ import { useDisclosure } from '@mantine/hooks'
 import { IconPlus, IconUsers } from '@tabler/icons-react'
 import UserList from './UserList'
 import CreateUserModal from './CreateUserModal'
+import AuditToggle from '../../components/AuditToggle'
+
+// Tables audited together for the Users page
+const AUDIT_TABLES = ['users', 'user_roles']
 
 export default function UsersPage() {
   const [createOpen, { open: openCreate, close: closeCreate }] = useDisclosure(false)
@@ -39,21 +43,25 @@ export default function UsersPage() {
           </p>
         </div>
 
-        <Button
-          leftSection={<IconPlus size={14} />}
-          size="sm"
-          onClick={openCreate}
-          styles={{
-            root: {
-              background: 'var(--accent-blue)',
-              fontSize: '0.82rem',
-              fontWeight: 600,
-              height: 36,
-            },
-          }}
-        >
-          Create User
-        </Button>
+        <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+          <AuditToggle tables={AUDIT_TABLES} label="Users Audit Trail" />
+
+          <Button
+            leftSection={<IconPlus size={14} />}
+            size="sm"
+            onClick={openCreate}
+            styles={{
+              root: {
+                background: 'var(--accent-blue)',
+                fontSize: '0.82rem',
+                fontWeight: 600,
+                height: 36,
+              },
+            }}
+          >
+            Create User
+          </Button>
+        </div>
       </div>
 
       {/* User list */}

@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\AuditController;
 use App\Http\Controllers\CourseController;
 use App\Http\Controllers\ExamController;
 use App\Services\PermissionResolverService;
@@ -73,6 +74,11 @@ Route::middleware(['auth:sanctum', 'audit.user'])->group(function () {
         Route::get('/permissions', fn() => response()->json(Permission::all())); //list all permissions
 
         Route::get('/workflows', fn() => response()->json(Workflow::with('stages.roles')->get())); //list workflows with stages and assigned roles
+
+
+        // _____________ Audit Controls ______________________________________
+        Route::get('/audit/status', [AuditController::class, 'status']);    // GET  /audit/status?tables[]=users
+        Route::post('/audit/toggle', [AuditController::class, 'toggle']);   // POST /audit/toggle  { tables, enabled }
     });
 
 
