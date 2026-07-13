@@ -73,6 +73,10 @@ BEGIN
 
             '`app_username` VARCHAR(255) NULL,',
 
+            '`client_ip` VARCHAR(45) NULL,',
+
+            '`user_agent` TEXT NULL,',
+
             '`old_row_data` JSON NULL,',
 
             '`new_row_data` JSON NULL,',

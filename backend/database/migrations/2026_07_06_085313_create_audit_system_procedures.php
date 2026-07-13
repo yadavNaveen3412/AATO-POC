@@ -50,6 +50,10 @@ return new class extends Migration {
         );
 
         DB::unprepared(
+            require database_path('audit/procedures/drop_audit_triggers.php')
+        );
+
+        DB::unprepared(
             require database_path('audit/procedures/sync_audit_system.php')
         );
 
@@ -107,6 +111,7 @@ return new class extends Migration {
         DB::unprepared('DROP PROCEDURE IF EXISTS prepare_for_audit');
         DB::unprepared('DROP PROCEDURE IF EXISTS verify_audit_infrastructure');
         DB::unprepared('DROP PROCEDURE IF EXISTS sync_audit_system');
+        DB::unprepared('DROP PROCEDURE IF EXISTS drop_audit_triggers');
         DB::unprepared('DROP PROCEDURE IF EXISTS create_audit_triggers');
         DB::unprepared('DROP PROCEDURE IF EXISTS create_audit_table');
 

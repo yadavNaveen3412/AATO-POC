@@ -102,14 +102,6 @@ AFTER INSERT ON `', v_table_name, '`
 FOR EACH ROW
 BEGIN
 
-    IF EXISTS (
-        SELECT 1
-        FROM audit_controls
-        WHERE table_name = ''', v_table_name, '''
-          AND audit_enabled = TRUE
-          AND audit_status = ''READY''
-    ) THEN
-
         INSERT INTO `audit_', v_table_name, '` (
 
             ', REPLACE(v_identity_columns_new, 'NEW.', ''), ',
@@ -119,6 +111,8 @@ BEGIN
             db_user,
             app_user_id,
             app_username,
+            client_ip,
+            user_agent,
             old_row_data,
             new_row_data,
             changed_columns
@@ -134,13 +128,13 @@ BEGIN
             USER(),
             @audit_user_id,
             @audit_username,
+            @audit_ip,
+            @audit_user_agent,
             NULL,
             JSON_OBJECT(', v_json_new, '),
             NULL
 
         );
-
-    END IF;
 
 END'
 
@@ -162,15 +156,6 @@ END'
 AFTER UPDATE ON `', v_table_name, '`
 FOR EACH ROW
 BEGIN
-
-    IF EXISTS (
-        SELECT 1
-        FROM audit_controls
-        WHERE table_name = ''', v_table_name, '''
-          AND audit_enabled = TRUE
-          AND audit_status = ''READY''
-    ) THEN
-
         INSERT INTO `audit_', v_table_name, '` (
 
             ', REPLACE(v_identity_columns_new, 'NEW.', ''), ',
@@ -180,6 +165,8 @@ BEGIN
             db_user,
             app_user_id,
             app_username,
+            client_ip,
+            user_agent,
             old_row_data,
             new_row_data,
             changed_columns
@@ -195,13 +182,13 @@ BEGIN
             USER(),
             @audit_user_id,
             @audit_username,
+            @audit_ip,
+            @audit_user_agent,
             JSON_OBJECT(', v_json_old, '),
             JSON_OBJECT(', v_json_new, '),
             ', v_changed_columns, '
 
         );
-
-    END IF;
 
 END'
 
@@ -224,14 +211,6 @@ AFTER DELETE ON `', v_table_name, '`
 FOR EACH ROW
 BEGIN
 
-    IF EXISTS (
-        SELECT 1
-        FROM audit_controls
-        WHERE table_name = ''', v_table_name, '''
-          AND audit_enabled = TRUE
-          AND audit_status = ''READY''
-    ) THEN
-
         INSERT INTO `audit_', v_table_name, '` (
 
             ', REPLACE(v_identity_columns_old, 'OLD.', ''), ',
@@ -241,6 +220,8 @@ BEGIN
             db_user,
             app_user_id,
             app_username,
+            client_ip,
+            user_agent,
             old_row_data,
             new_row_data,
             changed_columns
@@ -256,13 +237,13 @@ BEGIN
             USER(),
             @audit_user_id,
             @audit_username,
+            @audit_ip,
+            @audit_user_agent,
             JSON_OBJECT(', v_json_old, '),
             NULL,
             NULL
 
         );
-
-    END IF;
 
 END'
 

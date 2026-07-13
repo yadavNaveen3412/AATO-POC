@@ -18,9 +18,17 @@ class SetAuditUserContext
 
             DB::statement("SET @audit_user_id = ?", [$user->id]);
             DB::statement("SET @audit_username = ?", [$user->name]);
+            DB::statement("SET @audit_ip = ?", [
+                $request->ip()
+            ]);
+            DB::statement("SET @audit_user_agent = ?", [
+                $request->userAgent()
+            ]);
         } else {
             DB::statement("SET @audit_user_id = NULL");
             DB::statement("SET @audit_username = NULL");
+            DB::statement("SET @audit_ip = NULL");
+            DB::statement("SET @audit_user_agent = NULL");
         }
 
         return $next($request);

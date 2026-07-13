@@ -36,7 +36,14 @@ services:
       - "3306:3306"
     volumes:
       - aatopoc_mariadb_data:/var/lib/mysql
-    command: --event-scheduler=ON
+      - ./logs:/var/log/mysql # 1. Bind-mount a host folder for logs
+    # 2. Tell MariaDB where to put the audit file using a startup flag
+    command: >
+      --event-scheduler=ON 
+      --server-audit-file-path=/var/log/mysql/mariadb-audit.log
+      --server-audit-logging=ON
+      --server-audit-events=QUERY,TABLE
+      --server-audit-excl-users=event_scheduler,root
 
 volumes:
   aatopoc_mariadb_data:
