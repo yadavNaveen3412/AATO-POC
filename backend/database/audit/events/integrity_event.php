@@ -11,11 +11,12 @@ BEGIN
     DECLARE done INT DEFAULT FALSE;
 
     DECLARE v_table_name VARCHAR(64);
+    DECLARE v_audit_enabled BOOLEAN;
+    DECLARE v_audit_status VARCHAR(20);
 
     DECLARE cur CURSOR FOR
         SELECT table_name
-        FROM audit_controls
-        WHERE audit_enabled = TRUE;
+        FROM audit_controls;
 
     DECLARE CONTINUE HANDLER FOR NOT FOUND
         SET done = TRUE;
@@ -32,14 +33,26 @@ BEGIN
 
         CALL verify_audit_infrastructure(v_table_name);
 
-        IF EXISTS (
-            SELECT 1
-            FROM audit_controls
-            WHERE table_name = v_table_name
-              AND audit_status <> 'READY'
-        ) THEN
+        SELECT
+            audit_enabled,
+            audit_status
+        INTO
+            v_audit_enabled,
+            v_audit_status
+        FROM audit_controls
+        WHERE table_name = v_table_name;
 
-            CALL prepare_for_audit(v_table_name);
+        IF v_audit_status <> 'READY' THEN
+
+            IF v_audit_enabled THEN
+
+                CALL prepare_for_audit(v_table_name);
+
+            ELSE
+
+                CALL drop_audit_triggers(v_table_name);
+
+            END IF;
 
         END IF;
 

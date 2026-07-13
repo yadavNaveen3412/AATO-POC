@@ -51,25 +51,6 @@ proc: BEGIN
     FROM audit_controls
     WHERE table_name = p_table_name;
 
-    /*
-    ------------------------------------------------------------
-    Skip verification if auditing is disabled
-    ------------------------------------------------------------
-    */
-
-    IF NOT v_audit_enabled THEN
-
-        UPDATE audit_controls
-        SET
-            audit_status = 'UNREADY',
-            audit_table_created = FALSE,
-            triggers_created = FALSE,
-            last_integrity_check = NOW()
-        WHERE table_name = p_table_name;
-
-        LEAVE proc;
-
-    END IF;
 
     /*
     ------------------------------------------------------------
@@ -156,23 +137,65 @@ proc: BEGIN
     UPDATE audit_controls
     SET
         audit_table_created = v_audit_table_exists,
+
         triggers_created = (
             v_insert_trigger_exists
             AND v_update_trigger_exists
             AND v_delete_trigger_exists
         ),
+
         number_of_columns = v_number_of_columns,
+
         audit_status = CASE
+
+            /*
+            --------------------------------------------------------
+            Auditing Enabled
+            Expect:
+                Audit Table
+                All 3 Triggers
+                Matching Schema
+            --------------------------------------------------------
+            */
+
             WHEN
-                v_audit_table_exists
+                v_audit_enabled = TRUE
+                AND v_audit_table_exists
                 AND v_insert_trigger_exists
                 AND v_update_trigger_exists
                 AND v_delete_trigger_exists
                 AND v_current_hash = v_stored_hash
             THEN 'READY'
+
+            /*
+            --------------------------------------------------------
+            Auditing Disabled
+            Expect:
+                Audit Table
+                NO Triggers
+            --------------------------------------------------------
+            */
+
+            WHEN
+                v_audit_enabled = FALSE
+                AND v_audit_table_exists
+                AND NOT v_insert_trigger_exists
+                AND NOT v_update_trigger_exists
+                AND NOT v_delete_trigger_exists
+            THEN 'READY'
+
+            /*
+            --------------------------------------------------------
+            Everything else is inconsistent
+            --------------------------------------------------------
+            */
+
             ELSE 'UNREADY'
+
         END,
+
         last_integrity_check = NOW()
+
     WHERE table_name = p_table_name;
 
 END proc;
