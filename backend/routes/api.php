@@ -1,8 +1,10 @@
 <?php
 
 use App\Http\Controllers\AuditController;
+use App\Http\Controllers\ChatController;
 use App\Http\Controllers\CourseController;
 use App\Http\Controllers\ExamController;
+use App\Http\Controllers\SlackOAuthController;
 use App\Services\PermissionResolverService;
 use Illuminate\Support\Facades\Route;
 
@@ -145,4 +147,32 @@ Route::middleware(['auth:sanctum', 'audit.user'])->group(function () {
     Route::post('/attendance-signoff/{learner}/instructor-sign', fn($learner) => response()->json(['message' => "Attendance signed for learner {$learner}"]))->middleware(['auth:sanctum', 'workflow:attendance-signoff,instructor-sign']);
     Route::post('/certificate-issuance/{learner}/quality-review', fn($learner) => response()->json(['message' => "Certificate reviewed for learner {$learner}"]))->middleware(['auth:sanctum', 'workflow:certificate-issuance,quality-review']);
 
+    /*--------------------------------------------------------------------------
+    | Slack Auth Routes
+    |-------------------------------------------------------------------------*/
+
+    Route::get('/slack/connect', [SlackOAuthController::class, 'connect']);
+    Route::get('/slack/status', [SlackOAuthController::class, 'status']);
+    Route::get('/slack/auth-test', [SlackOAuthController::class, 'authTest']);
+
+    /*
+    |--------------------------------------------------------------------------
+    | Slack Messaging
+    |--------------------------------------------------------------------------
+    */
+
+    Route::post('/chat/private', [ChatController::class, 'sendPrivateMessage']);
+
+    Route::get('/chat/channels', [ChatController::class, 'channels']);
+
+    Route::post('/chat/channels', [ChatController::class, 'createChannel']);
+
+    Route::post('/chat/channels/{channel}/members', [ChatController::class, 'inviteMembers']);
+
+    Route::post('/chat/channels/{channel}/messages', [ChatController::class, 'sendChannelMessage']);
+
+    Route::get('/chat/channels/{channel}/messages', [ChatController::class, 'channelMessages']);
+
 });
+
+Route::get('/slack/callback', [SlackOAuthController::class, 'callback']);

@@ -121,7 +121,7 @@ return new class extends Migration {
         |--------------------------------------------------------------------------
         */
 
-        DB::unprepared('DROP FUNCTION IF EXISTS get_changed_columns_expression');
+        DB::unprepared('DROP FUNCTION IF EXISTS get_changed_columns_details');
         DB::unprepared('DROP FUNCTION IF EXISTS get_json_object_columns');
         DB::unprepared('DROP FUNCTION IF EXISTS get_identity_column_names');
         DB::unprepared('DROP FUNCTION IF EXISTS get_identity_columns');

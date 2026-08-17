@@ -69,4 +69,9 @@ class User extends Authenticatable
             ->where('key', $roleKey)
             ->exists();
     }
+
+    public function slackAccount()
+    {
+        return $this->hasOne(UserSlackAccount::class);
+    }
 }

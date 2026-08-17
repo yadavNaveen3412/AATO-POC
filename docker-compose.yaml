@@ -32,6 +32,7 @@ services:
       MARIADB_DATABASE: aatopoc
       MARIADB_USER: aato_user
       MARIADB_PASSWORD: secure_password
+      TZ: Asia/Kolkata
     ports:
       - "3306:3306"
     volumes:

@@ -6,20 +6,42 @@ import {
   Stack,
   Badge,
   ThemeIcon,
+  Button,
+  Alert,
 } from "@mantine/core";
 import {
   ShieldCheck,
   Users,
-  BookOpen,
-  ClipboardList,
   GitBranch,
   Key,
+  AlertCircle,
 } from "lucide-react";
+import { useState, useEffect } from "react";
+import { useNavigate, useLocation } from "react-router-dom";
 import { useAuth } from "../../hooks/useAuth";
 import { usePermission } from "../../hooks/usePermission";
 import { useRoles } from "../../hooks/useRoles";
 import { useUsers } from "../../hooks/useUsers";
 import { getRoleBadgeColor } from "../../utils/role.utils";
+import SlackService from "../../services/slack.service";
+
+// Slack brand SVG icon
+function SlackIcon({ size = 18 }) {
+  return (
+    <svg
+      width={size}
+      height={size}
+      viewBox="0 0 24 24"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+    >
+      <path
+        d="M5.042 15.165a2.528 2.528 0 0 1-2.52 2.523A2.528 2.528 0 0 1 0 15.165a2.527 2.527 0 0 1 2.522-2.52h2.52v2.52zM6.313 15.165a2.527 2.527 0 0 1 2.521-2.52 2.527 2.527 0 0 1 2.521 2.52v6.313A2.528 2.528 0 0 1 8.834 24a2.528 2.528 0 0 1-2.521-2.522v-6.313zM8.834 5.042a2.528 2.528 0 0 1-2.521-2.52A2.528 2.528 0 0 1 8.834 0a2.528 2.528 0 0 1 2.521 2.522v2.52H8.834zM8.834 6.313a2.528 2.528 0 0 1 2.521 2.521 2.528 2.528 0 0 1-2.521 2.521H2.522A2.528 2.528 0 0 1 0 8.834a2.528 2.528 0 0 1 2.522-2.521h6.312zM18.956 8.834a2.528 2.528 0 0 1 2.522-2.521A2.528 2.528 0 0 1 24 8.834a2.528 2.528 0 0 1-2.522 2.521h-2.522V8.834zM17.688 8.834a2.528 2.528 0 0 1-2.523 2.521 2.527 2.527 0 0 1-2.52-2.521V2.522A2.527 2.527 0 0 1 15.165 0a2.528 2.528 0 0 1 2.523 2.522v6.312zM15.165 18.956a2.528 2.528 0 0 1 2.523 2.522A2.528 2.528 0 0 1 15.165 24a2.527 2.527 0 0 1-2.52-2.522v-2.522h2.52zM15.165 17.688a2.527 2.527 0 0 1-2.52-2.523 2.526 2.526 0 0 1 2.52-2.52h6.313A2.527 2.527 0 0 1 24 15.165a2.528 2.528 0 0 1-2.522 2.523h-6.313z"
+        fill="currentColor"
+      />
+    </svg>
+  );
+}
 
 function StatCard({ icon, label, value, color = "blue" }) {
   return (
@@ -58,6 +80,58 @@ export default function DashboardPage() {
   const { data: users } = useUsers();
 
   const userRoles = user?.roles ?? [];
+
+  const navigate = useNavigate();
+  const location = useLocation();
+
+  // Slack connection state
+  const [slackLoading, setSlackLoading] = useState(false);
+  const [slackError, setSlackError]   = useState(null);
+  const [slackSuccess, setSlackSuccess] = useState(null);
+  const [slackStatus, setSlackStatus] = useState(null); // null = loading, { connected, team_name, ... }
+
+  // On mount: check Slack connection status AND handle OAuth callback redirect params
+  useEffect(() => {
+    // 1. Check if Slack is already connected
+    SlackService.getStatus()
+      .then((status) => setSlackStatus(status))
+      .catch(() => setSlackStatus({ connected: false }));
+
+    // 2. Handle ?slack=connected or ?slack=error query params set by the backend redirect
+    const params = new URLSearchParams(location.search);
+    const slackParam = params.get("slack");
+
+    if (slackParam === "connected") {
+      setSlackSuccess("Slack connected successfully! You'll now receive notifications in your workspace.");
+      setSlackStatus({ connected: true }); // Optimistically mark connected
+    } else if (slackParam === "error") {
+      const msg = params.get("message") ?? "Failed to connect Slack. Please try again.";
+      setSlackError(decodeURIComponent(msg));
+    }
+
+    // Clean query params from the URL without a page reload
+    if (slackParam) {
+      params.delete("slack");
+      params.delete("message");
+      navigate(
+        { pathname: location.pathname, search: params.toString() },
+        { replace: true }
+      );
+    }
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  const handleConnectSlack = async () => {
+    setSlackLoading(true);
+    setSlackError(null);
+    try {
+      const url = await SlackService.getAuthorizationUrl();
+      window.location.href = url;
+    } catch (err) {
+      setSlackError(err.message ?? "Failed to connect to Slack. Please try again.");
+      setSlackLoading(false);
+    }
+  };
 
   return (
     <div className="fade-in">
@@ -179,6 +253,106 @@ export default function DashboardPage() {
           </Paper>
         </Grid.Col>
       </Grid>
+
+      {/* Slack Integration */}
+      <Paper
+        p="lg"
+        radius="md"
+        withBorder
+        mt="xl"
+        style={{
+          background:
+            "linear-gradient(135deg, color-mix(in srgb, #4A154B 8%, transparent), color-mix(in srgb, #36C5F0 4%, transparent))",
+          borderColor: "color-mix(in srgb, #4A154B 25%, transparent)",
+        }}
+      >
+        <Group justify="space-between" align="center" wrap="wrap" gap="md">
+          <Group gap="md" align="center">
+            <ThemeIcon
+              size={44}
+              radius="md"
+              style={{ background: "#4A154B" }}
+              variant="filled"
+            >
+              <SlackIcon size={22} />
+            </ThemeIcon>
+            <Stack gap={2}>
+              <Text fw={600} size="sm">
+                Slack Integration
+              </Text>
+              <Text size="xs" c="dimmed">
+                Connect your workspace to receive notifications and alerts directly in Slack.
+              </Text>
+            </Stack>
+          </Group>
+
+          <Stack gap="xs" align="flex-end">
+            {/* Success banner */}
+            {slackSuccess && (
+              <Alert
+                icon={<AlertCircle size={14} />}
+                color="green"
+                variant="light"
+                radius="md"
+                p="xs"
+                style={{ fontSize: "0.75rem", maxWidth: 340 }}
+                withCloseButton
+                onClose={() => setSlackSuccess(null)}
+              >
+                {slackSuccess}
+              </Alert>
+            )}
+
+            {/* Error banner */}
+            {slackError && (
+              <Alert
+                icon={<AlertCircle size={14} />}
+                color="red"
+                variant="light"
+                radius="md"
+                p="xs"
+                style={{ fontSize: "0.75rem", maxWidth: 340 }}
+                withCloseButton
+                onClose={() => setSlackError(null)}
+              >
+                {slackError}
+              </Alert>
+            )}
+
+            {/* Connected badge or Connect button */}
+            {slackStatus?.connected ? (
+              <Group gap="xs" align="center">
+                {slackStatus.team_name && (
+                  <Text size="xs" c="dimmed">
+                    {slackStatus.team_name}
+                  </Text>
+                )}
+                <Badge
+                  id="slack-connected-badge"
+                  color="green"
+                  variant="light"
+                  size="lg"
+                  radius="sm"
+                  leftSection={<SlackIcon size={12} />}
+                >
+                  Connected
+                </Badge>
+              </Group>
+            ) : (
+              <Button
+                id="connect-slack-btn"
+                onClick={handleConnectSlack}
+                loading={slackLoading || slackStatus === null}
+                leftSection={<SlackIcon size={16} />}
+                style={{ background: "#4A154B" }}
+                radius="md"
+              >
+                Connect Slack
+              </Button>
+            )}
+          </Stack>
+        </Group>
+      </Paper>
     </div>
   );
 }

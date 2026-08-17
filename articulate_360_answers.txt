@@ -1,0 +1,213 @@
+A. Publish targets — blocks the standards choice
+
+1. What publish targets do Storyline 360 and Rise 360 currently offer? Specifically: is cmi5 still GA in both?
+
+Storyline 360 currently supports SCORM 1.2, SCORM 2004, AICC, xAPI, cmi5, and web publishing. Storyline supports SCORM 2004 through 4th Edition.
+
+Rise 360 currently supports SCORM, xAPI, AICC, cmi5, web, PDF, and video delivery. cmi5 is currently available in both Storyline 360 and Rise 360. Articulate's 2026 documentation confirms cmi5 output for both products. citeturn0search1turn0search19turn0search22
+
+2. Is SCORM 2004 4th edition still offered, or has anything been deprecated? (I'd expect AICC to be gone by now — confirm.)
+
+SCORM 2004 4th Edition is still supported.
+
+AICC has not been removed. Articulate's current 2026 pricing/documentation still lists AICC as a supported delivery format. It should be treated as a legacy compatibility target rather than the preferred standard for new development. citeturn0search9turn0search1
+
+3. Does Rise 360 track less than Storyline for the same standard?
+
+Rise has richer tracking than the older "lesson completion only" description suggests. Its current xAPI/cmi5 output includes progress information and question interaction reporting. Articulate's current documentation also notes that xAPI and cmi5 output again includes progressed statements.
+
+However, Storyline provides substantially more control: custom xAPI statements, custom triggers, variables, custom completion logic, and finer-grained instrumentation. Therefore, Rise and Storyline should not be treated as equivalent for highly customized evidentiary tracking. citeturn0search6turn0search29
+
+4. What is the actual entry-point filename?
+
+Do not hard-code one filename for both products.
+
+Rise LMS exports use `indexAPI.html` as the launch file. Storyline LMS exports use `index_lms.html`. The exact package structure should be inspected when ingesting packages.
+
+B. Output structure & hosting
+
+5. Does published output make any external network calls by default — fonts, Articulate CDN, telemetry, analytics?
+
+For self-hosted published output, the course runtime is intended to run from the published package rather than requiring Articulate's authoring service at learner playback. However, external dependencies can be introduced by embedded/external content and particular configurations.
+
+For a regulated deployment, verify the actual exported package with browser network tracing instead of assuming zero external requests.
+
+6. Does the output survive a strict CSP?
+
+Do not assume that an arbitrarily strict CSP will work unchanged.
+
+Articulate output can require JavaScript and other browser resources, and the exact requirements differ by product/output. A strict CSP should therefore be tested against the exact published package. For AATO, isolate course content on a dedicated origin and define a CSP specifically for the course runtime.
+
+7. Is there anything signed, checksummed, or path-sensitive in the package that breaks if you unzip and serve it from an arbitrary path or rewrite URLs?
+
+The published output is path-sensitive in the practical sense that its internal directory structure and relative references need to remain intact. Articulate documentation expects the published files/folders to retain their organization.
+
+I found no current Articulate documentation establishing that normal LMS packages are cryptographically signed in a way that prevents ordinary hosting. Avoid modifying/repackaging published files unless necessary; preserve the package structure and identifiers.
+
+8. What's Articulate's current stance on serving for xAPI and cmi5 — any CORS requirements on their side?
+
+The course communicates with the configured xAPI/LRS endpoint. The LMS/LRS implementation is responsible for providing the correct endpoint, authorization/launch information, CORS behavior, and cmi5 launch/token handling.
+
+For AATO, implement this as a proper LMS/LRS integration rather than treating cmi5 as arbitrary cross-origin POSTs.
+
+C. Versioning & republish
+
+9. When you republish a course, do the identifiers stay stable?
+
+Storyline can preserve the course/project identifier when republishing. Articulate explicitly advises keeping the Identifier unchanged when republishing a course already in an LMS/LRS. The identifier is used to identify the course/activity.
+
+For Rise, do not assume the same preservation guarantees solely from Storyline documentation. Inspect and record the identifiers from each published Rise package.
+
+10. Does republishing invalidate in-progress learners' suspend_data?
+
+There is no blanket rule that every republish invalidates suspend_data. However, changing course structure/content while learners have stored resume state can create compatibility issues.
+
+For an auditable system, treat published course versions as immutable. Track the exact course version/package that each learner was enrolled in and studied. Do not rely on a single mutable "current" package for historical training evidence.
+
+D. Tracking mechanics
+
+11. What are Storyline's current completion mechanisms?
+
+Storyline supports completion based on:
+- Viewing a specified percentage/number of slides
+- A quiz result
+- A Course Completion Trigger
+
+The Course Completion Trigger is a first-class Storyline feature and can be used for custom completion logic. If multiple completion criteria are configured, Storyline reports the first criterion the learner satisfies.
+
+12. What does Storyline actually write to suspend_data, and is there still an option to compress or restrict it?
+
+Storyline stores learner resume/state information in suspend_data and compresses its data.
+
+Current documented limits include:
+- SCORM 1.2: 4,096 characters
+- SCORM 2004 2nd Edition: 4,000 characters
+- SCORM 2004 3rd Edition: 64,000 characters
+- SCORM 2004 4th Edition: 64,000 characters
+
+Compression helps but does not remove the SCORM 1.2 limit. For new AATO development, SCORM 2004 4th or cmi5 is preferable to SCORM 1.2 where supported.
+
+13. Does the output reliably populate cmi.interactions (per-question data)?
+
+Yes. Storyline can report question-level interaction data including question identifiers, learner responses, correct responses, results, weighting, latency/duration, and question descriptions, depending on the output standard/LMS implementation.
+
+This allows you to retain more than just a final score.
+
+14. How accurate is reported session time?
+
+Do not interpret standard LMS session time as proof of active human attention.
+
+Storyline also exposes elapsed-time variables at project, scene, and slide levels, but its elapsed-time measurement can continue while the learner switches browser tabs/windows. Therefore it is useful as a recorded course-duration metric, but should not automatically be represented as "verified active training time."
+
+For regulated evidence, store the session-time value together with start/end timestamps, completion status, assessment results, course version, and clearly define what the duration field means.
+
+15. For xAPI/cmi5: what verb and statement shape does Storyline emit by default?
+
+Current Articulate documentation describes standard statements around:
+- attempted
+- experienced
+- progressed
+- answered
+- completed
+- passed
+- failed
+
+Storyline can also emit custom xAPI statements using triggers and supports a broad set of verbs for custom statements.
+
+16. Does Rise 360 use the xAPI State API for resume size problems?
+
+Do not base the AATO design on an assumption that Rise's xAPI State API behavior eliminates all resume/state constraints.
+
+Current Articulate documentation emphasizes Rise's xAPI/cmi5 statements, progress reporting, and LMS/LRS communication. Rise's web-only output does not provide LMS-style learner resume behavior. Test the exact Rise cmi5/xAPI package against the chosen LMS/LRS before finalizing the state/resume architecture.
+
+E. APIs & automation
+
+17. Is there any public REST API for content management — programmatic publish, fetching published packages, listing courses?
+
+There is no general public Articulate authoring/content REST API for programmatically creating or editing Rise/Storyline courses.
+
+Reach 360 has an integration API covering areas such as courses, users, groups, enrollments, learning paths, reports, completion import, invitations, and webhooks, but that is not an authoring API.
+
+18. Is there a headless or CLI publish path?
+
+There is no supported general-purpose headless/CLI publishing workflow that lets AATO take a course definition and invoke Rise/Storyline publishing as a backend build step.
+
+Storyline remains a desktop authoring application and Rise is cloud/web-based authoring.
+
+19. Any API for Review 360 — pulling review status and comments?
+
+I found no documented public REST API that AATO can rely on to retrieve Review 360 review status/comments and directly drive an approval workflow.
+
+F. Licensing & compliance
+
+20. Current Articulate 360 tiers and per-seat pricing (Teams vs Enterprise), and whether seats are authoring-only — i.e. is delivery to unlimited learners included?
+
+Current public Articulate 360 AI pricing is:
+- Teams: $1,749 USD/user/year
+- Personal: $1,449 USD/user/year
+
+Enterprise pricing is sales-based rather than a public fixed per-seat price.
+
+A subscription seat is intended for a person who creates training. Learners/reviewers do not need authoring seats merely to consume/review content.
+
+Self-hosted LMS delivery of exported packages does not require an Articulate seat for every learner. Reach is a separate delivery product/feature with learner limits/pricing. The current pricing page lists Reach Starter and Reach Pro options. citeturn0search9
+
+21. Any licence restriction on self-hosting published content?
+
+Self-hosting published output is supported. Rise can export web/LMS packages for hosting on your own infrastructure, and Storyline supports web/LMS/LRS publishing.
+
+22. Is Rise 360 still cloud-authoring-only?
+
+Yes. Rise 360 is browser/cloud-based authoring. Its editable source is maintained in the Rise service rather than as a local project file equivalent to Storyline's `.story` source.
+
+You can export published output, but that exported package is not the same thing as possessing an editable Rise source project.
+
+23. Data residency (EU), GDPR DPA, SOC 2 status
+
+Articulate now offers an EU data center in addition to the US data center.
+
+Articulate provides a Data Processing Addendum supporting GDPR/privacy obligations.
+
+Articulate currently advertises security/compliance credentials including SOC 2 and ISO certifications. However, Articulate's EU data-center documentation states that existing certifications such as ISO/FedRAMP apply to the US data center while EU data-center certification applications are under review. This distinction should be explicitly documented for regulated deployments.
+
+24. Current accessibility conformance / VPAT for Storyline and Rise output
+
+Storyline 360 has a current Accessibility Conformance Report/VPAT covering WCAG 2.2, Revised Section 508, and EN 301 549; the current report was updated in July 2026.
+
+Rise 360 also has a current Accessibility Conformance Report/VPAT, with its accessibility documentation covering WCAG/Section 508-related conformance and known limitations.
+
+The existence of a VPAT does not mean every authored course is automatically fully compliant; course design choices and individual interaction types still matter.
+
+G. Adjacent tooling
+
+25. Is scorm-again still actively maintained, and does it now cover cmi5?
+
+Yes, scorm-again remains actively maintained.
+
+However, it currently focuses on SCORM 1.2 and SCORM 2004. It does not currently provide cmi5/xAPI support. Therefore it is suitable for a SCORM runtime but should not be treated as a complete cmi5-first runtime.
+
+26. Current state of open-source LRS options — particularly TRAX LRS and Learning Locker
+
+TRAX LRS is active and particularly relevant to a Laravel/PHP architecture. Current TRAX documentation includes xAPI, cmi5, CMI5 Token Delivery, State API, Activity Profile, Agent Profile, and secured CMI5 endpoints.
+
+Learning Locker remains available as an open-source LRS project under the Learning Pool ecosystem. It is a mature xAPI LRS option.
+
+For a Laravel-based AATO project with cmi5 as a priority, TRAX is especially relevant because its current documentation directly covers CMI5 integration.
+
+27. Rustici SCORM Cloud current pricing tiers and SCORM Engine licensing model
+
+Current public SCORM Cloud pricing is based on registrations/month. Public tiers include:
+- Trial: 10 resettable registrations — free
+- Tester: 10 resettable registrations — $40/month
+- Little: 50 registrations — $90/month
+- Medium: 100 registrations — $180/month
+- Big: 300 registrations — $360/month
+- Bigger: 4,000 registrations — $1,100/month
+- Mega: 10,000 registrations — $2,000/month
+- Ultra: 50,000 registrations — $5,000/month
+
+A registration is a learner/course association, not simply a unique learner.
+
+SCORM Cloud supports SCORM, xAPI, cmi5, and AICC and provides APIs for course/package and registration management.
+
+Rustici Engine is a commercial embeddable/runtime product rather than a simple SaaS subscription. Its licensing is term-based and depends on deployment, learner volume, and commercial/internal use. It can be deployed in customer-controlled/on-premise environments or through managed hosting.
