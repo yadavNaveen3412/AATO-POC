@@ -16,6 +16,8 @@ export const ROUTES = {
 
   COURSES: "/courses",
 
+  CONTENT: "/content",
+
   EXAMS: "/exams",
 
   FINANCE: "/finance",

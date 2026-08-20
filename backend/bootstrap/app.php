@@ -14,11 +14,25 @@ return Application::configure(basePath: dirname(__DIR__))
     )
     ->withMiddleware(function (Middleware $middleware): void {
         $middleware->statefulApi();
+
+        /*
+         * The cmi5 runtime endpoints are called by the published course
+         * package, which has no CSRF token and no Laravel session — it carries
+         * a single-purpose launch credential instead.
+         *
+         * This matters specifically when content is served same-origin: Sanctum
+         * would then treat those calls as stateful and reject them with a 419.
+         */
+        $middleware->validateCsrfTokens(except: [
+            'api/cmi5/*',
+        ]);
         $middleware->alias([
             'permission' => \App\Http\Middleware\PermissionMiddleware::class,
             'admin' => \App\Http\Middleware\AdminMiddleware::class,
             'workflow' => \App\Http\Middleware\WorkflowMiddleware::class,
             'audit.user' => \App\Http\Middleware\SetAuditUserContext::class,
+            'cmi5.token' => \App\Http\Middleware\Cmi5TokenAuth::class,
+            'cmi5.trace' => \App\Http\Middleware\Cmi5Trace::class,
         ]);
     })
     ->withExceptions(function (Exceptions $exceptions): void {

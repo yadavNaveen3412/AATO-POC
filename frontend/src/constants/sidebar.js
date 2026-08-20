@@ -52,6 +52,13 @@ export const SIDEBAR_ITEMS = [
     requiredPerms: [PERMISSIONS.COURSES_VIEW],
   },
   {
+    id: "content",
+    label: "Course Content",
+    path: ROUTES.CONTENT,
+    icon: "Layers",
+    requiredPerms: [PERMISSIONS.CONTENT_VIEW],
+  },
+  {
     id: "exams",
     label: "Exams",
     path: ROUTES.EXAMS,

@@ -55,6 +55,14 @@ return [
     'url' => env('APP_URL', 'http://localhost'),
 
     /*
+    | Where the Vite dev server lives. Read by config/cors.php as an allowed
+    | origin and by SlackOAuthController for its post-auth redirect — one value,
+    | so the two cannot disagree.
+    */
+
+    'frontend_url' => env('FRONTEND_URL', 'http://localhost:5174'),
+
+    /*
     |--------------------------------------------------------------------------
     | Application Timezone
     |--------------------------------------------------------------------------

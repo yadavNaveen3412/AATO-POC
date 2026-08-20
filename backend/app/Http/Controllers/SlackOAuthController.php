@@ -10,13 +10,16 @@ use App\Services\Slack\SlackService;
 
 class SlackOAuthController extends Controller
 {
-    // Frontend dashboard base URL — update if the dev port changes.
-    private string $frontendUrl = 'http://localhost:5173';
+    // Frontend dashboard base URL. Was hard-coded to :5173; it now comes from
+    // config, which reads FRONTEND_URL — the same value config/cors.php uses,
+    // so the two cannot drift apart.
+    private string $frontendUrl;
 
     public function __construct(
         private readonly SlackOAuthService $oauth,
         private readonly SlackService $slack
     ) {
+        $this->frontendUrl = rtrim((string) config('app.frontend_url'), '/');
     }
 
     /**

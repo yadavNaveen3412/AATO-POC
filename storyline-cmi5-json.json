@@ -1,0 +1,3218 @@
+{
+  "session": {
+    "id": "01a01f8d-62e5-7126-9918-ad2bc8c9ee24",
+    "registration": "77fb113e-ba74-4f67-8fe2-8d4a1b11ea5c",
+    "user": {
+      "id": "01a01f8c-06cd-735a-b643-75a44be798af",
+      "name": "Admin User"
+    },
+    "package": {
+      "id": "893631b5-8f29-478a-877d-b56469fdd289",
+      "version_number": 1,
+      "title": "Using States, Layers, and Triggers",
+      "authoring_tool": "storyline"
+    },
+    "launched_at": "2026-08-20T14:22:34.000000Z"
+  },
+  "statements": [
+    {
+      "id": "6886df7f-bd3e-406a-8dfc-5de4cc115028",
+      "verb": "launched",
+      "verb_id": "http://adlnet.gov/expapi/verbs/launched",
+      "received_at": "2026-08-20T14:22:34.727965Z",
+      "statement": {
+        "id": "6886df7f-bd3e-406a-8dfc-5de4cc115028",
+        "actor": {
+          "objectType": "Agent",
+          "name": "Admin User",
+          "account": {
+            "homePage": "http://localhost:8001",
+            "name": "01a01f8c-06cd-735a-b643-75a44be798af"
+          }
+        },
+        "verb": {
+          "id": "http://adlnet.gov/expapi/verbs/launched",
+          "display": {
+            "en-US": "launched"
+          }
+        },
+        "object": {
+          "id": "https://example.com/activity/6obWpQKIKgf_course_id",
+          "objectType": "Activity"
+        },
+        "context": {
+          "registration": "77fb113e-ba74-4f67-8fe2-8d4a1b11ea5c",
+          "contextActivities": {
+            "category": [
+              {
+                "id": "https://w3id.org/xapi/cmi5/context/categories/cmi5"
+              }
+            ],
+            "grouping": [
+              {
+                "id": "https://example.com/course/6obWpQKIKgf_course_id"
+              }
+            ]
+          },
+          "extensions": {
+            "https://w3id.org/xapi/cmi5/context/extensions/sessionid": "01a01f8d-62e5-7126-9918-ad2bc8c9ee24",
+            "https://w3id.org/xapi/cmi5/context/extensions/launchmode": "Normal"
+          }
+        },
+        "timestamp": "2026-08-20T14:22:34+00:00",
+        "stored": "2026-08-20T14:22:34+00:00"
+      }
+    },
+    {
+      "id": "94672965-f20b-4aee-b00f-18abe6e2ba6f",
+      "verb": "initialized",
+      "verb_id": "http://adlnet.gov/expapi/verbs/initialized",
+      "received_at": "2026-08-20T14:22:35.055940Z",
+      "statement": {
+        "id": "94672965-f20b-4aee-b00f-18abe6e2ba6f",
+        "timestamp": "2026-08-20T14:22:35.045Z",
+        "actor": {
+          "objectType": "Agent",
+          "account": {
+            "name": "01a01f8c-06cd-735a-b643-75a44be798af",
+            "homePage": "http://localhost:8001"
+          },
+          "name": "Admin User"
+        },
+        "verb": {
+          "id": "http://adlnet.gov/expapi/verbs/initialized",
+          "display": {
+            "en": "initialized"
+          }
+        },
+        "context": {
+          "registration": "77fb113e-ba74-4f67-8fe2-8d4a1b11ea5c",
+          "extensions": {
+            "https://w3id.org/xapi/cmi5/context/extensions/sessionid": "01a01f8d-62e5-7126-9918-ad2bc8c9ee24"
+          },
+          "contextActivities": {
+            "grouping": [
+              {
+                "id": "https://example.com/course/6obWpQKIKgf_course_id",
+                "objectType": "Activity"
+              }
+            ],
+            "category": [
+              {
+                "id": "https://w3id.org/xapi/cmi5/context/categories/cmi5",
+                "objectType": "Activity"
+              }
+            ]
+          }
+        },
+        "object": {
+          "id": "https://example.com/activity/6obWpQKIKgf_course_id",
+          "objectType": "Activity",
+          "definition": {
+            "type": "http://adlnet.gov/expapi/activities/lesson",
+            "name": {
+              "und": "Using States, Layers, and Triggers"
+            }
+          }
+        },
+        "stored": "2026-08-20T14:22:35+00:00"
+      }
+    },
+    {
+      "id": "49f7ca60-a460-45bd-a09f-6b596f24500a",
+      "verb": "attempted",
+      "verb_id": "http://adlnet.gov/expapi/verbs/attempted",
+      "received_at": "2026-08-20T14:22:35.481185Z",
+      "statement": {
+        "id": "49f7ca60-a460-45bd-a09f-6b596f24500a",
+        "timestamp": "2026-08-20T14:22:35.470Z",
+        "actor": {
+          "objectType": "Agent",
+          "account": {
+            "name": "01a01f8c-06cd-735a-b643-75a44be798af",
+            "homePage": "http://localhost:8001"
+          },
+          "name": "Admin User"
+        },
+        "verb": {
+          "id": "http://adlnet.gov/expapi/verbs/attempted",
+          "display": {
+            "und": "attempted"
+          }
+        },
+        "result": {
+          "completion": false
+        },
+        "context": {
+          "registration": "77fb113e-ba74-4f67-8fe2-8d4a1b11ea5c",
+          "extensions": {
+            "https://w3id.org/xapi/cmi5/context/extensions/sessionid": "01a01f8d-62e5-7126-9918-ad2bc8c9ee24"
+          },
+          "contextActivities": {
+            "grouping": [
+              {
+                "id": "https://example.com/course/6obWpQKIKgf_course_id",
+                "objectType": "Activity"
+              }
+            ]
+          }
+        },
+        "object": {
+          "id": "https://example.com/activity/6obWpQKIKgf_course_id",
+          "objectType": "Activity",
+          "definition": {
+            "type": "http://adlnet.gov/expapi/activities/course",
+            "name": {
+              "und": "Using States, Layers, and Triggers"
+            },
+            "description": {
+              "und": null
+            }
+          }
+        },
+        "stored": "2026-08-20T14:22:35+00:00"
+      }
+    },
+    {
+      "id": "0d6384fc-2257-4991-84bb-31b8a67aa840",
+      "verb": "experienced",
+      "verb_id": "http://adlnet.gov/expapi/verbs/experienced",
+      "received_at": "2026-08-20T14:22:35.539362Z",
+      "statement": {
+        "id": "0d6384fc-2257-4991-84bb-31b8a67aa840",
+        "timestamp": "2026-08-20T14:22:35.527Z",
+        "actor": {
+          "objectType": "Agent",
+          "account": {
+            "name": "01a01f8c-06cd-735a-b643-75a44be798af",
+            "homePage": "http://localhost:8001"
+          },
+          "name": "Admin User"
+        },
+        "verb": {
+          "id": "http://adlnet.gov/expapi/verbs/experienced",
+          "display": {
+            "und": "experienced"
+          }
+        },
+        "context": {
+          "registration": "77fb113e-ba74-4f67-8fe2-8d4a1b11ea5c",
+          "extensions": {
+            "https://w3id.org/xapi/cmi5/context/extensions/sessionid": "01a01f8d-62e5-7126-9918-ad2bc8c9ee24"
+          },
+          "contextActivities": {
+            "grouping": [
+              {
+                "id": "https://example.com/course/6obWpQKIKgf_course_id",
+                "objectType": "Activity"
+              }
+            ]
+          }
+        },
+        "object": {
+          "id": "https://example.com/activity/6obWpQKIKgf_course_id",
+          "objectType": "Activity",
+          "definition": {
+            "type": "http://adlnet.gov/expapi/activities/module",
+            "name": [],
+            "description": []
+          }
+        },
+        "stored": "2026-08-20T14:22:35+00:00"
+      }
+    },
+    {
+      "id": "d02d28af-20a1-4d0b-8362-300ff0d53725",
+      "verb": "leave",
+      "verb_id": "http://activitystrea.ms/schema/1.0/leave",
+      "received_at": "2026-08-20T14:22:36.376544Z",
+      "statement": {
+        "id": "d02d28af-20a1-4d0b-8362-300ff0d53725",
+        "timestamp": "2026-08-20T14:22:36.363Z",
+        "actor": {
+          "objectType": "Agent",
+          "account": {
+            "name": "01a01f8c-06cd-735a-b643-75a44be798af",
+            "homePage": "http://localhost:8001"
+          },
+          "name": "Admin User"
+        },
+        "verb": {
+          "id": "http://activitystrea.ms/schema/1.0/leave",
+          "display": {
+            "en-US": "left"
+          }
+        },
+        "result": {
+          "duration": "PT0.88S"
+        },
+        "context": {
+          "registration": "77fb113e-ba74-4f67-8fe2-8d4a1b11ea5c",
+          "extensions": {
+            "https://w3id.org/xapi/cmi5/context/extensions/sessionid": "01a01f8d-62e5-7126-9918-ad2bc8c9ee24"
+          },
+          "contextActivities": {
+            "grouping": [
+              {
+                "id": "https://example.com/course/6obWpQKIKgf_course_id",
+                "objectType": "Activity"
+              }
+            ]
+          }
+        },
+        "object": {
+          "id": "https://example.com/activity/6obWpQKIKgf_course_id",
+          "objectType": "Activity",
+          "definition": {
+            "type": "http://adlnet.gov/expapi/activities/module",
+            "name": [],
+            "description": []
+          }
+        },
+        "stored": "2026-08-20T14:22:36+00:00"
+      }
+    },
+    {
+      "id": "9e66850a-cbf6-45db-b53f-953bec12860a",
+      "verb": "experienced",
+      "verb_id": "http://adlnet.gov/expapi/verbs/experienced",
+      "received_at": "2026-08-20T14:22:36.409091Z",
+      "statement": {
+        "id": "9e66850a-cbf6-45db-b53f-953bec12860a",
+        "timestamp": "2026-08-20T14:22:36.397Z",
+        "actor": {
+          "objectType": "Agent",
+          "account": {
+            "name": "01a01f8c-06cd-735a-b643-75a44be798af",
+            "homePage": "http://localhost:8001"
+          },
+          "name": "Admin User"
+        },
+        "verb": {
+          "id": "http://adlnet.gov/expapi/verbs/experienced",
+          "display": {
+            "und": "experienced"
+          }
+        },
+        "context": {
+          "registration": "77fb113e-ba74-4f67-8fe2-8d4a1b11ea5c",
+          "extensions": {
+            "https://w3id.org/xapi/cmi5/context/extensions/sessionid": "01a01f8d-62e5-7126-9918-ad2bc8c9ee24"
+          },
+          "contextActivities": {
+            "grouping": [
+              {
+                "id": "https://example.com/course/6obWpQKIKgf_course_id",
+                "objectType": "Activity"
+              }
+            ]
+          }
+        },
+        "object": {
+          "id": "https://example.com/activity/6obWpQKIKgf_course_id",
+          "objectType": "Activity",
+          "definition": {
+            "type": "http://adlnet.gov/expapi/activities/module",
+            "name": [],
+            "description": []
+          }
+        },
+        "stored": "2026-08-20T14:22:36+00:00"
+      }
+    },
+    {
+      "id": "34a2c74c-d63e-446c-92c4-57a0cbda8508",
+      "verb": "leave",
+      "verb_id": "http://activitystrea.ms/schema/1.0/leave",
+      "received_at": "2026-08-20T14:22:36.725890Z",
+      "statement": {
+        "id": "34a2c74c-d63e-446c-92c4-57a0cbda8508",
+        "timestamp": "2026-08-20T14:22:36.714Z",
+        "actor": {
+          "objectType": "Agent",
+          "account": {
+            "name": "01a01f8c-06cd-735a-b643-75a44be798af",
+            "homePage": "http://localhost:8001"
+          },
+          "name": "Admin User"
+        },
+        "verb": {
+          "id": "http://activitystrea.ms/schema/1.0/leave",
+          "display": {
+            "en-US": "left"
+          }
+        },
+        "result": {
+          "duration": "PT0.33S"
+        },
+        "context": {
+          "registration": "77fb113e-ba74-4f67-8fe2-8d4a1b11ea5c",
+          "extensions": {
+            "https://w3id.org/xapi/cmi5/context/extensions/sessionid": "01a01f8d-62e5-7126-9918-ad2bc8c9ee24"
+          },
+          "contextActivities": {
+            "grouping": [
+              {
+                "id": "https://example.com/course/6obWpQKIKgf_course_id",
+                "objectType": "Activity"
+              }
+            ]
+          }
+        },
+        "object": {
+          "id": "https://example.com/activity/6obWpQKIKgf_course_id",
+          "objectType": "Activity",
+          "definition": {
+            "type": "http://adlnet.gov/expapi/activities/module",
+            "name": [],
+            "description": []
+          }
+        },
+        "stored": "2026-08-20T14:22:36+00:00"
+      }
+    },
+    {
+      "id": "b55b48f9-69d0-4c86-8d5a-da2e51992db6",
+      "verb": "experienced",
+      "verb_id": "http://adlnet.gov/expapi/verbs/experienced",
+      "received_at": "2026-08-20T14:22:36.787184Z",
+      "statement": {
+        "id": "b55b48f9-69d0-4c86-8d5a-da2e51992db6",
+        "timestamp": "2026-08-20T14:22:36.772Z",
+        "actor": {
+          "objectType": "Agent",
+          "account": {
+            "name": "01a01f8c-06cd-735a-b643-75a44be798af",
+            "homePage": "http://localhost:8001"
+          },
+          "name": "Admin User"
+        },
+        "verb": {
+          "id": "http://adlnet.gov/expapi/verbs/experienced",
+          "display": {
+            "und": "experienced"
+          }
+        },
+        "context": {
+          "registration": "77fb113e-ba74-4f67-8fe2-8d4a1b11ea5c",
+          "extensions": {
+            "https://w3id.org/xapi/cmi5/context/extensions/sessionid": "01a01f8d-62e5-7126-9918-ad2bc8c9ee24"
+          },
+          "contextActivities": {
+            "grouping": [
+              {
+                "id": "https://example.com/course/6obWpQKIKgf_course_id",
+                "objectType": "Activity"
+              }
+            ]
+          }
+        },
+        "object": {
+          "id": "https://example.com/activity/6obWpQKIKgf_course_id",
+          "objectType": "Activity",
+          "definition": {
+            "type": "http://adlnet.gov/expapi/activities/module",
+            "name": [],
+            "description": []
+          }
+        },
+        "stored": "2026-08-20T14:22:36+00:00"
+      }
+    },
+    {
+      "id": "56d335f1-9f28-41c0-913b-0ad3db27db4f",
+      "verb": "leave",
+      "verb_id": "http://activitystrea.ms/schema/1.0/leave",
+      "received_at": "2026-08-20T14:22:37.192960Z",
+      "statement": {
+        "id": "56d335f1-9f28-41c0-913b-0ad3db27db4f",
+        "timestamp": "2026-08-20T14:22:37.178Z",
+        "actor": {
+          "objectType": "Agent",
+          "account": {
+            "name": "01a01f8c-06cd-735a-b643-75a44be798af",
+            "homePage": "http://localhost:8001"
+          },
+          "name": "Admin User"
+        },
+        "verb": {
+          "id": "http://activitystrea.ms/schema/1.0/leave",
+          "display": {
+            "en-US": "left"
+          }
+        },
+        "result": {
+          "duration": "PT0.45S"
+        },
+        "context": {
+          "registration": "77fb113e-ba74-4f67-8fe2-8d4a1b11ea5c",
+          "extensions": {
+            "https://w3id.org/xapi/cmi5/context/extensions/sessionid": "01a01f8d-62e5-7126-9918-ad2bc8c9ee24"
+          },
+          "contextActivities": {
+            "grouping": [
+              {
+                "id": "https://example.com/course/6obWpQKIKgf_course_id",
+                "objectType": "Activity"
+              }
+            ]
+          }
+        },
+        "object": {
+          "id": "https://example.com/activity/6obWpQKIKgf_course_id",
+          "objectType": "Activity",
+          "definition": {
+            "type": "http://adlnet.gov/expapi/activities/module",
+            "name": [],
+            "description": []
+          }
+        },
+        "stored": "2026-08-20T14:22:37+00:00"
+      }
+    },
+    {
+      "id": "f4741ca6-1fe2-48e9-8f57-d36f5c0f14b2",
+      "verb": "experienced",
+      "verb_id": "http://adlnet.gov/expapi/verbs/experienced",
+      "received_at": "2026-08-20T14:22:37.238794Z",
+      "statement": {
+        "id": "f4741ca6-1fe2-48e9-8f57-d36f5c0f14b2",
+        "timestamp": "2026-08-20T14:22:37.227Z",
+        "actor": {
+          "objectType": "Agent",
+          "account": {
+            "name": "01a01f8c-06cd-735a-b643-75a44be798af",
+            "homePage": "http://localhost:8001"
+          },
+          "name": "Admin User"
+        },
+        "verb": {
+          "id": "http://adlnet.gov/expapi/verbs/experienced",
+          "display": {
+            "und": "experienced"
+          }
+        },
+        "context": {
+          "registration": "77fb113e-ba74-4f67-8fe2-8d4a1b11ea5c",
+          "extensions": {
+            "https://w3id.org/xapi/cmi5/context/extensions/sessionid": "01a01f8d-62e5-7126-9918-ad2bc8c9ee24"
+          },
+          "contextActivities": {
+            "grouping": [
+              {
+                "id": "https://example.com/course/6obWpQKIKgf_course_id",
+                "objectType": "Activity"
+              }
+            ]
+          }
+        },
+        "object": {
+          "id": "https://example.com/activity/6obWpQKIKgf_course_id",
+          "objectType": "Activity",
+          "definition": {
+            "type": "http://adlnet.gov/expapi/activities/module",
+            "name": [],
+            "description": []
+          }
+        },
+        "stored": "2026-08-20T14:22:37+00:00"
+      }
+    },
+    {
+      "id": "8f6ee8dc-b6ec-4786-b274-e4ab3439ec17",
+      "verb": "leave",
+      "verb_id": "http://activitystrea.ms/schema/1.0/leave",
+      "received_at": "2026-08-20T14:22:38.066601Z",
+      "statement": {
+        "id": "8f6ee8dc-b6ec-4786-b274-e4ab3439ec17",
+        "timestamp": "2026-08-20T14:22:38.044Z",
+        "actor": {
+          "objectType": "Agent",
+          "account": {
+            "name": "01a01f8c-06cd-735a-b643-75a44be798af",
+            "homePage": "http://localhost:8001"
+          },
+          "name": "Admin User"
+        },
+        "verb": {
+          "id": "http://activitystrea.ms/schema/1.0/leave",
+          "display": {
+            "en-US": "left"
+          }
+        },
+        "result": {
+          "duration": "PT0.85S"
+        },
+        "context": {
+          "registration": "77fb113e-ba74-4f67-8fe2-8d4a1b11ea5c",
+          "extensions": {
+            "https://w3id.org/xapi/cmi5/context/extensions/sessionid": "01a01f8d-62e5-7126-9918-ad2bc8c9ee24"
+          },
+          "contextActivities": {
+            "grouping": [
+              {
+                "id": "https://example.com/course/6obWpQKIKgf_course_id",
+                "objectType": "Activity"
+              }
+            ]
+          }
+        },
+        "object": {
+          "id": "https://example.com/activity/6obWpQKIKgf_course_id",
+          "objectType": "Activity",
+          "definition": {
+            "type": "http://adlnet.gov/expapi/activities/module",
+            "name": [],
+            "description": []
+          }
+        },
+        "stored": "2026-08-20T14:22:38+00:00"
+      }
+    },
+    {
+      "id": "078fe7f9-eeac-4863-bd1b-aa0521555644",
+      "verb": "experienced",
+      "verb_id": "http://adlnet.gov/expapi/verbs/experienced",
+      "received_at": "2026-08-20T14:22:38.107925Z",
+      "statement": {
+        "id": "078fe7f9-eeac-4863-bd1b-aa0521555644",
+        "timestamp": "2026-08-20T14:22:38.097Z",
+        "actor": {
+          "objectType": "Agent",
+          "account": {
+            "name": "01a01f8c-06cd-735a-b643-75a44be798af",
+            "homePage": "http://localhost:8001"
+          },
+          "name": "Admin User"
+        },
+        "verb": {
+          "id": "http://adlnet.gov/expapi/verbs/experienced",
+          "display": {
+            "und": "experienced"
+          }
+        },
+        "context": {
+          "registration": "77fb113e-ba74-4f67-8fe2-8d4a1b11ea5c",
+          "extensions": {
+            "https://w3id.org/xapi/cmi5/context/extensions/sessionid": "01a01f8d-62e5-7126-9918-ad2bc8c9ee24"
+          },
+          "contextActivities": {
+            "grouping": [
+              {
+                "id": "https://example.com/course/6obWpQKIKgf_course_id",
+                "objectType": "Activity"
+              }
+            ]
+          }
+        },
+        "object": {
+          "id": "https://example.com/activity/6obWpQKIKgf_course_id",
+          "objectType": "Activity",
+          "definition": {
+            "type": "http://adlnet.gov/expapi/activities/module",
+            "name": [],
+            "description": []
+          }
+        },
+        "stored": "2026-08-20T14:22:38+00:00"
+      }
+    },
+    {
+      "id": "af012810-ee4c-40c3-80ff-23e930faad11",
+      "verb": "leave",
+      "verb_id": "http://activitystrea.ms/schema/1.0/leave",
+      "received_at": "2026-08-20T14:22:38.524860Z",
+      "statement": {
+        "id": "af012810-ee4c-40c3-80ff-23e930faad11",
+        "timestamp": "2026-08-20T14:22:38.508Z",
+        "actor": {
+          "objectType": "Agent",
+          "account": {
+            "name": "01a01f8c-06cd-735a-b643-75a44be798af",
+            "homePage": "http://localhost:8001"
+          },
+          "name": "Admin User"
+        },
+        "verb": {
+          "id": "http://activitystrea.ms/schema/1.0/leave",
+          "display": {
+            "en-US": "left"
+          }
+        },
+        "result": {
+          "duration": "PT0.45S"
+        },
+        "context": {
+          "registration": "77fb113e-ba74-4f67-8fe2-8d4a1b11ea5c",
+          "extensions": {
+            "https://w3id.org/xapi/cmi5/context/extensions/sessionid": "01a01f8d-62e5-7126-9918-ad2bc8c9ee24"
+          },
+          "contextActivities": {
+            "grouping": [
+              {
+                "id": "https://example.com/course/6obWpQKIKgf_course_id",
+                "objectType": "Activity"
+              }
+            ]
+          }
+        },
+        "object": {
+          "id": "https://example.com/activity/6obWpQKIKgf_course_id",
+          "objectType": "Activity",
+          "definition": {
+            "type": "http://adlnet.gov/expapi/activities/module",
+            "name": [],
+            "description": []
+          }
+        },
+        "stored": "2026-08-20T14:22:38+00:00"
+      }
+    },
+    {
+      "id": "21d07a87-6791-48ee-90b1-c668cba0f8d3",
+      "verb": "experienced",
+      "verb_id": "http://adlnet.gov/expapi/verbs/experienced",
+      "received_at": "2026-08-20T14:22:38.563766Z",
+      "statement": {
+        "id": "21d07a87-6791-48ee-90b1-c668cba0f8d3",
+        "timestamp": "2026-08-20T14:22:38.553Z",
+        "actor": {
+          "objectType": "Agent",
+          "account": {
+            "name": "01a01f8c-06cd-735a-b643-75a44be798af",
+            "homePage": "http://localhost:8001"
+          },
+          "name": "Admin User"
+        },
+        "verb": {
+          "id": "http://adlnet.gov/expapi/verbs/experienced",
+          "display": {
+            "und": "experienced"
+          }
+        },
+        "context": {
+          "registration": "77fb113e-ba74-4f67-8fe2-8d4a1b11ea5c",
+          "extensions": {
+            "https://w3id.org/xapi/cmi5/context/extensions/sessionid": "01a01f8d-62e5-7126-9918-ad2bc8c9ee24"
+          },
+          "contextActivities": {
+            "grouping": [
+              {
+                "id": "https://example.com/course/6obWpQKIKgf_course_id",
+                "objectType": "Activity"
+              }
+            ]
+          }
+        },
+        "object": {
+          "id": "https://example.com/activity/6obWpQKIKgf_course_id",
+          "objectType": "Activity",
+          "definition": {
+            "type": "http://adlnet.gov/expapi/activities/module",
+            "name": [],
+            "description": []
+          }
+        },
+        "stored": "2026-08-20T14:22:38+00:00"
+      }
+    },
+    {
+      "id": "5d23940a-fea8-4ebf-871b-2c002c095a09",
+      "verb": "leave",
+      "verb_id": "http://activitystrea.ms/schema/1.0/leave",
+      "received_at": "2026-08-20T14:22:40.458626Z",
+      "statement": {
+        "id": "5d23940a-fea8-4ebf-871b-2c002c095a09",
+        "timestamp": "2026-08-20T14:22:40.432Z",
+        "actor": {
+          "objectType": "Agent",
+          "account": {
+            "name": "01a01f8c-06cd-735a-b643-75a44be798af",
+            "homePage": "http://localhost:8001"
+          },
+          "name": "Admin User"
+        },
+        "verb": {
+          "id": "http://activitystrea.ms/schema/1.0/leave",
+          "display": {
+            "en-US": "left"
+          }
+        },
+        "result": {
+          "duration": "PT1.92S"
+        },
+        "context": {
+          "registration": "77fb113e-ba74-4f67-8fe2-8d4a1b11ea5c",
+          "extensions": {
+            "https://w3id.org/xapi/cmi5/context/extensions/sessionid": "01a01f8d-62e5-7126-9918-ad2bc8c9ee24"
+          },
+          "contextActivities": {
+            "grouping": [
+              {
+                "id": "https://example.com/course/6obWpQKIKgf_course_id",
+                "objectType": "Activity"
+              }
+            ]
+          }
+        },
+        "object": {
+          "id": "https://example.com/activity/6obWpQKIKgf_course_id",
+          "objectType": "Activity",
+          "definition": {
+            "type": "http://adlnet.gov/expapi/activities/module",
+            "name": [],
+            "description": []
+          }
+        },
+        "stored": "2026-08-20T14:22:40+00:00"
+      }
+    },
+    {
+      "id": "fce1d881-5d31-46ec-bc18-978650ce7061",
+      "verb": "experienced",
+      "verb_id": "http://adlnet.gov/expapi/verbs/experienced",
+      "received_at": "2026-08-20T14:22:40.514802Z",
+      "statement": {
+        "id": "fce1d881-5d31-46ec-bc18-978650ce7061",
+        "timestamp": "2026-08-20T14:22:40.500Z",
+        "actor": {
+          "objectType": "Agent",
+          "account": {
+            "name": "01a01f8c-06cd-735a-b643-75a44be798af",
+            "homePage": "http://localhost:8001"
+          },
+          "name": "Admin User"
+        },
+        "verb": {
+          "id": "http://adlnet.gov/expapi/verbs/experienced",
+          "display": {
+            "und": "experienced"
+          }
+        },
+        "context": {
+          "registration": "77fb113e-ba74-4f67-8fe2-8d4a1b11ea5c",
+          "extensions": {
+            "https://w3id.org/xapi/cmi5/context/extensions/sessionid": "01a01f8d-62e5-7126-9918-ad2bc8c9ee24"
+          },
+          "contextActivities": {
+            "grouping": [
+              {
+                "id": "https://example.com/course/6obWpQKIKgf_course_id",
+                "objectType": "Activity"
+              }
+            ]
+          }
+        },
+        "object": {
+          "id": "https://example.com/activity/6obWpQKIKgf_course_id",
+          "objectType": "Activity",
+          "definition": {
+            "type": "http://adlnet.gov/expapi/activities/module",
+            "name": [],
+            "description": []
+          }
+        },
+        "stored": "2026-08-20T14:22:40+00:00"
+      }
+    },
+    {
+      "id": "9ec75a96-792a-40a5-87c7-87a7f365f24f",
+      "verb": "leave",
+      "verb_id": "http://activitystrea.ms/schema/1.0/leave",
+      "received_at": "2026-08-20T14:22:41.240559Z",
+      "statement": {
+        "id": "9ec75a96-792a-40a5-87c7-87a7f365f24f",
+        "timestamp": "2026-08-20T14:22:41.230Z",
+        "actor": {
+          "objectType": "Agent",
+          "account": {
+            "name": "01a01f8c-06cd-735a-b643-75a44be798af",
+            "homePage": "http://localhost:8001"
+          },
+          "name": "Admin User"
+        },
+        "verb": {
+          "id": "http://activitystrea.ms/schema/1.0/leave",
+          "display": {
+            "en-US": "left"
+          }
+        },
+        "result": {
+          "duration": "PT0.79S"
+        },
+        "context": {
+          "registration": "77fb113e-ba74-4f67-8fe2-8d4a1b11ea5c",
+          "extensions": {
+            "https://w3id.org/xapi/cmi5/context/extensions/sessionid": "01a01f8d-62e5-7126-9918-ad2bc8c9ee24"
+          },
+          "contextActivities": {
+            "grouping": [
+              {
+                "id": "https://example.com/course/6obWpQKIKgf_course_id",
+                "objectType": "Activity"
+              }
+            ]
+          }
+        },
+        "object": {
+          "id": "https://example.com/activity/6obWpQKIKgf_course_id",
+          "objectType": "Activity",
+          "definition": {
+            "type": "http://adlnet.gov/expapi/activities/module",
+            "name": [],
+            "description": []
+          }
+        },
+        "stored": "2026-08-20T14:22:41+00:00"
+      }
+    },
+    {
+      "id": "3bc47a65-bbbb-4ade-a721-2d3237800127",
+      "verb": "experienced",
+      "verb_id": "http://adlnet.gov/expapi/verbs/experienced",
+      "received_at": "2026-08-20T14:22:41.288947Z",
+      "statement": {
+        "id": "3bc47a65-bbbb-4ade-a721-2d3237800127",
+        "timestamp": "2026-08-20T14:22:41.278Z",
+        "actor": {
+          "objectType": "Agent",
+          "account": {
+            "name": "01a01f8c-06cd-735a-b643-75a44be798af",
+            "homePage": "http://localhost:8001"
+          },
+          "name": "Admin User"
+        },
+        "verb": {
+          "id": "http://adlnet.gov/expapi/verbs/experienced",
+          "display": {
+            "und": "experienced"
+          }
+        },
+        "context": {
+          "registration": "77fb113e-ba74-4f67-8fe2-8d4a1b11ea5c",
+          "extensions": {
+            "https://w3id.org/xapi/cmi5/context/extensions/sessionid": "01a01f8d-62e5-7126-9918-ad2bc8c9ee24"
+          },
+          "contextActivities": {
+            "grouping": [
+              {
+                "id": "https://example.com/course/6obWpQKIKgf_course_id",
+                "objectType": "Activity"
+              }
+            ]
+          }
+        },
+        "object": {
+          "id": "https://example.com/activity/6obWpQKIKgf_course_id",
+          "objectType": "Activity",
+          "definition": {
+            "type": "http://adlnet.gov/expapi/activities/module",
+            "name": [],
+            "description": []
+          }
+        },
+        "stored": "2026-08-20T14:22:41+00:00"
+      }
+    },
+    {
+      "id": "8097f139-fafc-460b-b2fe-96c26f93f7b5",
+      "verb": "leave",
+      "verb_id": "http://activitystrea.ms/schema/1.0/leave",
+      "received_at": "2026-08-20T14:22:44.870134Z",
+      "statement": {
+        "id": "8097f139-fafc-460b-b2fe-96c26f93f7b5",
+        "timestamp": "2026-08-20T14:22:44.854Z",
+        "actor": {
+          "objectType": "Agent",
+          "account": {
+            "name": "01a01f8c-06cd-735a-b643-75a44be798af",
+            "homePage": "http://localhost:8001"
+          },
+          "name": "Admin User"
+        },
+        "verb": {
+          "id": "http://activitystrea.ms/schema/1.0/leave",
+          "display": {
+            "en-US": "left"
+          }
+        },
+        "result": {
+          "duration": "PT5.53S"
+        },
+        "context": {
+          "registration": "77fb113e-ba74-4f67-8fe2-8d4a1b11ea5c",
+          "extensions": {
+            "https://w3id.org/xapi/cmi5/context/extensions/sessionid": "01a01f8d-62e5-7126-9918-ad2bc8c9ee24"
+          },
+          "contextActivities": {
+            "grouping": [
+              {
+                "id": "https://example.com/course/6obWpQKIKgf_course_id",
+                "objectType": "Activity"
+              }
+            ]
+          }
+        },
+        "object": {
+          "id": "https://example.com/activity/6obWpQKIKgf_course_id",
+          "objectType": "Activity",
+          "definition": {
+            "type": "http://adlnet.gov/expapi/activities/module",
+            "name": [],
+            "description": []
+          }
+        },
+        "stored": "2026-08-20T14:22:44+00:00"
+      }
+    },
+    {
+      "id": "79f31a5a-4e15-4d20-a265-8789bb3c4849",
+      "verb": "experienced",
+      "verb_id": "http://adlnet.gov/expapi/verbs/experienced",
+      "received_at": "2026-08-20T14:22:44.915849Z",
+      "statement": {
+        "id": "79f31a5a-4e15-4d20-a265-8789bb3c4849",
+        "timestamp": "2026-08-20T14:22:44.903Z",
+        "actor": {
+          "objectType": "Agent",
+          "account": {
+            "name": "01a01f8c-06cd-735a-b643-75a44be798af",
+            "homePage": "http://localhost:8001"
+          },
+          "name": "Admin User"
+        },
+        "verb": {
+          "id": "http://adlnet.gov/expapi/verbs/experienced",
+          "display": {
+            "und": "experienced"
+          }
+        },
+        "context": {
+          "registration": "77fb113e-ba74-4f67-8fe2-8d4a1b11ea5c",
+          "extensions": {
+            "https://w3id.org/xapi/cmi5/context/extensions/sessionid": "01a01f8d-62e5-7126-9918-ad2bc8c9ee24"
+          },
+          "contextActivities": {
+            "grouping": [
+              {
+                "id": "https://example.com/course/6obWpQKIKgf_course_id",
+                "objectType": "Activity"
+              }
+            ]
+          }
+        },
+        "object": {
+          "id": "https://example.com/activity/6obWpQKIKgf_course_id",
+          "objectType": "Activity",
+          "definition": {
+            "type": "http://adlnet.gov/expapi/activities/module",
+            "name": [],
+            "description": []
+          }
+        },
+        "stored": "2026-08-20T14:22:44+00:00"
+      }
+    },
+    {
+      "id": "cb829a23-77a8-428e-9df8-db61ca439955",
+      "verb": "leave",
+      "verb_id": "http://activitystrea.ms/schema/1.0/leave",
+      "received_at": "2026-08-20T14:22:48.898869Z",
+      "statement": {
+        "id": "cb829a23-77a8-428e-9df8-db61ca439955",
+        "timestamp": "2026-08-20T14:22:48.886Z",
+        "actor": {
+          "objectType": "Agent",
+          "account": {
+            "name": "01a01f8c-06cd-735a-b643-75a44be798af",
+            "homePage": "http://localhost:8001"
+          },
+          "name": "Admin User"
+        },
+        "verb": {
+          "id": "http://activitystrea.ms/schema/1.0/leave",
+          "display": {
+            "en-US": "left"
+          }
+        },
+        "result": {
+          "duration": "PT4.81S"
+        },
+        "context": {
+          "registration": "77fb113e-ba74-4f67-8fe2-8d4a1b11ea5c",
+          "extensions": {
+            "https://w3id.org/xapi/cmi5/context/extensions/sessionid": "01a01f8d-62e5-7126-9918-ad2bc8c9ee24"
+          },
+          "contextActivities": {
+            "grouping": [
+              {
+                "id": "https://example.com/course/6obWpQKIKgf_course_id",
+                "objectType": "Activity"
+              }
+            ]
+          }
+        },
+        "object": {
+          "id": "https://example.com/activity/6obWpQKIKgf_course_id",
+          "objectType": "Activity",
+          "definition": {
+            "type": "http://adlnet.gov/expapi/activities/module",
+            "name": [],
+            "description": []
+          }
+        },
+        "stored": "2026-08-20T14:22:48+00:00"
+      }
+    },
+    {
+      "id": "6412d252-ad88-44ab-9a27-84345215d86c",
+      "verb": "answered",
+      "verb_id": "http://adlnet.gov/expapi/verbs/answered",
+      "received_at": "2026-08-20T14:22:48.961941Z",
+      "statement": {
+        "id": "6412d252-ad88-44ab-9a27-84345215d86c",
+        "timestamp": "2026-08-20T14:22:42.558Z",
+        "actor": {
+          "objectType": "Agent",
+          "account": {
+            "name": "01a01f8c-06cd-735a-b643-75a44be798af",
+            "homePage": "http://localhost:8001"
+          },
+          "name": "Admin User"
+        },
+        "verb": {
+          "id": "http://adlnet.gov/expapi/verbs/answered",
+          "display": {
+            "und": "answered"
+          }
+        },
+        "result": {
+          "success": true,
+          "duration": "PT7.08S",
+          "response": "https://example.com/activity/6obWpQKIKgf_course_id#Blue",
+          "extensions": {
+            "http://id.tincanapi.com/extension/cmi-interaction-weighting": 10
+          }
+        },
+        "context": {
+          "registration": "77fb113e-ba74-4f67-8fe2-8d4a1b11ea5c",
+          "extensions": {
+            "https://w3id.org/xapi/cmi5/context/extensions/sessionid": "01a01f8d-62e5-7126-9918-ad2bc8c9ee24"
+          },
+          "contextActivities": {
+            "parent": [
+              {
+                "id": "https://example.com/activity/6obWpQKIKgf_course_id",
+                "objectType": "Activity",
+                "definition": {
+                  "type": "http://adlnet.gov/expapi/activities/module",
+                  "name": [],
+                  "description": []
+                }
+              }
+            ],
+            "grouping": [
+              {
+                "id": "https://example.com/course/6obWpQKIKgf_course_id",
+                "objectType": "Activity"
+              },
+              {
+                "id": "https://example.com/activity/6obWpQKIKgf_course_id#Using%20States%2C%20Layers%2C%20and%20Triggers",
+                "objectType": "Activity"
+              },
+              {
+                "id": "http://id.tincanapi.com/activity/software/scormdriver/7.12.0",
+                "objectType": "Activity",
+                "definition": {
+                  "type": "http://id.tincanapi.com/activitytype/source",
+                  "name": {
+                    "und": "ScormDriver (7.12.0)"
+                  },
+                  "description": {
+                    "en": "ScormDriver (7.12.0)"
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "object": {
+          "id": "https://example.com/activity/6obWpQKIKgf_course_id#Scene3_Slide1_MultiChoice_0_0",
+          "objectType": "Activity",
+          "definition": {
+            "type": "http://adlnet.gov/expapi/activities/cmi.interaction",
+            "description": {
+              "und": "What color is the sky?"
+            },
+            "interactionType": "choice",
+            "correctResponsesPattern": [
+              "https://example.com/activity/6obWpQKIKgf_course_id#Blue"
+            ]
+          }
+        },
+        "stored": "2026-08-20T14:22:48+00:00"
+      }
+    },
+    {
+      "id": "bcf24c0f-0e8e-40c3-af97-e385b2914d90",
+      "verb": "answered",
+      "verb_id": "http://adlnet.gov/expapi/verbs/answered",
+      "received_at": "2026-08-20T14:22:48.963538Z",
+      "statement": {
+        "id": "bcf24c0f-0e8e-40c3-af97-e385b2914d90",
+        "timestamp": "2026-08-20T14:22:47.394Z",
+        "actor": {
+          "objectType": "Agent",
+          "account": {
+            "name": "01a01f8c-06cd-735a-b643-75a44be798af",
+            "homePage": "http://localhost:8001"
+          },
+          "name": "Admin User"
+        },
+        "verb": {
+          "id": "http://adlnet.gov/expapi/verbs/answered",
+          "display": {
+            "und": "answered"
+          }
+        },
+        "result": {
+          "success": true,
+          "duration": "PT11.92S",
+          "response": "https://example.com/activity/6obWpQKIKgf_course_id#Keep%20your%20questions%20simple%20and%20direct.",
+          "extensions": {
+            "http://id.tincanapi.com/extension/cmi-interaction-weighting": 10
+          }
+        },
+        "context": {
+          "registration": "77fb113e-ba74-4f67-8fe2-8d4a1b11ea5c",
+          "extensions": {
+            "https://w3id.org/xapi/cmi5/context/extensions/sessionid": "01a01f8d-62e5-7126-9918-ad2bc8c9ee24"
+          },
+          "contextActivities": {
+            "parent": [
+              {
+                "id": "https://example.com/activity/6obWpQKIKgf_course_id",
+                "objectType": "Activity",
+                "definition": {
+                  "type": "http://adlnet.gov/expapi/activities/module",
+                  "name": [],
+                  "description": []
+                }
+              }
+            ],
+            "grouping": [
+              {
+                "id": "https://example.com/course/6obWpQKIKgf_course_id",
+                "objectType": "Activity"
+              },
+              {
+                "id": "https://example.com/activity/6obWpQKIKgf_course_id#Using%20States%2C%20Layers%2C%20and%20Triggers",
+                "objectType": "Activity"
+              },
+              {
+                "id": "http://id.tincanapi.com/activity/software/scormdriver/7.12.0",
+                "objectType": "Activity",
+                "definition": {
+                  "type": "http://id.tincanapi.com/activitytype/source",
+                  "name": {
+                    "und": "ScormDriver (7.12.0)"
+                  },
+                  "description": {
+                    "en": "ScormDriver (7.12.0)"
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "object": {
+          "id": "https://example.com/activity/6obWpQKIKgf_course_id#Scene3_Slide2_MultiChoice_0_0",
+          "objectType": "Activity",
+          "definition": {
+            "type": "http://adlnet.gov/expapi/activities/cmi.interaction",
+            "description": {
+              "und": "Take care when writing questions so that learners are able to interpret them correctly. Use simple, straightforward language."
+            },
+            "interactionType": "choice",
+            "correctResponsesPattern": [
+              "https://example.com/activity/6obWpQKIKgf_course_id#Keep%20your%20questions%20simple%20and%20direct."
+            ]
+          }
+        },
+        "stored": "2026-08-20T14:22:48+00:00"
+      }
+    },
+    {
+      "id": "b2f94971-8081-41d6-8bbc-5442544d1090",
+      "verb": "completed",
+      "verb_id": "http://adlnet.gov/expapi/verbs/completed",
+      "received_at": "2026-08-20T14:22:48.965540Z",
+      "statement": {
+        "id": "b2f94971-8081-41d6-8bbc-5442544d1090",
+        "timestamp": "2026-08-20T14:22:48.935Z",
+        "actor": {
+          "objectType": "Agent",
+          "account": {
+            "name": "01a01f8c-06cd-735a-b643-75a44be798af",
+            "homePage": "http://localhost:8001"
+          },
+          "name": "Admin User"
+        },
+        "verb": {
+          "id": "http://adlnet.gov/expapi/verbs/completed",
+          "display": {
+            "und": "completed"
+          }
+        },
+        "result": {
+          "duration": "PT13.84S",
+          "completion": true
+        },
+        "context": {
+          "registration": "77fb113e-ba74-4f67-8fe2-8d4a1b11ea5c",
+          "extensions": {
+            "https://w3id.org/xapi/cmi5/context/extensions/sessionid": "01a01f8d-62e5-7126-9918-ad2bc8c9ee24"
+          },
+          "contextActivities": {
+            "grouping": [
+              {
+                "id": "https://example.com/course/6obWpQKIKgf_course_id",
+                "objectType": "Activity"
+              },
+              {
+                "id": "http://id.tincanapi.com/activity/software/scormdriver/7.12.0",
+                "objectType": "Activity",
+                "definition": {
+                  "type": "http://id.tincanapi.com/activitytype/source",
+                  "name": {
+                    "und": "ScormDriver (7.12.0)"
+                  },
+                  "description": {
+                    "en": "ScormDriver (7.12.0)"
+                  }
+                }
+              }
+            ],
+            "category": [
+              {
+                "id": "https://w3id.org/xapi/cmi5/context/categories/cmi5",
+                "objectType": "Activity"
+              },
+              {
+                "id": "https://w3id.org/xapi/cmi5/context/categories/moveon",
+                "objectType": "Activity"
+              }
+            ]
+          }
+        },
+        "object": {
+          "id": "https://example.com/activity/6obWpQKIKgf_course_id",
+          "objectType": "Activity",
+          "definition": {
+            "type": "http://adlnet.gov/expapi/activities/module",
+            "name": [],
+            "description": []
+          }
+        },
+        "stored": "2026-08-20T14:22:48+00:00"
+      }
+    },
+    {
+      "id": "99734426-2cc8-4e97-bb55-058fe65ad292",
+      "verb": "passed",
+      "verb_id": "http://adlnet.gov/expapi/verbs/passed",
+      "received_at": "2026-08-20T14:22:48.969643Z",
+      "statement": {
+        "id": "99734426-2cc8-4e97-bb55-058fe65ad292",
+        "timestamp": "2026-08-20T14:22:48.935Z",
+        "actor": {
+          "objectType": "Agent",
+          "account": {
+            "name": "01a01f8c-06cd-735a-b643-75a44be798af",
+            "homePage": "http://localhost:8001"
+          },
+          "name": "Admin User"
+        },
+        "verb": {
+          "id": "http://adlnet.gov/expapi/verbs/passed",
+          "display": {
+            "und": "passed"
+          }
+        },
+        "result": {
+          "success": true,
+          "duration": "PT13.84S",
+          "score": {
+            "scaled": 1,
+            "raw": 100,
+            "min": 0,
+            "max": 100
+          }
+        },
+        "context": {
+          "registration": "77fb113e-ba74-4f67-8fe2-8d4a1b11ea5c",
+          "extensions": {
+            "https://w3id.org/xapi/cmi5/context/extensions/sessionid": "01a01f8d-62e5-7126-9918-ad2bc8c9ee24"
+          },
+          "contextActivities": {
+            "grouping": [
+              {
+                "id": "https://example.com/course/6obWpQKIKgf_course_id",
+                "objectType": "Activity"
+              },
+              {
+                "id": "http://id.tincanapi.com/activity/software/scormdriver/7.12.0",
+                "objectType": "Activity",
+                "definition": {
+                  "type": "http://id.tincanapi.com/activitytype/source",
+                  "name": {
+                    "und": "ScormDriver (7.12.0)"
+                  },
+                  "description": {
+                    "en": "ScormDriver (7.12.0)"
+                  }
+                }
+              }
+            ],
+            "category": [
+              {
+                "id": "https://w3id.org/xapi/cmi5/context/categories/cmi5",
+                "objectType": "Activity"
+              },
+              {
+                "id": "https://w3id.org/xapi/cmi5/context/categories/moveon",
+                "objectType": "Activity"
+              }
+            ]
+          }
+        },
+        "object": {
+          "id": "https://example.com/activity/6obWpQKIKgf_course_id",
+          "objectType": "Activity",
+          "definition": {
+            "type": "http://adlnet.gov/expapi/activities/module",
+            "name": [],
+            "description": []
+          }
+        },
+        "stored": "2026-08-20T14:22:48+00:00"
+      }
+    },
+    {
+      "id": "2f15d4d0-96bd-4122-9558-59f5df834eca",
+      "verb": "experienced",
+      "verb_id": "http://adlnet.gov/expapi/verbs/experienced",
+      "received_at": "2026-08-20T14:22:48.986317Z",
+      "statement": {
+        "id": "2f15d4d0-96bd-4122-9558-59f5df834eca",
+        "timestamp": "2026-08-20T14:22:48.977Z",
+        "actor": {
+          "objectType": "Agent",
+          "account": {
+            "name": "01a01f8c-06cd-735a-b643-75a44be798af",
+            "homePage": "http://localhost:8001"
+          },
+          "name": "Admin User"
+        },
+        "verb": {
+          "id": "http://adlnet.gov/expapi/verbs/experienced",
+          "display": {
+            "und": "experienced"
+          }
+        },
+        "context": {
+          "registration": "77fb113e-ba74-4f67-8fe2-8d4a1b11ea5c",
+          "extensions": {
+            "https://w3id.org/xapi/cmi5/context/extensions/sessionid": "01a01f8d-62e5-7126-9918-ad2bc8c9ee24"
+          },
+          "contextActivities": {
+            "grouping": [
+              {
+                "id": "https://example.com/course/6obWpQKIKgf_course_id",
+                "objectType": "Activity"
+              }
+            ]
+          }
+        },
+        "object": {
+          "id": "https://example.com/activity/6obWpQKIKgf_course_id",
+          "objectType": "Activity",
+          "definition": {
+            "type": "http://adlnet.gov/expapi/activities/module",
+            "name": [],
+            "description": []
+          }
+        },
+        "stored": "2026-08-20T14:22:48+00:00"
+      }
+    }
+  ],
+  "states": [
+    {
+      "state_id": "generic_data",
+      "content_type": "text/plain",
+      "bytes": 781,
+      "updated_at": "2026-08-20T14:22:49.000000Z",
+      "document": "2ac10g30406050708090a0ZXW1001213O010110101201212011120131201013011130101301113012130D2001^1^v_player.6iGUtcGjBJ7.6Sq47nexnbV00ML62Ld2102Ycw340034403000340034003400340034000000~2m1~2i162472102H6~20134003400340034403440340034403440340034403440340034403440340034000000~2Y7~2f3j3om1210b101001a1a123vN0~2T13400G79050o0J0f01c1^q_default_Selected_Disabledx79000o000e0141^h_default_Disabledx79000o0q1g0141^h_default_Disabled3400U0S3Wz0L34003400340034003400q70020181^g_default_Visited00000~2Q3j38b1210b101001a1a103jO0~2h2340034003400r78000141^h_default_Disabledr78000141^h_default_Disabledr78000141^h_default_DisabledA780501c1^q_default_Selected_Disabled340034003400~20100Z2gjT34003400340034003400q70020181^g_default_Visited3400340000000M62Y121010w340034003400340034003400340034000211002110",
+      "decoded": null
+    },
+    {
+      "state_id": "https://example.com/activity/6obWpQKIKgf_course_id#Scene3_Slide1_MultiChoice_0_0",
+      "content_type": "application/json",
+      "bytes": 298,
+      "updated_at": "2026-08-20T14:22:42.000000Z",
+      "document": "{\"type\":\"choice\",\"timestamp\":\"2026-08-20T14:22:42.558Z\",\"correctResponses\":\"https://example.com/activity/6obWpQKIKgf_course_id#Blue\",\"learnerResponses\":\"https://example.com/activity/6obWpQKIKgf_course_id#Blue\",\"weighting\":10,\"result\":\"CORRECT\",\"latency\":7080,\"description\":\"What color is the sky?\"}",
+      "decoded": {
+        "type": "choice",
+        "timestamp": "2026-08-20T14:22:42.558Z",
+        "correctResponses": "https://example.com/activity/6obWpQKIKgf_course_id#Blue",
+        "learnerResponses": "https://example.com/activity/6obWpQKIKgf_course_id#Blue",
+        "weighting": 10,
+        "result": "CORRECT",
+        "latency": 7080,
+        "description": "What color is the sky?"
+      }
+    },
+    {
+      "state_id": "https://example.com/activity/6obWpQKIKgf_course_id#Scene3_Slide2_MultiChoice_0_0",
+      "content_type": "application/json",
+      "bytes": 491,
+      "updated_at": "2026-08-20T14:22:47.000000Z",
+      "document": "{\"type\":\"choice\",\"timestamp\":\"2026-08-20T14:22:47.393Z\",\"correctResponses\":\"https://example.com/activity/6obWpQKIKgf_course_id#Keep%20your%20questions%20simple%20and%20direct.\",\"learnerResponses\":\"https://example.com/activity/6obWpQKIKgf_course_id#Keep%20your%20questions%20simple%20and%20direct.\",\"weighting\":10,\"result\":\"CORRECT\",\"latency\":11922,\"description\":\"Take care when writing questions so that learners are able to interpret them correctly. Use simple, straightforward language. \"}",
+      "decoded": {
+        "type": "choice",
+        "timestamp": "2026-08-20T14:22:47.393Z",
+        "correctResponses": "https://example.com/activity/6obWpQKIKgf_course_id#Keep%20your%20questions%20simple%20and%20direct.",
+        "learnerResponses": "https://example.com/activity/6obWpQKIKgf_course_id#Keep%20your%20questions%20simple%20and%20direct.",
+        "weighting": 10,
+        "result": "CORRECT",
+        "latency": 11922,
+        "description": "Take care when writing questions so that learners are able to interpret them correctly. Use simple, straightforward language. "
+      }
+    },
+    {
+      "state_id": "LMS.LaunchData",
+      "content_type": "application/json",
+      "bytes": 402,
+      "updated_at": "2026-08-20T14:22:34.000000Z",
+      "document": "{\"contextTemplate\":{\"contextActivities\":{\"grouping\":[{\"id\":\"https://example.com/course/6obWpQKIKgf_course_id\"}]},\"extensions\":{\"https://w3id.org/xapi/cmi5/context/extensions/sessionid\":\"01a01f8d-62e5-7126-9918-ad2bc8c9ee24\"}},\"launchMode\":\"Normal\",\"launchMethod\":\"AnyWindow\",\"launchParameters\":\"\",\"moveOn\":\"CompletedOrPassed\",\"entitlementKey\":{\"courseStructure\":\"893631b5-8f29-478a-877d-b56469fdd289\"}}",
+      "decoded": {
+        "contextTemplate": {
+          "contextActivities": {
+            "grouping": [
+              {
+                "id": "https://example.com/course/6obWpQKIKgf_course_id"
+              }
+            ]
+          },
+          "extensions": {
+            "https://w3id.org/xapi/cmi5/context/extensions/sessionid": "01a01f8d-62e5-7126-9918-ad2bc8c9ee24"
+          }
+        },
+        "launchMode": "Normal",
+        "launchMethod": "AnyWindow",
+        "launchParameters": "",
+        "moveOn": "CompletedOrPassed",
+        "entitlementKey": {
+          "courseStructure": "893631b5-8f29-478a-877d-b56469fdd289"
+        }
+      }
+    },
+    {
+      "state_id": "status",
+      "content_type": "application/json",
+      "bytes": 108,
+      "updated_at": "2026-08-20T14:22:48.000000Z",
+      "document": "{\"completion\":true,\"success\":true,\"score\":{\"raw\":100,\"max\":100,\"min\":0,\"scaled\":1},\"launchModes\":[\"Normal\"]}",
+      "decoded": {
+        "completion": true,
+        "success": true,
+        "score": {
+          "raw": 100,
+          "max": 100,
+          "min": 0,
+          "scaled": 1
+        },
+        "launchModes": [
+          "Normal"
+        ]
+      }
+    }
+  ],
+  "agent_profiles": [],
+  "traffic": [
+    {
+      "id": "01a01f8d-63d0-72e5-9588-8eab9084d055",
+      "at": "2026-08-20T14:22:34.955501Z",
+      "method": "POST",
+      "path": "/api/cmi5/fetch",
+      "query": {
+        "token": "cd5iELSDMxM31lpqHKLv2i2V4h4lMRMFx1AnRSwYsHx4LWQk7LBeeMLvdY2PV0oV"
+      },
+      "status": 200,
+      "handled": true,
+      "duration_ms": 5,
+      "request_headers": {
+        "host": "localhost:8001",
+        "connection": "keep-alive",
+        "content-length": "0",
+        "sec-ch-ua-platform": "\"Linux\"",
+        "user-agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/144.0.0.0 Safari/537.36",
+        "sec-ch-ua": "\"Not(A:Brand\";v=\"8\", \"Chromium\";v=\"144\", \"Google Chrome\";v=\"144\"",
+        "sec-ch-ua-mobile": "?0",
+        "accept": "*/*",
+        "origin": "http://localhost:8001",
+        "sec-fetch-site": "same-origin",
+        "sec-fetch-mode": "cors",
+        "sec-fetch-dest": "empty",
+        "referer": "http://localhost:8001/storage/content-packages/893631b5-8f29-478a-877d-b56469fdd289/index_lms.html?endpoint=http%3A%2F%2Flocalhost%3A8001%2Fapi%2Fcmi5%2Flrs%2F&fetch=http%3A%2F%2Flocalhost%3A8001%2Fapi%2Fcmi5%2Ffetch%3Ftoken%3Dcd5iELSDMxM31lpqHKLv2i2V4h4lMRMFx1AnRSwYsHx4LWQk7LBeeMLvdY2PV0oV&actor=%7B%22objectType%22%3A%22Agent%22%2C%22name%22%3A%22Admin+User%22%2C%22account%22%3A%7B%22homePage%22%3A%22http%3A%2F%2Flocalhost%3A8001%22%2C%22name%22%3A%2201a01f8c-06cd-735a-b643-75a44be798af%22%7D%7D&registration=77fb113e-ba74-4f67-8fe2-8d4a1b11ea5c&activityId=https%3A%2F%2Fexample.com%2Factivity%2F6obWpQKIKgf_course_id",
+        "accept-encoding": "gzip, deflate, br, zstd",
+        "accept-language": "en-US,en;q=0.9",
+        "cookie": "[redacted]"
+      },
+      "request_body": "",
+      "request_bytes": 0,
+      "response_body": "{\"auth-token\":\"gvy5IkWOSmY8U3vGPsYTZpDDMEOdqe48pNcItK7VSiehrnlS6oaDA35VrHBmS3mv\"}",
+      "response_bytes": 81
+    },
+    {
+      "id": "01a01f8d-63e5-7002-a439-065f6f2e8a10",
+      "at": "2026-08-20T14:22:34.977142Z",
+      "method": "GET",
+      "path": "/api/cmi5/lrs/activities",
+      "query": {
+        "activityId": "https://example.com/activity/6obWpQKIKgf_course_id"
+      },
+      "status": 200,
+      "handled": true,
+      "duration_ms": 4,
+      "request_headers": {
+        "host": "localhost:8001",
+        "connection": "keep-alive",
+        "sec-ch-ua-platform": "\"Linux\"",
+        "authorization": "[redacted]",
+        "user-agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/144.0.0.0 Safari/537.36",
+        "x-experience-api-version": "1.0.2",
+        "sec-ch-ua": "\"Not(A:Brand\";v=\"8\", \"Chromium\";v=\"144\", \"Google Chrome\";v=\"144\"",
+        "sec-ch-ua-mobile": "?0",
+        "accept": "*/*",
+        "sec-fetch-site": "same-origin",
+        "sec-fetch-mode": "cors",
+        "sec-fetch-dest": "empty",
+        "referer": "http://localhost:8001/storage/content-packages/893631b5-8f29-478a-877d-b56469fdd289/index_lms.html?endpoint=http%3A%2F%2Flocalhost%3A8001%2Fapi%2Fcmi5%2Flrs%2F&fetch=http%3A%2F%2Flocalhost%3A8001%2Fapi%2Fcmi5%2Ffetch%3Ftoken%3Dcd5iELSDMxM31lpqHKLv2i2V4h4lMRMFx1AnRSwYsHx4LWQk7LBeeMLvdY2PV0oV&actor=%7B%22objectType%22%3A%22Agent%22%2C%22name%22%3A%22Admin+User%22%2C%22account%22%3A%7B%22homePage%22%3A%22http%3A%2F%2Flocalhost%3A8001%22%2C%22name%22%3A%2201a01f8c-06cd-735a-b643-75a44be798af%22%7D%7D&registration=77fb113e-ba74-4f67-8fe2-8d4a1b11ea5c&activityId=https%3A%2F%2Fexample.com%2Factivity%2F6obWpQKIKgf_course_id",
+        "accept-encoding": "gzip, deflate, br, zstd",
+        "accept-language": "en-US,en;q=0.9",
+        "cookie": "[redacted]"
+      },
+      "request_body": "",
+      "request_bytes": 0,
+      "response_body": "{\"id\":\"https:\\/\\/example.com\\/activity\\/6obWpQKIKgf_course_id\",\"objectType\":\"Activity\",\"definition\":{\"type\":\"http:\\/\\/adlnet.gov\\/expapi\\/activities\\/lesson\",\"name\":{\"und\":\"Using States, Layers, and Triggers\"}}}",
+      "response_bytes": 211
+    },
+    {
+      "id": "01a01f8d-63f3-7178-9b8a-71a34c1bfb16",
+      "at": "2026-08-20T14:22:34.991773Z",
+      "method": "GET",
+      "path": "/api/cmi5/lrs/activities/state",
+      "query": {
+        "stateId": "LMS.LaunchData",
+        "activityId": "https://example.com/activity/6obWpQKIKgf_course_id",
+        "agent": "{\"objectType\":\"Agent\",\"account\":{\"name\":\"01a01f8c-06cd-735a-b643-75a44be798af\",\"homePage\":\"http://localhost:8001\"},\"name\":\"Admin User\"}",
+        "registration": "77fb113e-ba74-4f67-8fe2-8d4a1b11ea5c"
+      },
+      "status": 200,
+      "handled": true,
+      "duration_ms": 3,
+      "request_headers": {
+        "host": "localhost:8001",
+        "connection": "keep-alive",
+        "sec-ch-ua-platform": "\"Linux\"",
+        "authorization": "[redacted]",
+        "user-agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/144.0.0.0 Safari/537.36",
+        "x-experience-api-version": "1.0.2",
+        "sec-ch-ua": "\"Not(A:Brand\";v=\"8\", \"Chromium\";v=\"144\", \"Google Chrome\";v=\"144\"",
+        "sec-ch-ua-mobile": "?0",
+        "accept": "*/*",
+        "sec-fetch-site": "same-origin",
+        "sec-fetch-mode": "cors",
+        "sec-fetch-dest": "empty",
+        "referer": "http://localhost:8001/storage/content-packages/893631b5-8f29-478a-877d-b56469fdd289/index_lms.html?endpoint=http%3A%2F%2Flocalhost%3A8001%2Fapi%2Fcmi5%2Flrs%2F&fetch=http%3A%2F%2Flocalhost%3A8001%2Fapi%2Fcmi5%2Ffetch%3Ftoken%3Dcd5iELSDMxM31lpqHKLv2i2V4h4lMRMFx1AnRSwYsHx4LWQk7LBeeMLvdY2PV0oV&actor=%7B%22objectType%22%3A%22Agent%22%2C%22name%22%3A%22Admin+User%22%2C%22account%22%3A%7B%22homePage%22%3A%22http%3A%2F%2Flocalhost%3A8001%22%2C%22name%22%3A%2201a01f8c-06cd-735a-b643-75a44be798af%22%7D%7D&registration=77fb113e-ba74-4f67-8fe2-8d4a1b11ea5c&activityId=https%3A%2F%2Fexample.com%2Factivity%2F6obWpQKIKgf_course_id",
+        "accept-encoding": "gzip, deflate, br, zstd",
+        "accept-language": "en-US,en;q=0.9",
+        "cookie": "[redacted]"
+      },
+      "request_body": "",
+      "request_bytes": 0,
+      "response_body": "{\"contextTemplate\":{\"contextActivities\":{\"grouping\":[{\"id\":\"https://example.com/course/6obWpQKIKgf_course_id\"}]},\"extensions\":{\"https://w3id.org/xapi/cmi5/context/extensions/sessionid\":\"01a01f8d-62e5-7126-9918-ad2bc8c9ee24\"}},\"launchMode\":\"Normal\",\"launchMethod\":\"AnyWindow\",\"launchParameters\":\"\",\"moveOn\":\"CompletedOrPassed\",\"entitlementKey\":{\"courseStructure\":\"893631b5-8f29-478a-877d-b56469fdd289\"}}",
+      "response_bytes": 402
+    },
+    {
+      "id": "01a01f8d-6421-727b-9490-d0a96446981b",
+      "at": "2026-08-20T14:22:35.037786Z",
+      "method": "GET",
+      "path": "/api/cmi5/lrs/agents/profile",
+      "query": {
+        "profileId": "cmi5LearnerPreferences",
+        "agent": "{\"objectType\":\"Agent\",\"account\":{\"name\":\"01a01f8c-06cd-735a-b643-75a44be798af\",\"homePage\":\"http://localhost:8001\"},\"name\":\"Admin User\"}"
+      },
+      "status": 404,
+      "handled": true,
+      "duration_ms": 3,
+      "request_headers": {
+        "host": "localhost:8001",
+        "connection": "keep-alive",
+        "sec-ch-ua-platform": "\"Linux\"",
+        "authorization": "[redacted]",
+        "user-agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/144.0.0.0 Safari/537.36",
+        "x-experience-api-version": "1.0.2",
+        "sec-ch-ua": "\"Not(A:Brand\";v=\"8\", \"Chromium\";v=\"144\", \"Google Chrome\";v=\"144\"",
+        "sec-ch-ua-mobile": "?0",
+        "accept": "*/*",
+        "sec-fetch-site": "same-origin",
+        "sec-fetch-mode": "cors",
+        "sec-fetch-dest": "empty",
+        "referer": "http://localhost:8001/storage/content-packages/893631b5-8f29-478a-877d-b56469fdd289/index_lms.html?endpoint=http%3A%2F%2Flocalhost%3A8001%2Fapi%2Fcmi5%2Flrs%2F&fetch=http%3A%2F%2Flocalhost%3A8001%2Fapi%2Fcmi5%2Ffetch%3Ftoken%3Dcd5iELSDMxM31lpqHKLv2i2V4h4lMRMFx1AnRSwYsHx4LWQk7LBeeMLvdY2PV0oV&actor=%7B%22objectType%22%3A%22Agent%22%2C%22name%22%3A%22Admin+User%22%2C%22account%22%3A%7B%22homePage%22%3A%22http%3A%2F%2Flocalhost%3A8001%22%2C%22name%22%3A%2201a01f8c-06cd-735a-b643-75a44be798af%22%7D%7D&registration=77fb113e-ba74-4f67-8fe2-8d4a1b11ea5c&activityId=https%3A%2F%2Fexample.com%2Factivity%2F6obWpQKIKgf_course_id",
+        "accept-encoding": "gzip, deflate, br, zstd",
+        "accept-language": "en-US,en;q=0.9",
+        "cookie": "[redacted]"
+      },
+      "request_body": "",
+      "request_bytes": 0,
+      "response_body": "",
+      "response_bytes": 0
+    },
+    {
+      "id": "01a01f8d-6433-73b9-9db3-8693a98ba590",
+      "at": "2026-08-20T14:22:35.054025Z",
+      "method": "PUT",
+      "path": "/api/cmi5/lrs/statements",
+      "query": {
+        "statementId": "94672965-f20b-4aee-b00f-18abe6e2ba6f"
+      },
+      "status": 204,
+      "handled": true,
+      "duration_ms": 6,
+      "request_headers": {
+        "host": "localhost:8001",
+        "connection": "keep-alive",
+        "content-length": "922",
+        "sec-ch-ua-platform": "\"Linux\"",
+        "authorization": "[redacted]",
+        "user-agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/144.0.0.0 Safari/537.36",
+        "x-experience-api-version": "1.0.2",
+        "sec-ch-ua": "\"Not(A:Brand\";v=\"8\", \"Chromium\";v=\"144\", \"Google Chrome\";v=\"144\"",
+        "content-type": "application/json",
+        "sec-ch-ua-mobile": "?0",
+        "accept": "*/*",
+        "origin": "http://localhost:8001",
+        "sec-fetch-site": "same-origin",
+        "sec-fetch-mode": "cors",
+        "sec-fetch-dest": "empty",
+        "referer": "http://localhost:8001/storage/content-packages/893631b5-8f29-478a-877d-b56469fdd289/index_lms.html?endpoint=http%3A%2F%2Flocalhost%3A8001%2Fapi%2Fcmi5%2Flrs%2F&fetch=http%3A%2F%2Flocalhost%3A8001%2Fapi%2Fcmi5%2Ffetch%3Ftoken%3Dcd5iELSDMxM31lpqHKLv2i2V4h4lMRMFx1AnRSwYsHx4LWQk7LBeeMLvdY2PV0oV&actor=%7B%22objectType%22%3A%22Agent%22%2C%22name%22%3A%22Admin+User%22%2C%22account%22%3A%7B%22homePage%22%3A%22http%3A%2F%2Flocalhost%3A8001%22%2C%22name%22%3A%2201a01f8c-06cd-735a-b643-75a44be798af%22%7D%7D&registration=77fb113e-ba74-4f67-8fe2-8d4a1b11ea5c&activityId=https%3A%2F%2Fexample.com%2Factivity%2F6obWpQKIKgf_course_id",
+        "accept-encoding": "gzip, deflate, br, zstd",
+        "accept-language": "en-US,en;q=0.9",
+        "cookie": "[redacted]"
+      },
+      "request_body": "{\"id\":\"94672965-f20b-4aee-b00f-18abe6e2ba6f\",\"timestamp\":\"2026-08-20T14:22:35.045Z\",\"actor\":{\"objectType\":\"Agent\",\"account\":{\"name\":\"01a01f8c-06cd-735a-b643-75a44be798af\",\"homePage\":\"http://localhost:8001\"},\"name\":\"Admin User\"},\"verb\":{\"id\":\"http://adlnet.gov/expapi/verbs/initialized\",\"display\":{\"en\":\"initialized\"}},\"context\":{\"registration\":\"77fb113e-ba74-4f67-8fe2-8d4a1b11ea5c\",\"extensions\":{\"https://w3id.org/xapi/cmi5/context/extensions/sessionid\":\"01a01f8d-62e5-7126-9918-ad2bc8c9ee24\"},\"contextActivities\":{\"grouping\":[{\"id\":\"https://example.com/course/6obWpQKIKgf_course_id\",\"objectType\":\"Activity\"}],\"category\":[{\"id\":\"https://w3id.org/xapi/cmi5/context/categories/cmi5\",\"objectType\":\"Activity\"}]}},\"object\":{\"id\":\"https://example.com/activity/6obWpQKIKgf_course_id\",\"objectType\":\"Activity\",\"definition\":{\"type\":\"http://adlnet.gov/expapi/activities/lesson\",\"name\":{\"und\":\"Using States, Layers, and Triggers\"}}}}",
+      "request_bytes": 922,
+      "response_body": "",
+      "response_bytes": 0
+    },
+    {
+      "id": "01a01f8d-6443-714e-abe2-6bfe454c8c64",
+      "at": "2026-08-20T14:22:35.072740Z",
+      "method": "GET",
+      "path": "/api/cmi5/lrs/activities/state",
+      "query": {
+        "stateId": "status",
+        "activityId": "https://example.com/activity/6obWpQKIKgf_course_id",
+        "agent": "{\"objectType\":\"Agent\",\"account\":{\"name\":\"01a01f8c-06cd-735a-b643-75a44be798af\",\"homePage\":\"http://localhost:8001\"},\"name\":\"Admin User\"}",
+        "registration": "77fb113e-ba74-4f67-8fe2-8d4a1b11ea5c"
+      },
+      "status": 404,
+      "handled": true,
+      "duration_ms": 3,
+      "request_headers": {
+        "host": "localhost:8001",
+        "connection": "keep-alive",
+        "sec-ch-ua-platform": "\"Linux\"",
+        "authorization": "[redacted]",
+        "user-agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/144.0.0.0 Safari/537.36",
+        "x-experience-api-version": "1.0.2",
+        "sec-ch-ua": "\"Not(A:Brand\";v=\"8\", \"Chromium\";v=\"144\", \"Google Chrome\";v=\"144\"",
+        "sec-ch-ua-mobile": "?0",
+        "accept": "*/*",
+        "sec-fetch-site": "same-origin",
+        "sec-fetch-mode": "cors",
+        "sec-fetch-dest": "empty",
+        "referer": "http://localhost:8001/storage/content-packages/893631b5-8f29-478a-877d-b56469fdd289/index_lms.html?endpoint=http%3A%2F%2Flocalhost%3A8001%2Fapi%2Fcmi5%2Flrs%2F&fetch=http%3A%2F%2Flocalhost%3A8001%2Fapi%2Fcmi5%2Ffetch%3Ftoken%3Dcd5iELSDMxM31lpqHKLv2i2V4h4lMRMFx1AnRSwYsHx4LWQk7LBeeMLvdY2PV0oV&actor=%7B%22objectType%22%3A%22Agent%22%2C%22name%22%3A%22Admin+User%22%2C%22account%22%3A%7B%22homePage%22%3A%22http%3A%2F%2Flocalhost%3A8001%22%2C%22name%22%3A%2201a01f8c-06cd-735a-b643-75a44be798af%22%7D%7D&registration=77fb113e-ba74-4f67-8fe2-8d4a1b11ea5c&activityId=https%3A%2F%2Fexample.com%2Factivity%2F6obWpQKIKgf_course_id",
+        "accept-encoding": "gzip, deflate, br, zstd",
+        "accept-language": "en-US,en;q=0.9",
+        "cookie": "[redacted]"
+      },
+      "request_body": "",
+      "request_bytes": 0,
+      "response_body": "",
+      "response_bytes": 0
+    },
+    {
+      "id": "01a01f8d-6454-73c9-bd24-3e31f0e875f6",
+      "at": "2026-08-20T14:22:35.087764Z",
+      "method": "PUT",
+      "path": "/api/cmi5/lrs/activities/state",
+      "query": {
+        "stateId": "status",
+        "activityId": "https://example.com/activity/6obWpQKIKgf_course_id",
+        "agent": "{\"objectType\":\"Agent\",\"account\":{\"name\":\"01a01f8c-06cd-735a-b643-75a44be798af\",\"homePage\":\"http://localhost:8001\"},\"name\":\"Admin User\"}",
+        "registration": "77fb113e-ba74-4f67-8fe2-8d4a1b11ea5c"
+      },
+      "status": 204,
+      "handled": true,
+      "duration_ms": 5,
+      "request_headers": {
+        "host": "localhost:8001",
+        "connection": "keep-alive",
+        "content-length": "72",
+        "sec-ch-ua-platform": "\"Linux\"",
+        "authorization": "[redacted]",
+        "user-agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/144.0.0.0 Safari/537.36",
+        "x-experience-api-version": "1.0.2",
+        "sec-ch-ua": "\"Not(A:Brand\";v=\"8\", \"Chromium\";v=\"144\", \"Google Chrome\";v=\"144\"",
+        "content-type": "application/json",
+        "sec-ch-ua-mobile": "?0",
+        "accept": "*/*",
+        "origin": "http://localhost:8001",
+        "sec-fetch-site": "same-origin",
+        "sec-fetch-mode": "cors",
+        "sec-fetch-dest": "empty",
+        "referer": "http://localhost:8001/storage/content-packages/893631b5-8f29-478a-877d-b56469fdd289/index_lms.html?endpoint=http%3A%2F%2Flocalhost%3A8001%2Fapi%2Fcmi5%2Flrs%2F&fetch=http%3A%2F%2Flocalhost%3A8001%2Fapi%2Fcmi5%2Ffetch%3Ftoken%3Dcd5iELSDMxM31lpqHKLv2i2V4h4lMRMFx1AnRSwYsHx4LWQk7LBeeMLvdY2PV0oV&actor=%7B%22objectType%22%3A%22Agent%22%2C%22name%22%3A%22Admin+User%22%2C%22account%22%3A%7B%22homePage%22%3A%22http%3A%2F%2Flocalhost%3A8001%22%2C%22name%22%3A%2201a01f8c-06cd-735a-b643-75a44be798af%22%7D%7D&registration=77fb113e-ba74-4f67-8fe2-8d4a1b11ea5c&activityId=https%3A%2F%2Fexample.com%2Factivity%2F6obWpQKIKgf_course_id",
+        "accept-encoding": "gzip, deflate, br, zstd",
+        "accept-language": "en-US,en;q=0.9",
+        "cookie": "[redacted]"
+      },
+      "request_body": "{\"completion\":null,\"success\":null,\"score\":null,\"launchModes\":[\"Normal\"]}",
+      "request_bytes": 72,
+      "response_body": "",
+      "response_bytes": 0
+    },
+    {
+      "id": "01a01f8d-6537-7337-b145-facee625786e",
+      "at": "2026-08-20T14:22:35.315480Z",
+      "method": "GET",
+      "path": "/api/cmi5/lrs/activities/state",
+      "query": {
+        "stateId": "cumulative_time",
+        "activityId": "https://example.com/activity/6obWpQKIKgf_course_id",
+        "agent": "{\"objectType\":\"Agent\",\"account\":{\"name\":\"01a01f8c-06cd-735a-b643-75a44be798af\",\"homePage\":\"http://localhost:8001\"},\"name\":\"Admin User\"}",
+        "registration": "77fb113e-ba74-4f67-8fe2-8d4a1b11ea5c"
+      },
+      "status": 404,
+      "handled": true,
+      "duration_ms": 4,
+      "request_headers": {
+        "host": "localhost:8001",
+        "connection": "keep-alive",
+        "sec-ch-ua-platform": "\"Linux\"",
+        "authorization": "[redacted]",
+        "user-agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/144.0.0.0 Safari/537.36",
+        "x-experience-api-version": "1.0.2",
+        "sec-ch-ua": "\"Not(A:Brand\";v=\"8\", \"Chromium\";v=\"144\", \"Google Chrome\";v=\"144\"",
+        "sec-ch-ua-mobile": "?0",
+        "accept": "*/*",
+        "sec-fetch-site": "same-origin",
+        "sec-fetch-mode": "cors",
+        "sec-fetch-dest": "empty",
+        "referer": "http://localhost:8001/storage/content-packages/893631b5-8f29-478a-877d-b56469fdd289/index_lms.html?endpoint=http%3A%2F%2Flocalhost%3A8001%2Fapi%2Fcmi5%2Flrs%2F&fetch=http%3A%2F%2Flocalhost%3A8001%2Fapi%2Fcmi5%2Ffetch%3Ftoken%3Dcd5iELSDMxM31lpqHKLv2i2V4h4lMRMFx1AnRSwYsHx4LWQk7LBeeMLvdY2PV0oV&actor=%7B%22objectType%22%3A%22Agent%22%2C%22name%22%3A%22Admin+User%22%2C%22account%22%3A%7B%22homePage%22%3A%22http%3A%2F%2Flocalhost%3A8001%22%2C%22name%22%3A%2201a01f8c-06cd-735a-b643-75a44be798af%22%7D%7D&registration=77fb113e-ba74-4f67-8fe2-8d4a1b11ea5c&activityId=https%3A%2F%2Fexample.com%2Factivity%2F6obWpQKIKgf_course_id",
+        "accept-encoding": "gzip, deflate, br, zstd",
+        "accept-language": "en-US,en;q=0.9",
+        "cookie": "[redacted]"
+      },
+      "request_body": "",
+      "request_bytes": 0,
+      "response_body": "",
+      "response_bytes": 0
+    },
+    {
+      "id": "01a01f8d-65c6-7204-8791-c7bf3d6122c5",
+      "at": "2026-08-20T14:22:35.458520Z",
+      "method": "GET",
+      "path": "/api/cmi5/lrs/activities/state",
+      "query": {
+        "stateId": "generic_data",
+        "activityId": "https://example.com/activity/6obWpQKIKgf_course_id",
+        "agent": "{\"objectType\":\"Agent\",\"account\":{\"name\":\"01a01f8c-06cd-735a-b643-75a44be798af\",\"homePage\":\"http://localhost:8001\"},\"name\":\"Admin User\"}",
+        "registration": "77fb113e-ba74-4f67-8fe2-8d4a1b11ea5c"
+      },
+      "status": 404,
+      "handled": true,
+      "duration_ms": 3,
+      "request_headers": {
+        "host": "localhost:8001",
+        "connection": "keep-alive",
+        "sec-ch-ua-platform": "\"Linux\"",
+        "authorization": "[redacted]",
+        "user-agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/144.0.0.0 Safari/537.36",
+        "x-experience-api-version": "1.0.2",
+        "sec-ch-ua": "\"Not(A:Brand\";v=\"8\", \"Chromium\";v=\"144\", \"Google Chrome\";v=\"144\"",
+        "sec-ch-ua-mobile": "?0",
+        "accept": "*/*",
+        "sec-fetch-site": "same-origin",
+        "sec-fetch-mode": "cors",
+        "sec-fetch-dest": "empty",
+        "referer": "http://localhost:8001/storage/content-packages/893631b5-8f29-478a-877d-b56469fdd289/index_lms.html?endpoint=http%3A%2F%2Flocalhost%3A8001%2Fapi%2Fcmi5%2Flrs%2F&fetch=http%3A%2F%2Flocalhost%3A8001%2Fapi%2Fcmi5%2Ffetch%3Ftoken%3Dcd5iELSDMxM31lpqHKLv2i2V4h4lMRMFx1AnRSwYsHx4LWQk7LBeeMLvdY2PV0oV&actor=%7B%22objectType%22%3A%22Agent%22%2C%22name%22%3A%22Admin+User%22%2C%22account%22%3A%7B%22homePage%22%3A%22http%3A%2F%2Flocalhost%3A8001%22%2C%22name%22%3A%2201a01f8c-06cd-735a-b643-75a44be798af%22%7D%7D&registration=77fb113e-ba74-4f67-8fe2-8d4a1b11ea5c&activityId=https%3A%2F%2Fexample.com%2Factivity%2F6obWpQKIKgf_course_id",
+        "accept-encoding": "gzip, deflate, br, zstd",
+        "accept-language": "en-US,en;q=0.9",
+        "cookie": "[redacted]"
+      },
+      "request_body": "",
+      "request_bytes": 0,
+      "response_body": "",
+      "response_bytes": 0
+    },
+    {
+      "id": "01a01f8d-65dc-721b-a0a5-a25770561678",
+      "at": "2026-08-20T14:22:35.478501Z",
+      "method": "PUT",
+      "path": "/api/cmi5/lrs/statements",
+      "query": {
+        "statementId": "49f7ca60-a460-45bd-a09f-6b596f24500a"
+      },
+      "status": 204,
+      "handled": true,
+      "duration_ms": 6,
+      "request_headers": {
+        "host": "localhost:8001",
+        "connection": "keep-alive",
+        "content-length": "877",
+        "sec-ch-ua-platform": "\"Linux\"",
+        "authorization": "[redacted]",
+        "user-agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/144.0.0.0 Safari/537.36",
+        "x-experience-api-version": "1.0.2",
+        "sec-ch-ua": "\"Not(A:Brand\";v=\"8\", \"Chromium\";v=\"144\", \"Google Chrome\";v=\"144\"",
+        "content-type": "application/json",
+        "sec-ch-ua-mobile": "?0",
+        "accept": "*/*",
+        "origin": "http://localhost:8001",
+        "sec-fetch-site": "same-origin",
+        "sec-fetch-mode": "cors",
+        "sec-fetch-dest": "empty",
+        "referer": "http://localhost:8001/storage/content-packages/893631b5-8f29-478a-877d-b56469fdd289/index_lms.html?endpoint=http%3A%2F%2Flocalhost%3A8001%2Fapi%2Fcmi5%2Flrs%2F&fetch=http%3A%2F%2Flocalhost%3A8001%2Fapi%2Fcmi5%2Ffetch%3Ftoken%3Dcd5iELSDMxM31lpqHKLv2i2V4h4lMRMFx1AnRSwYsHx4LWQk7LBeeMLvdY2PV0oV&actor=%7B%22objectType%22%3A%22Agent%22%2C%22name%22%3A%22Admin+User%22%2C%22account%22%3A%7B%22homePage%22%3A%22http%3A%2F%2Flocalhost%3A8001%22%2C%22name%22%3A%2201a01f8c-06cd-735a-b643-75a44be798af%22%7D%7D&registration=77fb113e-ba74-4f67-8fe2-8d4a1b11ea5c&activityId=https%3A%2F%2Fexample.com%2Factivity%2F6obWpQKIKgf_course_id",
+        "accept-encoding": "gzip, deflate, br, zstd",
+        "accept-language": "en-US,en;q=0.9",
+        "cookie": "[redacted]"
+      },
+      "request_body": "{\"id\":\"49f7ca60-a460-45bd-a09f-6b596f24500a\",\"timestamp\":\"2026-08-20T14:22:35.470Z\",\"actor\":{\"objectType\":\"Agent\",\"account\":{\"name\":\"01a01f8c-06cd-735a-b643-75a44be798af\",\"homePage\":\"http://localhost:8001\"},\"name\":\"Admin User\"},\"verb\":{\"id\":\"http://adlnet.gov/expapi/verbs/attempted\",\"display\":{\"und\":\"attempted\"}},\"result\":{\"completion\":false},\"context\":{\"registration\":\"77fb113e-ba74-4f67-8fe2-8d4a1b11ea5c\",\"extensions\":{\"https://w3id.org/xapi/cmi5/context/extensions/sessionid\":\"01a01f8d-62e5-7126-9918-ad2bc8c9ee24\"},\"contextActivities\":{\"grouping\":[{\"id\":\"https://example.com/course/6obWpQKIKgf_course_id\",\"objectType\":\"Activity\"}]}},\"object\":{\"id\":\"https://example.com/activity/6obWpQKIKgf_course_id\",\"objectType\":\"Activity\",\"definition\":{\"type\":\"http://adlnet.gov/expapi/activities/course\",\"name\":{\"und\":\"Using States, Layers, and Triggers\"},\"description\":{\"und\":\"\"}}}}",
+      "request_bytes": 877,
+      "response_body": "",
+      "response_bytes": 0
+    },
+    {
+      "id": "01a01f8d-6617-73bd-81d8-7fbf638547c3",
+      "at": "2026-08-20T14:22:35.537119Z",
+      "method": "PUT",
+      "path": "/api/cmi5/lrs/statements",
+      "query": {
+        "statementId": "0d6384fc-2257-4991-84bb-31b8a67aa840"
+      },
+      "status": 204,
+      "handled": true,
+      "duration_ms": 6,
+      "request_headers": {
+        "host": "localhost:8001",
+        "connection": "keep-alive",
+        "content-length": "801",
+        "sec-ch-ua-platform": "\"Linux\"",
+        "authorization": "[redacted]",
+        "user-agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/144.0.0.0 Safari/537.36",
+        "x-experience-api-version": "1.0.2",
+        "sec-ch-ua": "\"Not(A:Brand\";v=\"8\", \"Chromium\";v=\"144\", \"Google Chrome\";v=\"144\"",
+        "content-type": "application/json",
+        "sec-ch-ua-mobile": "?0",
+        "accept": "*/*",
+        "origin": "http://localhost:8001",
+        "sec-fetch-site": "same-origin",
+        "sec-fetch-mode": "cors",
+        "sec-fetch-dest": "empty",
+        "referer": "http://localhost:8001/storage/content-packages/893631b5-8f29-478a-877d-b56469fdd289/index_lms.html?endpoint=http%3A%2F%2Flocalhost%3A8001%2Fapi%2Fcmi5%2Flrs%2F&fetch=http%3A%2F%2Flocalhost%3A8001%2Fapi%2Fcmi5%2Ffetch%3Ftoken%3Dcd5iELSDMxM31lpqHKLv2i2V4h4lMRMFx1AnRSwYsHx4LWQk7LBeeMLvdY2PV0oV&actor=%7B%22objectType%22%3A%22Agent%22%2C%22name%22%3A%22Admin+User%22%2C%22account%22%3A%7B%22homePage%22%3A%22http%3A%2F%2Flocalhost%3A8001%22%2C%22name%22%3A%2201a01f8c-06cd-735a-b643-75a44be798af%22%7D%7D&registration=77fb113e-ba74-4f67-8fe2-8d4a1b11ea5c&activityId=https%3A%2F%2Fexample.com%2Factivity%2F6obWpQKIKgf_course_id",
+        "accept-encoding": "gzip, deflate, br, zstd",
+        "accept-language": "en-US,en;q=0.9",
+        "cookie": "[redacted]"
+      },
+      "request_body": "{\"id\":\"0d6384fc-2257-4991-84bb-31b8a67aa840\",\"timestamp\":\"2026-08-20T14:22:35.527Z\",\"actor\":{\"objectType\":\"Agent\",\"account\":{\"name\":\"01a01f8c-06cd-735a-b643-75a44be798af\",\"homePage\":\"http://localhost:8001\"},\"name\":\"Admin User\"},\"verb\":{\"id\":\"http://adlnet.gov/expapi/verbs/experienced\",\"display\":{\"und\":\"experienced\"}},\"context\":{\"registration\":\"77fb113e-ba74-4f67-8fe2-8d4a1b11ea5c\",\"extensions\":{\"https://w3id.org/xapi/cmi5/context/extensions/sessionid\":\"01a01f8d-62e5-7126-9918-ad2bc8c9ee24\"},\"contextActivities\":{\"grouping\":[{\"id\":\"https://example.com/course/6obWpQKIKgf_course_id\",\"objectType\":\"Activity\"}]}},\"object\":{\"id\":\"https://example.com/activity/6obWpQKIKgf_course_id\",\"objectType\":\"Activity\",\"definition\":{\"type\":\"http://adlnet.gov/expapi/activities/module\",\"name\":{},\"description\":{}}}}",
+      "request_bytes": 801,
+      "response_body": "",
+      "response_bytes": 0
+    },
+    {
+      "id": "01a01f8d-695d-72e2-9aae-24c6d71b3014",
+      "at": "2026-08-20T14:22:36.373703Z",
+      "method": "PUT",
+      "path": "/api/cmi5/lrs/statements",
+      "query": {
+        "statementId": "d02d28af-20a1-4d0b-8362-300ff0d53725"
+      },
+      "status": 204,
+      "handled": true,
+      "duration_ms": 7,
+      "request_headers": {
+        "host": "localhost:8001",
+        "connection": "keep-alive",
+        "content-length": "826",
+        "sec-ch-ua-platform": "\"Linux\"",
+        "authorization": "[redacted]",
+        "user-agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/144.0.0.0 Safari/537.36",
+        "x-experience-api-version": "1.0.2",
+        "sec-ch-ua": "\"Not(A:Brand\";v=\"8\", \"Chromium\";v=\"144\", \"Google Chrome\";v=\"144\"",
+        "content-type": "application/json",
+        "sec-ch-ua-mobile": "?0",
+        "accept": "*/*",
+        "origin": "http://localhost:8001",
+        "sec-fetch-site": "same-origin",
+        "sec-fetch-mode": "cors",
+        "sec-fetch-dest": "empty",
+        "referer": "http://localhost:8001/storage/content-packages/893631b5-8f29-478a-877d-b56469fdd289/index_lms.html?endpoint=http%3A%2F%2Flocalhost%3A8001%2Fapi%2Fcmi5%2Flrs%2F&fetch=http%3A%2F%2Flocalhost%3A8001%2Fapi%2Fcmi5%2Ffetch%3Ftoken%3Dcd5iELSDMxM31lpqHKLv2i2V4h4lMRMFx1AnRSwYsHx4LWQk7LBeeMLvdY2PV0oV&actor=%7B%22objectType%22%3A%22Agent%22%2C%22name%22%3A%22Admin+User%22%2C%22account%22%3A%7B%22homePage%22%3A%22http%3A%2F%2Flocalhost%3A8001%22%2C%22name%22%3A%2201a01f8c-06cd-735a-b643-75a44be798af%22%7D%7D&registration=77fb113e-ba74-4f67-8fe2-8d4a1b11ea5c&activityId=https%3A%2F%2Fexample.com%2Factivity%2F6obWpQKIKgf_course_id",
+        "accept-encoding": "gzip, deflate, br, zstd",
+        "accept-language": "en-US,en;q=0.9",
+        "cookie": "[redacted]"
+      },
+      "request_body": "{\"id\":\"d02d28af-20a1-4d0b-8362-300ff0d53725\",\"timestamp\":\"2026-08-20T14:22:36.363Z\",\"actor\":{\"objectType\":\"Agent\",\"account\":{\"name\":\"01a01f8c-06cd-735a-b643-75a44be798af\",\"homePage\":\"http://localhost:8001\"},\"name\":\"Admin User\"},\"verb\":{\"id\":\"http://activitystrea.ms/schema/1.0/leave\",\"display\":{\"en-US\":\"left\"}},\"result\":{\"duration\":\"PT0.88S\"},\"context\":{\"registration\":\"77fb113e-ba74-4f67-8fe2-8d4a1b11ea5c\",\"extensions\":{\"https://w3id.org/xapi/cmi5/context/extensions/sessionid\":\"01a01f8d-62e5-7126-9918-ad2bc8c9ee24\"},\"contextActivities\":{\"grouping\":[{\"id\":\"https://example.com/course/6obWpQKIKgf_course_id\",\"objectType\":\"Activity\"}]}},\"object\":{\"id\":\"https://example.com/activity/6obWpQKIKgf_course_id\",\"objectType\":\"Activity\",\"definition\":{\"type\":\"http://adlnet.gov/expapi/activities/module\",\"name\":{},\"description\":{}}}}",
+      "request_bytes": 826,
+      "response_body": "",
+      "response_bytes": 0
+    },
+    {
+      "id": "01a01f8d-697c-7005-8d12-44548d45d166",
+      "at": "2026-08-20T14:22:36.406014Z",
+      "method": "PUT",
+      "path": "/api/cmi5/lrs/statements",
+      "query": {
+        "statementId": "9e66850a-cbf6-45db-b53f-953bec12860a"
+      },
+      "status": 204,
+      "handled": true,
+      "duration_ms": 6,
+      "request_headers": {
+        "host": "localhost:8001",
+        "connection": "keep-alive",
+        "content-length": "801",
+        "sec-ch-ua-platform": "\"Linux\"",
+        "authorization": "[redacted]",
+        "user-agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/144.0.0.0 Safari/537.36",
+        "x-experience-api-version": "1.0.2",
+        "sec-ch-ua": "\"Not(A:Brand\";v=\"8\", \"Chromium\";v=\"144\", \"Google Chrome\";v=\"144\"",
+        "content-type": "application/json",
+        "sec-ch-ua-mobile": "?0",
+        "accept": "*/*",
+        "origin": "http://localhost:8001",
+        "sec-fetch-site": "same-origin",
+        "sec-fetch-mode": "cors",
+        "sec-fetch-dest": "empty",
+        "referer": "http://localhost:8001/storage/content-packages/893631b5-8f29-478a-877d-b56469fdd289/index_lms.html?endpoint=http%3A%2F%2Flocalhost%3A8001%2Fapi%2Fcmi5%2Flrs%2F&fetch=http%3A%2F%2Flocalhost%3A8001%2Fapi%2Fcmi5%2Ffetch%3Ftoken%3Dcd5iELSDMxM31lpqHKLv2i2V4h4lMRMFx1AnRSwYsHx4LWQk7LBeeMLvdY2PV0oV&actor=%7B%22objectType%22%3A%22Agent%22%2C%22name%22%3A%22Admin+User%22%2C%22account%22%3A%7B%22homePage%22%3A%22http%3A%2F%2Flocalhost%3A8001%22%2C%22name%22%3A%2201a01f8c-06cd-735a-b643-75a44be798af%22%7D%7D&registration=77fb113e-ba74-4f67-8fe2-8d4a1b11ea5c&activityId=https%3A%2F%2Fexample.com%2Factivity%2F6obWpQKIKgf_course_id",
+        "accept-encoding": "gzip, deflate, br, zstd",
+        "accept-language": "en-US,en;q=0.9",
+        "cookie": "[redacted]"
+      },
+      "request_body": "{\"id\":\"9e66850a-cbf6-45db-b53f-953bec12860a\",\"timestamp\":\"2026-08-20T14:22:36.397Z\",\"actor\":{\"objectType\":\"Agent\",\"account\":{\"name\":\"01a01f8c-06cd-735a-b643-75a44be798af\",\"homePage\":\"http://localhost:8001\"},\"name\":\"Admin User\"},\"verb\":{\"id\":\"http://adlnet.gov/expapi/verbs/experienced\",\"display\":{\"und\":\"experienced\"}},\"context\":{\"registration\":\"77fb113e-ba74-4f67-8fe2-8d4a1b11ea5c\",\"extensions\":{\"https://w3id.org/xapi/cmi5/context/extensions/sessionid\":\"01a01f8d-62e5-7126-9918-ad2bc8c9ee24\"},\"contextActivities\":{\"grouping\":[{\"id\":\"https://example.com/course/6obWpQKIKgf_course_id\",\"objectType\":\"Activity\"}]}},\"object\":{\"id\":\"https://example.com/activity/6obWpQKIKgf_course_id\",\"objectType\":\"Activity\",\"definition\":{\"type\":\"http://adlnet.gov/expapi/activities/module\",\"name\":{},\"description\":{}}}}",
+      "request_bytes": 801,
+      "response_body": "",
+      "response_bytes": 0
+    },
+    {
+      "id": "01a01f8d-6ab9-729b-865e-9ccc758bdcaf",
+      "at": "2026-08-20T14:22:36.723404Z",
+      "method": "PUT",
+      "path": "/api/cmi5/lrs/statements",
+      "query": {
+        "statementId": "34a2c74c-d63e-446c-92c4-57a0cbda8508"
+      },
+      "status": 204,
+      "handled": true,
+      "duration_ms": 6,
+      "request_headers": {
+        "host": "localhost:8001",
+        "connection": "keep-alive",
+        "content-length": "826",
+        "sec-ch-ua-platform": "\"Linux\"",
+        "authorization": "[redacted]",
+        "user-agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/144.0.0.0 Safari/537.36",
+        "x-experience-api-version": "1.0.2",
+        "sec-ch-ua": "\"Not(A:Brand\";v=\"8\", \"Chromium\";v=\"144\", \"Google Chrome\";v=\"144\"",
+        "content-type": "application/json",
+        "sec-ch-ua-mobile": "?0",
+        "accept": "*/*",
+        "origin": "http://localhost:8001",
+        "sec-fetch-site": "same-origin",
+        "sec-fetch-mode": "cors",
+        "sec-fetch-dest": "empty",
+        "referer": "http://localhost:8001/storage/content-packages/893631b5-8f29-478a-877d-b56469fdd289/index_lms.html?endpoint=http%3A%2F%2Flocalhost%3A8001%2Fapi%2Fcmi5%2Flrs%2F&fetch=http%3A%2F%2Flocalhost%3A8001%2Fapi%2Fcmi5%2Ffetch%3Ftoken%3Dcd5iELSDMxM31lpqHKLv2i2V4h4lMRMFx1AnRSwYsHx4LWQk7LBeeMLvdY2PV0oV&actor=%7B%22objectType%22%3A%22Agent%22%2C%22name%22%3A%22Admin+User%22%2C%22account%22%3A%7B%22homePage%22%3A%22http%3A%2F%2Flocalhost%3A8001%22%2C%22name%22%3A%2201a01f8c-06cd-735a-b643-75a44be798af%22%7D%7D&registration=77fb113e-ba74-4f67-8fe2-8d4a1b11ea5c&activityId=https%3A%2F%2Fexample.com%2Factivity%2F6obWpQKIKgf_course_id",
+        "accept-encoding": "gzip, deflate, br, zstd",
+        "accept-language": "en-US,en;q=0.9",
+        "cookie": "[redacted]"
+      },
+      "request_body": "{\"id\":\"34a2c74c-d63e-446c-92c4-57a0cbda8508\",\"timestamp\":\"2026-08-20T14:22:36.714Z\",\"actor\":{\"objectType\":\"Agent\",\"account\":{\"name\":\"01a01f8c-06cd-735a-b643-75a44be798af\",\"homePage\":\"http://localhost:8001\"},\"name\":\"Admin User\"},\"verb\":{\"id\":\"http://activitystrea.ms/schema/1.0/leave\",\"display\":{\"en-US\":\"left\"}},\"result\":{\"duration\":\"PT0.33S\"},\"context\":{\"registration\":\"77fb113e-ba74-4f67-8fe2-8d4a1b11ea5c\",\"extensions\":{\"https://w3id.org/xapi/cmi5/context/extensions/sessionid\":\"01a01f8d-62e5-7126-9918-ad2bc8c9ee24\"},\"contextActivities\":{\"grouping\":[{\"id\":\"https://example.com/course/6obWpQKIKgf_course_id\",\"objectType\":\"Activity\"}]}},\"object\":{\"id\":\"https://example.com/activity/6obWpQKIKgf_course_id\",\"objectType\":\"Activity\",\"definition\":{\"type\":\"http://adlnet.gov/expapi/activities/module\",\"name\":{},\"description\":{}}}}",
+      "request_bytes": 826,
+      "response_body": "",
+      "response_bytes": 0
+    },
+    {
+      "id": "01a01f8d-6af7-73f7-b2e8-c7eb40445907",
+      "at": "2026-08-20T14:22:36.784423Z",
+      "method": "PUT",
+      "path": "/api/cmi5/lrs/statements",
+      "query": {
+        "statementId": "b55b48f9-69d0-4c86-8d5a-da2e51992db6"
+      },
+      "status": 204,
+      "handled": true,
+      "duration_ms": 7,
+      "request_headers": {
+        "host": "localhost:8001",
+        "connection": "keep-alive",
+        "content-length": "801",
+        "sec-ch-ua-platform": "\"Linux\"",
+        "authorization": "[redacted]",
+        "user-agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/144.0.0.0 Safari/537.36",
+        "x-experience-api-version": "1.0.2",
+        "sec-ch-ua": "\"Not(A:Brand\";v=\"8\", \"Chromium\";v=\"144\", \"Google Chrome\";v=\"144\"",
+        "content-type": "application/json",
+        "sec-ch-ua-mobile": "?0",
+        "accept": "*/*",
+        "origin": "http://localhost:8001",
+        "sec-fetch-site": "same-origin",
+        "sec-fetch-mode": "cors",
+        "sec-fetch-dest": "empty",
+        "referer": "http://localhost:8001/storage/content-packages/893631b5-8f29-478a-877d-b56469fdd289/index_lms.html?endpoint=http%3A%2F%2Flocalhost%3A8001%2Fapi%2Fcmi5%2Flrs%2F&fetch=http%3A%2F%2Flocalhost%3A8001%2Fapi%2Fcmi5%2Ffetch%3Ftoken%3Dcd5iELSDMxM31lpqHKLv2i2V4h4lMRMFx1AnRSwYsHx4LWQk7LBeeMLvdY2PV0oV&actor=%7B%22objectType%22%3A%22Agent%22%2C%22name%22%3A%22Admin+User%22%2C%22account%22%3A%7B%22homePage%22%3A%22http%3A%2F%2Flocalhost%3A8001%22%2C%22name%22%3A%2201a01f8c-06cd-735a-b643-75a44be798af%22%7D%7D&registration=77fb113e-ba74-4f67-8fe2-8d4a1b11ea5c&activityId=https%3A%2F%2Fexample.com%2Factivity%2F6obWpQKIKgf_course_id",
+        "accept-encoding": "gzip, deflate, br, zstd",
+        "accept-language": "en-US,en;q=0.9",
+        "cookie": "[redacted]"
+      },
+      "request_body": "{\"id\":\"b55b48f9-69d0-4c86-8d5a-da2e51992db6\",\"timestamp\":\"2026-08-20T14:22:36.772Z\",\"actor\":{\"objectType\":\"Agent\",\"account\":{\"name\":\"01a01f8c-06cd-735a-b643-75a44be798af\",\"homePage\":\"http://localhost:8001\"},\"name\":\"Admin User\"},\"verb\":{\"id\":\"http://adlnet.gov/expapi/verbs/experienced\",\"display\":{\"und\":\"experienced\"}},\"context\":{\"registration\":\"77fb113e-ba74-4f67-8fe2-8d4a1b11ea5c\",\"extensions\":{\"https://w3id.org/xapi/cmi5/context/extensions/sessionid\":\"01a01f8d-62e5-7126-9918-ad2bc8c9ee24\"},\"contextActivities\":{\"grouping\":[{\"id\":\"https://example.com/course/6obWpQKIKgf_course_id\",\"objectType\":\"Activity\"}]}},\"object\":{\"id\":\"https://example.com/activity/6obWpQKIKgf_course_id\",\"objectType\":\"Activity\",\"definition\":{\"type\":\"http://adlnet.gov/expapi/activities/module\",\"name\":{},\"description\":{}}}}",
+      "request_bytes": 801,
+      "response_body": "",
+      "response_bytes": 0
+    },
+    {
+      "id": "01a01f8d-6b90-7386-9d3e-1ec7271f8b15",
+      "at": "2026-08-20T14:22:36.940013Z",
+      "method": "PUT",
+      "path": "/api/cmi5/lrs/activities/state",
+      "query": {
+        "stateId": "generic_data",
+        "activityId": "https://example.com/activity/6obWpQKIKgf_course_id",
+        "agent": "{\"objectType\":\"Agent\",\"account\":{\"name\":\"01a01f8c-06cd-735a-b643-75a44be798af\",\"homePage\":\"http://localhost:8001\"},\"name\":\"Admin User\"}",
+        "registration": "77fb113e-ba74-4f67-8fe2-8d4a1b11ea5c"
+      },
+      "status": 204,
+      "handled": true,
+      "duration_ms": 4,
+      "request_headers": {
+        "host": "localhost:8001",
+        "connection": "keep-alive",
+        "content-length": "137",
+        "sec-ch-ua-platform": "\"Linux\"",
+        "authorization": "[redacted]",
+        "user-agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/144.0.0.0 Safari/537.36",
+        "x-experience-api-version": "1.0.2",
+        "sec-ch-ua": "\"Not(A:Brand\";v=\"8\", \"Chromium\";v=\"144\", \"Google Chrome\";v=\"144\"",
+        "content-type": "text/plain",
+        "sec-ch-ua-mobile": "?0",
+        "accept": "*/*",
+        "origin": "http://localhost:8001",
+        "sec-fetch-site": "same-origin",
+        "sec-fetch-mode": "cors",
+        "sec-fetch-dest": "empty",
+        "referer": "http://localhost:8001/storage/content-packages/893631b5-8f29-478a-877d-b56469fdd289/index_lms.html?endpoint=http%3A%2F%2Flocalhost%3A8001%2Fapi%2Fcmi5%2Flrs%2F&fetch=http%3A%2F%2Flocalhost%3A8001%2Fapi%2Fcmi5%2Ffetch%3Ftoken%3Dcd5iELSDMxM31lpqHKLv2i2V4h4lMRMFx1AnRSwYsHx4LWQk7LBeeMLvdY2PV0oV&actor=%7B%22objectType%22%3A%22Agent%22%2C%22name%22%3A%22Admin+User%22%2C%22account%22%3A%7B%22homePage%22%3A%22http%3A%2F%2Flocalhost%3A8001%22%2C%22name%22%3A%2201a01f8c-06cd-735a-b643-75a44be798af%22%7D%7D&registration=77fb113e-ba74-4f67-8fe2-8d4a1b11ea5c&activityId=https%3A%2F%2Fexample.com%2Factivity%2F6obWpQKIKgf_course_id",
+        "accept-encoding": "gzip, deflate, br, zstd",
+        "accept-language": "en-US,en;q=0.9",
+        "cookie": "[redacted]"
+      },
+      "request_body": "262106304060qon1001212f0101101012012120D2001^1^v_player.6Sqdv0XqqVk.69um87bBkJ200ML62Ld2102Ycw3400344030003400340034003400340000001002000",
+      "request_bytes": 137,
+      "response_body": "",
+      "response_bytes": 0
+    },
+    {
+      "id": "01a01f8d-6c8f-7259-865a-17ad6f57f6a1",
+      "at": "2026-08-20T14:22:37.190406Z",
+      "method": "PUT",
+      "path": "/api/cmi5/lrs/statements",
+      "query": {
+        "statementId": "56d335f1-9f28-41c0-913b-0ad3db27db4f"
+      },
+      "status": 204,
+      "handled": true,
+      "duration_ms": 8,
+      "request_headers": {
+        "host": "localhost:8001",
+        "connection": "keep-alive",
+        "content-length": "826",
+        "sec-ch-ua-platform": "\"Linux\"",
+        "authorization": "[redacted]",
+        "user-agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/144.0.0.0 Safari/537.36",
+        "x-experience-api-version": "1.0.2",
+        "sec-ch-ua": "\"Not(A:Brand\";v=\"8\", \"Chromium\";v=\"144\", \"Google Chrome\";v=\"144\"",
+        "content-type": "application/json",
+        "sec-ch-ua-mobile": "?0",
+        "accept": "*/*",
+        "origin": "http://localhost:8001",
+        "sec-fetch-site": "same-origin",
+        "sec-fetch-mode": "cors",
+        "sec-fetch-dest": "empty",
+        "referer": "http://localhost:8001/storage/content-packages/893631b5-8f29-478a-877d-b56469fdd289/index_lms.html?endpoint=http%3A%2F%2Flocalhost%3A8001%2Fapi%2Fcmi5%2Flrs%2F&fetch=http%3A%2F%2Flocalhost%3A8001%2Fapi%2Fcmi5%2Ffetch%3Ftoken%3Dcd5iELSDMxM31lpqHKLv2i2V4h4lMRMFx1AnRSwYsHx4LWQk7LBeeMLvdY2PV0oV&actor=%7B%22objectType%22%3A%22Agent%22%2C%22name%22%3A%22Admin+User%22%2C%22account%22%3A%7B%22homePage%22%3A%22http%3A%2F%2Flocalhost%3A8001%22%2C%22name%22%3A%2201a01f8c-06cd-735a-b643-75a44be798af%22%7D%7D&registration=77fb113e-ba74-4f67-8fe2-8d4a1b11ea5c&activityId=https%3A%2F%2Fexample.com%2Factivity%2F6obWpQKIKgf_course_id",
+        "accept-encoding": "gzip, deflate, br, zstd",
+        "accept-language": "en-US,en;q=0.9",
+        "cookie": "[redacted]"
+      },
+      "request_body": "{\"id\":\"56d335f1-9f28-41c0-913b-0ad3db27db4f\",\"timestamp\":\"2026-08-20T14:22:37.178Z\",\"actor\":{\"objectType\":\"Agent\",\"account\":{\"name\":\"01a01f8c-06cd-735a-b643-75a44be798af\",\"homePage\":\"http://localhost:8001\"},\"name\":\"Admin User\"},\"verb\":{\"id\":\"http://activitystrea.ms/schema/1.0/leave\",\"display\":{\"en-US\":\"left\"}},\"result\":{\"duration\":\"PT0.45S\"},\"context\":{\"registration\":\"77fb113e-ba74-4f67-8fe2-8d4a1b11ea5c\",\"extensions\":{\"https://w3id.org/xapi/cmi5/context/extensions/sessionid\":\"01a01f8d-62e5-7126-9918-ad2bc8c9ee24\"},\"contextActivities\":{\"grouping\":[{\"id\":\"https://example.com/course/6obWpQKIKgf_course_id\",\"objectType\":\"Activity\"}]}},\"object\":{\"id\":\"https://example.com/activity/6obWpQKIKgf_course_id\",\"objectType\":\"Activity\",\"definition\":{\"type\":\"http://adlnet.gov/expapi/activities/module\",\"name\":{},\"description\":{}}}}",
+      "request_bytes": 826,
+      "response_body": "",
+      "response_bytes": 0
+    },
+    {
+      "id": "01a01f8d-6cba-736d-a594-960b0c4d6cf8",
+      "at": "2026-08-20T14:22:37.236516Z",
+      "method": "PUT",
+      "path": "/api/cmi5/lrs/statements",
+      "query": {
+        "statementId": "f4741ca6-1fe2-48e9-8f57-d36f5c0f14b2"
+      },
+      "status": 204,
+      "handled": true,
+      "duration_ms": 6,
+      "request_headers": {
+        "host": "localhost:8001",
+        "connection": "keep-alive",
+        "content-length": "801",
+        "sec-ch-ua-platform": "\"Linux\"",
+        "authorization": "[redacted]",
+        "user-agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/144.0.0.0 Safari/537.36",
+        "x-experience-api-version": "1.0.2",
+        "sec-ch-ua": "\"Not(A:Brand\";v=\"8\", \"Chromium\";v=\"144\", \"Google Chrome\";v=\"144\"",
+        "content-type": "application/json",
+        "sec-ch-ua-mobile": "?0",
+        "accept": "*/*",
+        "origin": "http://localhost:8001",
+        "sec-fetch-site": "same-origin",
+        "sec-fetch-mode": "cors",
+        "sec-fetch-dest": "empty",
+        "referer": "http://localhost:8001/storage/content-packages/893631b5-8f29-478a-877d-b56469fdd289/index_lms.html?endpoint=http%3A%2F%2Flocalhost%3A8001%2Fapi%2Fcmi5%2Flrs%2F&fetch=http%3A%2F%2Flocalhost%3A8001%2Fapi%2Fcmi5%2Ffetch%3Ftoken%3Dcd5iELSDMxM31lpqHKLv2i2V4h4lMRMFx1AnRSwYsHx4LWQk7LBeeMLvdY2PV0oV&actor=%7B%22objectType%22%3A%22Agent%22%2C%22name%22%3A%22Admin+User%22%2C%22account%22%3A%7B%22homePage%22%3A%22http%3A%2F%2Flocalhost%3A8001%22%2C%22name%22%3A%2201a01f8c-06cd-735a-b643-75a44be798af%22%7D%7D&registration=77fb113e-ba74-4f67-8fe2-8d4a1b11ea5c&activityId=https%3A%2F%2Fexample.com%2Factivity%2F6obWpQKIKgf_course_id",
+        "accept-encoding": "gzip, deflate, br, zstd",
+        "accept-language": "en-US,en;q=0.9",
+        "cookie": "[redacted]"
+      },
+      "request_body": "{\"id\":\"f4741ca6-1fe2-48e9-8f57-d36f5c0f14b2\",\"timestamp\":\"2026-08-20T14:22:37.227Z\",\"actor\":{\"objectType\":\"Agent\",\"account\":{\"name\":\"01a01f8c-06cd-735a-b643-75a44be798af\",\"homePage\":\"http://localhost:8001\"},\"name\":\"Admin User\"},\"verb\":{\"id\":\"http://adlnet.gov/expapi/verbs/experienced\",\"display\":{\"und\":\"experienced\"}},\"context\":{\"registration\":\"77fb113e-ba74-4f67-8fe2-8d4a1b11ea5c\",\"extensions\":{\"https://w3id.org/xapi/cmi5/context/extensions/sessionid\":\"01a01f8d-62e5-7126-9918-ad2bc8c9ee24\"},\"contextActivities\":{\"grouping\":[{\"id\":\"https://example.com/course/6obWpQKIKgf_course_id\",\"objectType\":\"Activity\"}]}},\"object\":{\"id\":\"https://example.com/activity/6obWpQKIKgf_course_id\",\"objectType\":\"Activity\",\"definition\":{\"type\":\"http://adlnet.gov/expapi/activities/module\",\"name\":{},\"description\":{}}}}",
+      "request_bytes": 801,
+      "response_body": "",
+      "response_bytes": 0
+    },
+    {
+      "id": "01a01f8d-6ed0-7164-86c1-ae0acca4a86d",
+      "at": "2026-08-20T14:22:37.766458Z",
+      "method": "PUT",
+      "path": "/api/cmi5/lrs/activities/state",
+      "query": {
+        "stateId": "generic_data",
+        "activityId": "https://example.com/activity/6obWpQKIKgf_course_id",
+        "agent": "{\"objectType\":\"Agent\",\"account\":{\"name\":\"01a01f8c-06cd-735a-b643-75a44be798af\",\"homePage\":\"http://localhost:8001\"},\"name\":\"Admin User\"}",
+        "registration": "77fb113e-ba74-4f67-8fe2-8d4a1b11ea5c"
+      },
+      "status": 204,
+      "handled": true,
+      "duration_ms": 10,
+      "request_headers": {
+        "host": "localhost:8001",
+        "connection": "keep-alive",
+        "content-length": "144",
+        "sec-ch-ua-platform": "\"Linux\"",
+        "authorization": "[redacted]",
+        "user-agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/144.0.0.0 Safari/537.36",
+        "x-experience-api-version": "1.0.2",
+        "sec-ch-ua": "\"Not(A:Brand\";v=\"8\", \"Chromium\";v=\"144\", \"Google Chrome\";v=\"144\"",
+        "content-type": "text/plain",
+        "sec-ch-ua-mobile": "?0",
+        "accept": "*/*",
+        "origin": "http://localhost:8001",
+        "sec-fetch-site": "same-origin",
+        "sec-fetch-mode": "cors",
+        "sec-fetch-dest": "empty",
+        "referer": "http://localhost:8001/storage/content-packages/893631b5-8f29-478a-877d-b56469fdd289/index_lms.html?endpoint=http%3A%2F%2Flocalhost%3A8001%2Fapi%2Fcmi5%2Flrs%2F&fetch=http%3A%2F%2Flocalhost%3A8001%2Fapi%2Fcmi5%2Ffetch%3Ftoken%3Dcd5iELSDMxM31lpqHKLv2i2V4h4lMRMFx1AnRSwYsHx4LWQk7LBeeMLvdY2PV0oV&actor=%7B%22objectType%22%3A%22Agent%22%2C%22name%22%3A%22Admin+User%22%2C%22account%22%3A%7B%22homePage%22%3A%22http%3A%2F%2Flocalhost%3A8001%22%2C%22name%22%3A%2201a01f8c-06cd-735a-b643-75a44be798af%22%7D%7D&registration=77fb113e-ba74-4f67-8fe2-8d4a1b11ea5c&activityId=https%3A%2F%2Fexample.com%2Factivity%2F6obWpQKIKgf_course_id",
+        "accept-encoding": "gzip, deflate, br, zstd",
+        "accept-language": "en-US,en;q=0.9",
+        "cookie": "[redacted]"
+      },
+      "request_body": "2d210830406050vts1001112k010110101201212011120D2001^1^v_player.6Sqdv0XqqVk.61JkiZJzDNC00ML62Ld2102Ycw3400344030003400340034003400340000001002000",
+      "request_bytes": 144,
+      "response_body": "",
+      "response_bytes": 0
+    },
+    {
+      "id": "01a01f8d-6ff7-72a3-8063-d45c9cc25f35",
+      "at": "2026-08-20T14:22:38.063141Z",
+      "method": "PUT",
+      "path": "/api/cmi5/lrs/statements",
+      "query": {
+        "statementId": "8f6ee8dc-b6ec-4786-b274-e4ab3439ec17"
+      },
+      "status": 204,
+      "handled": true,
+      "duration_ms": 8,
+      "request_headers": {
+        "host": "localhost:8001",
+        "connection": "keep-alive",
+        "content-length": "826",
+        "sec-ch-ua-platform": "\"Linux\"",
+        "authorization": "[redacted]",
+        "user-agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/144.0.0.0 Safari/537.36",
+        "x-experience-api-version": "1.0.2",
+        "sec-ch-ua": "\"Not(A:Brand\";v=\"8\", \"Chromium\";v=\"144\", \"Google Chrome\";v=\"144\"",
+        "content-type": "application/json",
+        "sec-ch-ua-mobile": "?0",
+        "accept": "*/*",
+        "origin": "http://localhost:8001",
+        "sec-fetch-site": "same-origin",
+        "sec-fetch-mode": "cors",
+        "sec-fetch-dest": "empty",
+        "referer": "http://localhost:8001/storage/content-packages/893631b5-8f29-478a-877d-b56469fdd289/index_lms.html?endpoint=http%3A%2F%2Flocalhost%3A8001%2Fapi%2Fcmi5%2Flrs%2F&fetch=http%3A%2F%2Flocalhost%3A8001%2Fapi%2Fcmi5%2Ffetch%3Ftoken%3Dcd5iELSDMxM31lpqHKLv2i2V4h4lMRMFx1AnRSwYsHx4LWQk7LBeeMLvdY2PV0oV&actor=%7B%22objectType%22%3A%22Agent%22%2C%22name%22%3A%22Admin+User%22%2C%22account%22%3A%7B%22homePage%22%3A%22http%3A%2F%2Flocalhost%3A8001%22%2C%22name%22%3A%2201a01f8c-06cd-735a-b643-75a44be798af%22%7D%7D&registration=77fb113e-ba74-4f67-8fe2-8d4a1b11ea5c&activityId=https%3A%2F%2Fexample.com%2Factivity%2F6obWpQKIKgf_course_id",
+        "accept-encoding": "gzip, deflate, br, zstd",
+        "accept-language": "en-US,en;q=0.9",
+        "cookie": "[redacted]"
+      },
+      "request_body": "{\"id\":\"8f6ee8dc-b6ec-4786-b274-e4ab3439ec17\",\"timestamp\":\"2026-08-20T14:22:38.044Z\",\"actor\":{\"objectType\":\"Agent\",\"account\":{\"name\":\"01a01f8c-06cd-735a-b643-75a44be798af\",\"homePage\":\"http://localhost:8001\"},\"name\":\"Admin User\"},\"verb\":{\"id\":\"http://activitystrea.ms/schema/1.0/leave\",\"display\":{\"en-US\":\"left\"}},\"result\":{\"duration\":\"PT0.85S\"},\"context\":{\"registration\":\"77fb113e-ba74-4f67-8fe2-8d4a1b11ea5c\",\"extensions\":{\"https://w3id.org/xapi/cmi5/context/extensions/sessionid\":\"01a01f8d-62e5-7126-9918-ad2bc8c9ee24\"},\"contextActivities\":{\"grouping\":[{\"id\":\"https://example.com/course/6obWpQKIKgf_course_id\",\"objectType\":\"Activity\"}]}},\"object\":{\"id\":\"https://example.com/activity/6obWpQKIKgf_course_id\",\"objectType\":\"Activity\",\"definition\":{\"type\":\"http://adlnet.gov/expapi/activities/module\",\"name\":{},\"description\":{}}}}",
+      "request_bytes": 826,
+      "response_body": "",
+      "response_bytes": 0
+    },
+    {
+      "id": "01a01f8d-701f-71dc-951b-3519050d703e",
+      "at": "2026-08-20T14:22:38.105280Z",
+      "method": "PUT",
+      "path": "/api/cmi5/lrs/statements",
+      "query": {
+        "statementId": "078fe7f9-eeac-4863-bd1b-aa0521555644"
+      },
+      "status": 204,
+      "handled": true,
+      "duration_ms": 6,
+      "request_headers": {
+        "host": "localhost:8001",
+        "connection": "keep-alive",
+        "content-length": "801",
+        "sec-ch-ua-platform": "\"Linux\"",
+        "authorization": "[redacted]",
+        "user-agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/144.0.0.0 Safari/537.36",
+        "x-experience-api-version": "1.0.2",
+        "sec-ch-ua": "\"Not(A:Brand\";v=\"8\", \"Chromium\";v=\"144\", \"Google Chrome\";v=\"144\"",
+        "content-type": "application/json",
+        "sec-ch-ua-mobile": "?0",
+        "accept": "*/*",
+        "origin": "http://localhost:8001",
+        "sec-fetch-site": "same-origin",
+        "sec-fetch-mode": "cors",
+        "sec-fetch-dest": "empty",
+        "referer": "http://localhost:8001/storage/content-packages/893631b5-8f29-478a-877d-b56469fdd289/index_lms.html?endpoint=http%3A%2F%2Flocalhost%3A8001%2Fapi%2Fcmi5%2Flrs%2F&fetch=http%3A%2F%2Flocalhost%3A8001%2Fapi%2Fcmi5%2Ffetch%3Ftoken%3Dcd5iELSDMxM31lpqHKLv2i2V4h4lMRMFx1AnRSwYsHx4LWQk7LBeeMLvdY2PV0oV&actor=%7B%22objectType%22%3A%22Agent%22%2C%22name%22%3A%22Admin+User%22%2C%22account%22%3A%7B%22homePage%22%3A%22http%3A%2F%2Flocalhost%3A8001%22%2C%22name%22%3A%2201a01f8c-06cd-735a-b643-75a44be798af%22%7D%7D&registration=77fb113e-ba74-4f67-8fe2-8d4a1b11ea5c&activityId=https%3A%2F%2Fexample.com%2Factivity%2F6obWpQKIKgf_course_id",
+        "accept-encoding": "gzip, deflate, br, zstd",
+        "accept-language": "en-US,en;q=0.9",
+        "cookie": "[redacted]"
+      },
+      "request_body": "{\"id\":\"078fe7f9-eeac-4863-bd1b-aa0521555644\",\"timestamp\":\"2026-08-20T14:22:38.097Z\",\"actor\":{\"objectType\":\"Agent\",\"account\":{\"name\":\"01a01f8c-06cd-735a-b643-75a44be798af\",\"homePage\":\"http://localhost:8001\"},\"name\":\"Admin User\"},\"verb\":{\"id\":\"http://adlnet.gov/expapi/verbs/experienced\",\"display\":{\"und\":\"experienced\"}},\"context\":{\"registration\":\"77fb113e-ba74-4f67-8fe2-8d4a1b11ea5c\",\"extensions\":{\"https://w3id.org/xapi/cmi5/context/extensions/sessionid\":\"01a01f8d-62e5-7126-9918-ad2bc8c9ee24\"},\"contextActivities\":{\"grouping\":[{\"id\":\"https://example.com/course/6obWpQKIKgf_course_id\",\"objectType\":\"Activity\"}]}},\"object\":{\"id\":\"https://example.com/activity/6obWpQKIKgf_course_id\",\"objectType\":\"Activity\",\"definition\":{\"type\":\"http://adlnet.gov/expapi/activities/module\",\"name\":{},\"description\":{}}}}",
+      "request_bytes": 801,
+      "response_body": "",
+      "response_bytes": 0
+    },
+    {
+      "id": "01a01f8d-71bf-714d-b01b-456c006ccd44",
+      "at": "2026-08-20T14:22:38.522940Z",
+      "method": "PUT",
+      "path": "/api/cmi5/lrs/statements",
+      "query": {
+        "statementId": "af012810-ee4c-40c3-80ff-23e930faad11"
+      },
+      "status": 204,
+      "handled": true,
+      "duration_ms": 5,
+      "request_headers": {
+        "host": "localhost:8001",
+        "connection": "keep-alive",
+        "content-length": "826",
+        "sec-ch-ua-platform": "\"Linux\"",
+        "authorization": "[redacted]",
+        "user-agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/144.0.0.0 Safari/537.36",
+        "x-experience-api-version": "1.0.2",
+        "sec-ch-ua": "\"Not(A:Brand\";v=\"8\", \"Chromium\";v=\"144\", \"Google Chrome\";v=\"144\"",
+        "content-type": "application/json",
+        "sec-ch-ua-mobile": "?0",
+        "accept": "*/*",
+        "origin": "http://localhost:8001",
+        "sec-fetch-site": "same-origin",
+        "sec-fetch-mode": "cors",
+        "sec-fetch-dest": "empty",
+        "referer": "http://localhost:8001/storage/content-packages/893631b5-8f29-478a-877d-b56469fdd289/index_lms.html?endpoint=http%3A%2F%2Flocalhost%3A8001%2Fapi%2Fcmi5%2Flrs%2F&fetch=http%3A%2F%2Flocalhost%3A8001%2Fapi%2Fcmi5%2Ffetch%3Ftoken%3Dcd5iELSDMxM31lpqHKLv2i2V4h4lMRMFx1AnRSwYsHx4LWQk7LBeeMLvdY2PV0oV&actor=%7B%22objectType%22%3A%22Agent%22%2C%22name%22%3A%22Admin+User%22%2C%22account%22%3A%7B%22homePage%22%3A%22http%3A%2F%2Flocalhost%3A8001%22%2C%22name%22%3A%2201a01f8c-06cd-735a-b643-75a44be798af%22%7D%7D&registration=77fb113e-ba74-4f67-8fe2-8d4a1b11ea5c&activityId=https%3A%2F%2Fexample.com%2Factivity%2F6obWpQKIKgf_course_id",
+        "accept-encoding": "gzip, deflate, br, zstd",
+        "accept-language": "en-US,en;q=0.9",
+        "cookie": "[redacted]"
+      },
+      "request_body": "{\"id\":\"af012810-ee4c-40c3-80ff-23e930faad11\",\"timestamp\":\"2026-08-20T14:22:38.508Z\",\"actor\":{\"objectType\":\"Agent\",\"account\":{\"name\":\"01a01f8c-06cd-735a-b643-75a44be798af\",\"homePage\":\"http://localhost:8001\"},\"name\":\"Admin User\"},\"verb\":{\"id\":\"http://activitystrea.ms/schema/1.0/leave\",\"display\":{\"en-US\":\"left\"}},\"result\":{\"duration\":\"PT0.45S\"},\"context\":{\"registration\":\"77fb113e-ba74-4f67-8fe2-8d4a1b11ea5c\",\"extensions\":{\"https://w3id.org/xapi/cmi5/context/extensions/sessionid\":\"01a01f8d-62e5-7126-9918-ad2bc8c9ee24\"},\"contextActivities\":{\"grouping\":[{\"id\":\"https://example.com/course/6obWpQKIKgf_course_id\",\"objectType\":\"Activity\"}]}},\"object\":{\"id\":\"https://example.com/activity/6obWpQKIKgf_course_id\",\"objectType\":\"Activity\",\"definition\":{\"type\":\"http://adlnet.gov/expapi/activities/module\",\"name\":{},\"description\":{}}}}",
+      "request_bytes": 826,
+      "response_body": "",
+      "response_bytes": 0
+    },
+    {
+      "id": "01a01f8d-71e7-7050-a772-f682efdac51a",
+      "at": "2026-08-20T14:22:38.561696Z",
+      "method": "PUT",
+      "path": "/api/cmi5/lrs/statements",
+      "query": {
+        "statementId": "21d07a87-6791-48ee-90b1-c668cba0f8d3"
+      },
+      "status": 204,
+      "handled": true,
+      "duration_ms": 5,
+      "request_headers": {
+        "host": "localhost:8001",
+        "connection": "keep-alive",
+        "content-length": "801",
+        "sec-ch-ua-platform": "\"Linux\"",
+        "authorization": "[redacted]",
+        "user-agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/144.0.0.0 Safari/537.36",
+        "x-experience-api-version": "1.0.2",
+        "sec-ch-ua": "\"Not(A:Brand\";v=\"8\", \"Chromium\";v=\"144\", \"Google Chrome\";v=\"144\"",
+        "content-type": "application/json",
+        "sec-ch-ua-mobile": "?0",
+        "accept": "*/*",
+        "origin": "http://localhost:8001",
+        "sec-fetch-site": "same-origin",
+        "sec-fetch-mode": "cors",
+        "sec-fetch-dest": "empty",
+        "referer": "http://localhost:8001/storage/content-packages/893631b5-8f29-478a-877d-b56469fdd289/index_lms.html?endpoint=http%3A%2F%2Flocalhost%3A8001%2Fapi%2Fcmi5%2Flrs%2F&fetch=http%3A%2F%2Flocalhost%3A8001%2Fapi%2Fcmi5%2Ffetch%3Ftoken%3Dcd5iELSDMxM31lpqHKLv2i2V4h4lMRMFx1AnRSwYsHx4LWQk7LBeeMLvdY2PV0oV&actor=%7B%22objectType%22%3A%22Agent%22%2C%22name%22%3A%22Admin+User%22%2C%22account%22%3A%7B%22homePage%22%3A%22http%3A%2F%2Flocalhost%3A8001%22%2C%22name%22%3A%2201a01f8c-06cd-735a-b643-75a44be798af%22%7D%7D&registration=77fb113e-ba74-4f67-8fe2-8d4a1b11ea5c&activityId=https%3A%2F%2Fexample.com%2Factivity%2F6obWpQKIKgf_course_id",
+        "accept-encoding": "gzip, deflate, br, zstd",
+        "accept-language": "en-US,en;q=0.9",
+        "cookie": "[redacted]"
+      },
+      "request_body": "{\"id\":\"21d07a87-6791-48ee-90b1-c668cba0f8d3\",\"timestamp\":\"2026-08-20T14:22:38.553Z\",\"actor\":{\"objectType\":\"Agent\",\"account\":{\"name\":\"01a01f8c-06cd-735a-b643-75a44be798af\",\"homePage\":\"http://localhost:8001\"},\"name\":\"Admin User\"},\"verb\":{\"id\":\"http://adlnet.gov/expapi/verbs/experienced\",\"display\":{\"und\":\"experienced\"}},\"context\":{\"registration\":\"77fb113e-ba74-4f67-8fe2-8d4a1b11ea5c\",\"extensions\":{\"https://w3id.org/xapi/cmi5/context/extensions/sessionid\":\"01a01f8d-62e5-7126-9918-ad2bc8c9ee24\"},\"contextActivities\":{\"grouping\":[{\"id\":\"https://example.com/course/6obWpQKIKgf_course_id\",\"objectType\":\"Activity\"}]}},\"object\":{\"id\":\"https://example.com/activity/6obWpQKIKgf_course_id\",\"objectType\":\"Activity\",\"definition\":{\"type\":\"http://adlnet.gov/expapi/activities/module\",\"name\":{},\"description\":{}}}}",
+      "request_bytes": 801,
+      "response_body": "",
+      "response_bytes": 0
+    },
+    {
+      "id": "01a01f8d-7221-70e9-b621-9517ba84d611",
+      "at": "2026-08-20T14:22:38.621290Z",
+      "method": "PUT",
+      "path": "/api/cmi5/lrs/activities/state",
+      "query": {
+        "stateId": "generic_data",
+        "activityId": "https://example.com/activity/6obWpQKIKgf_course_id",
+        "agent": "{\"objectType\":\"Agent\",\"account\":{\"name\":\"01a01f8c-06cd-735a-b643-75a44be798af\",\"homePage\":\"http://localhost:8001\"},\"name\":\"Admin User\"}",
+        "registration": "77fb113e-ba74-4f67-8fe2-8d4a1b11ea5c"
+      },
+      "status": 204,
+      "handled": true,
+      "duration_ms": 4,
+      "request_headers": {
+        "host": "localhost:8001",
+        "connection": "keep-alive",
+        "content-length": "246",
+        "sec-ch-ua-platform": "\"Linux\"",
+        "authorization": "[redacted]",
+        "user-agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/144.0.0.0 Safari/537.36",
+        "x-experience-api-version": "1.0.2",
+        "sec-ch-ua": "\"Not(A:Brand\";v=\"8\", \"Chromium\";v=\"144\", \"Google Chrome\";v=\"144\"",
+        "content-type": "text/plain",
+        "sec-ch-ua-mobile": "?0",
+        "accept": "*/*",
+        "origin": "http://localhost:8001",
+        "sec-fetch-site": "same-origin",
+        "sec-fetch-mode": "cors",
+        "sec-fetch-dest": "empty",
+        "referer": "http://localhost:8001/storage/content-packages/893631b5-8f29-478a-877d-b56469fdd289/index_lms.html?endpoint=http%3A%2F%2Flocalhost%3A8001%2Fapi%2Fcmi5%2Flrs%2F&fetch=http%3A%2F%2Flocalhost%3A8001%2Fapi%2Fcmi5%2Ffetch%3Ftoken%3Dcd5iELSDMxM31lpqHKLv2i2V4h4lMRMFx1AnRSwYsHx4LWQk7LBeeMLvdY2PV0oV&actor=%7B%22objectType%22%3A%22Agent%22%2C%22name%22%3A%22Admin+User%22%2C%22account%22%3A%7B%22homePage%22%3A%22http%3A%2F%2Flocalhost%3A8001%22%2C%22name%22%3A%2201a01f8c-06cd-735a-b643-75a44be798af%22%7D%7D&registration=77fb113e-ba74-4f67-8fe2-8d4a1b11ea5c&activityId=https%3A%2F%2Fexample.com%2Factivity%2F6obWpQKIKgf_course_id",
+        "accept-encoding": "gzip, deflate, br, zstd",
+        "accept-language": "en-US,en;q=0.9",
+        "cookie": "[redacted]"
+      },
+      "request_body": "2P310c304060507080FDC1001013u0101101012012120111201312010130D2001^1^v_player.6iGUtcGjBJ7.6B8SyWe7DGe00ML62Ld2102Ycw340034403000340034003400340034000000~2m1~2i162472102H6~2013400340034003440344034003440344034003440344034003440344034003400000002000",
+      "request_bytes": 246,
+      "response_body": "",
+      "response_bytes": 0
+    },
+    {
+      "id": "01a01f8d-7950-73ea-9373-78b25c73ed41",
+      "at": "2026-08-20T14:22:40.456444Z",
+      "method": "PUT",
+      "path": "/api/cmi5/lrs/statements",
+      "query": {
+        "statementId": "5d23940a-fea8-4ebf-871b-2c002c095a09"
+      },
+      "status": 204,
+      "handled": true,
+      "duration_ms": 8,
+      "request_headers": {
+        "host": "localhost:8001",
+        "connection": "keep-alive",
+        "content-length": "826",
+        "sec-ch-ua-platform": "\"Linux\"",
+        "authorization": "[redacted]",
+        "user-agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/144.0.0.0 Safari/537.36",
+        "x-experience-api-version": "1.0.2",
+        "sec-ch-ua": "\"Not(A:Brand\";v=\"8\", \"Chromium\";v=\"144\", \"Google Chrome\";v=\"144\"",
+        "content-type": "application/json",
+        "sec-ch-ua-mobile": "?0",
+        "accept": "*/*",
+        "origin": "http://localhost:8001",
+        "sec-fetch-site": "same-origin",
+        "sec-fetch-mode": "cors",
+        "sec-fetch-dest": "empty",
+        "referer": "http://localhost:8001/storage/content-packages/893631b5-8f29-478a-877d-b56469fdd289/index_lms.html?endpoint=http%3A%2F%2Flocalhost%3A8001%2Fapi%2Fcmi5%2Flrs%2F&fetch=http%3A%2F%2Flocalhost%3A8001%2Fapi%2Fcmi5%2Ffetch%3Ftoken%3Dcd5iELSDMxM31lpqHKLv2i2V4h4lMRMFx1AnRSwYsHx4LWQk7LBeeMLvdY2PV0oV&actor=%7B%22objectType%22%3A%22Agent%22%2C%22name%22%3A%22Admin+User%22%2C%22account%22%3A%7B%22homePage%22%3A%22http%3A%2F%2Flocalhost%3A8001%22%2C%22name%22%3A%2201a01f8c-06cd-735a-b643-75a44be798af%22%7D%7D&registration=77fb113e-ba74-4f67-8fe2-8d4a1b11ea5c&activityId=https%3A%2F%2Fexample.com%2Factivity%2F6obWpQKIKgf_course_id",
+        "accept-encoding": "gzip, deflate, br, zstd",
+        "accept-language": "en-US,en;q=0.9",
+        "cookie": "[redacted]"
+      },
+      "request_body": "{\"id\":\"5d23940a-fea8-4ebf-871b-2c002c095a09\",\"timestamp\":\"2026-08-20T14:22:40.432Z\",\"actor\":{\"objectType\":\"Agent\",\"account\":{\"name\":\"01a01f8c-06cd-735a-b643-75a44be798af\",\"homePage\":\"http://localhost:8001\"},\"name\":\"Admin User\"},\"verb\":{\"id\":\"http://activitystrea.ms/schema/1.0/leave\",\"display\":{\"en-US\":\"left\"}},\"result\":{\"duration\":\"PT1.92S\"},\"context\":{\"registration\":\"77fb113e-ba74-4f67-8fe2-8d4a1b11ea5c\",\"extensions\":{\"https://w3id.org/xapi/cmi5/context/extensions/sessionid\":\"01a01f8d-62e5-7126-9918-ad2bc8c9ee24\"},\"contextActivities\":{\"grouping\":[{\"id\":\"https://example.com/course/6obWpQKIKgf_course_id\",\"objectType\":\"Activity\"}]}},\"object\":{\"id\":\"https://example.com/activity/6obWpQKIKgf_course_id\",\"objectType\":\"Activity\",\"definition\":{\"type\":\"http://adlnet.gov/expapi/activities/module\",\"name\":{},\"description\":{}}}}",
+      "request_bytes": 826,
+      "response_body": "",
+      "response_bytes": 0
+    },
+    {
+      "id": "01a01f8d-7988-73e7-a8d9-59a6c9027a2f",
+      "at": "2026-08-20T14:22:40.511779Z",
+      "method": "PUT",
+      "path": "/api/cmi5/lrs/statements",
+      "query": {
+        "statementId": "fce1d881-5d31-46ec-bc18-978650ce7061"
+      },
+      "status": 204,
+      "handled": true,
+      "duration_ms": 8,
+      "request_headers": {
+        "host": "localhost:8001",
+        "connection": "keep-alive",
+        "content-length": "801",
+        "sec-ch-ua-platform": "\"Linux\"",
+        "authorization": "[redacted]",
+        "user-agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/144.0.0.0 Safari/537.36",
+        "x-experience-api-version": "1.0.2",
+        "sec-ch-ua": "\"Not(A:Brand\";v=\"8\", \"Chromium\";v=\"144\", \"Google Chrome\";v=\"144\"",
+        "content-type": "application/json",
+        "sec-ch-ua-mobile": "?0",
+        "accept": "*/*",
+        "origin": "http://localhost:8001",
+        "sec-fetch-site": "same-origin",
+        "sec-fetch-mode": "cors",
+        "sec-fetch-dest": "empty",
+        "referer": "http://localhost:8001/storage/content-packages/893631b5-8f29-478a-877d-b56469fdd289/index_lms.html?endpoint=http%3A%2F%2Flocalhost%3A8001%2Fapi%2Fcmi5%2Flrs%2F&fetch=http%3A%2F%2Flocalhost%3A8001%2Fapi%2Fcmi5%2Ffetch%3Ftoken%3Dcd5iELSDMxM31lpqHKLv2i2V4h4lMRMFx1AnRSwYsHx4LWQk7LBeeMLvdY2PV0oV&actor=%7B%22objectType%22%3A%22Agent%22%2C%22name%22%3A%22Admin+User%22%2C%22account%22%3A%7B%22homePage%22%3A%22http%3A%2F%2Flocalhost%3A8001%22%2C%22name%22%3A%2201a01f8c-06cd-735a-b643-75a44be798af%22%7D%7D&registration=77fb113e-ba74-4f67-8fe2-8d4a1b11ea5c&activityId=https%3A%2F%2Fexample.com%2Factivity%2F6obWpQKIKgf_course_id",
+        "accept-encoding": "gzip, deflate, br, zstd",
+        "accept-language": "en-US,en;q=0.9",
+        "cookie": "[redacted]"
+      },
+      "request_body": "{\"id\":\"fce1d881-5d31-46ec-bc18-978650ce7061\",\"timestamp\":\"2026-08-20T14:22:40.500Z\",\"actor\":{\"objectType\":\"Agent\",\"account\":{\"name\":\"01a01f8c-06cd-735a-b643-75a44be798af\",\"homePage\":\"http://localhost:8001\"},\"name\":\"Admin User\"},\"verb\":{\"id\":\"http://adlnet.gov/expapi/verbs/experienced\",\"display\":{\"und\":\"experienced\"}},\"context\":{\"registration\":\"77fb113e-ba74-4f67-8fe2-8d4a1b11ea5c\",\"extensions\":{\"https://w3id.org/xapi/cmi5/context/extensions/sessionid\":\"01a01f8d-62e5-7126-9918-ad2bc8c9ee24\"},\"contextActivities\":{\"grouping\":[{\"id\":\"https://example.com/course/6obWpQKIKgf_course_id\",\"objectType\":\"Activity\"}]}},\"object\":{\"id\":\"https://example.com/activity/6obWpQKIKgf_course_id\",\"objectType\":\"Activity\",\"definition\":{\"type\":\"http://adlnet.gov/expapi/activities/module\",\"name\":{},\"description\":{}}}}",
+      "request_bytes": 801,
+      "response_body": "",
+      "response_bytes": 0
+    },
+    {
+      "id": "01a01f8d-7b85-710f-9cdb-efb6d6693fc6",
+      "at": "2026-08-20T14:22:41.024698Z",
+      "method": "PUT",
+      "path": "/api/cmi5/lrs/activities/state",
+      "query": {
+        "stateId": "generic_data",
+        "activityId": "https://example.com/activity/6obWpQKIKgf_course_id",
+        "agent": "{\"objectType\":\"Agent\",\"account\":{\"name\":\"01a01f8c-06cd-735a-b643-75a44be798af\",\"homePage\":\"http://localhost:8001\"},\"name\":\"Admin User\"}",
+        "registration": "77fb113e-ba74-4f67-8fe2-8d4a1b11ea5c"
+      },
+      "status": 204,
+      "handled": true,
+      "duration_ms": 5,
+      "request_headers": {
+        "host": "localhost:8001",
+        "connection": "keep-alive",
+        "content-length": "353",
+        "sec-ch-ua-platform": "\"Linux\"",
+        "authorization": "[redacted]",
+        "user-agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/144.0.0.0 Safari/537.36",
+        "x-experience-api-version": "1.0.2",
+        "sec-ch-ua": "\"Not(A:Brand\";v=\"8\", \"Chromium\";v=\"144\", \"Google Chrome\";v=\"144\"",
+        "content-type": "text/plain",
+        "sec-ch-ua-mobile": "?0",
+        "accept": "*/*",
+        "origin": "http://localhost:8001",
+        "sec-fetch-site": "same-origin",
+        "sec-fetch-mode": "cors",
+        "sec-fetch-dest": "empty",
+        "referer": "http://localhost:8001/storage/content-packages/893631b5-8f29-478a-877d-b56469fdd289/index_lms.html?endpoint=http%3A%2F%2Flocalhost%3A8001%2Fapi%2Fcmi5%2Flrs%2F&fetch=http%3A%2F%2Flocalhost%3A8001%2Fapi%2Fcmi5%2Ffetch%3Ftoken%3Dcd5iELSDMxM31lpqHKLv2i2V4h4lMRMFx1AnRSwYsHx4LWQk7LBeeMLvdY2PV0oV&actor=%7B%22objectType%22%3A%22Agent%22%2C%22name%22%3A%22Admin+User%22%2C%22account%22%3A%7B%22homePage%22%3A%22http%3A%2F%2Flocalhost%3A8001%22%2C%22name%22%3A%2201a01f8c-06cd-735a-b643-75a44be798af%22%7D%7D&registration=77fb113e-ba74-4f67-8fe2-8d4a1b11ea5c&activityId=https%3A%2F%2Fexample.com%2Factivity%2F6obWpQKIKgf_course_id",
+        "accept-encoding": "gzip, deflate, br, zstd",
+        "accept-language": "en-US,en;q=0.9",
+        "cookie": "[redacted]"
+      },
+      "request_body": "2u510e30406050708090KIH1001113z010110101201212011120131201013011130D2001^1^v_player.6iGUtcGjBJ7.6L8AnJgoSlN00ML62Ld2102Ycw340034403000340034003400340034000000~2m1~2i162472102H6~20134003400340034403440340034403440340034403440340034403440340034000000~2x1~2r1i2$t210b001010420202Kt_3400x71040o0J0f0181^h_default_Selected9410o000e09410o0q1g03400200000002000",
+      "request_bytes": 353,
+      "response_body": "",
+      "response_bytes": 0
+    },
+    {
+      "id": "01a01f8d-7c5c-729a-a9a3-7cb2787a3797",
+      "at": "2026-08-20T14:22:41.238608Z",
+      "method": "PUT",
+      "path": "/api/cmi5/lrs/statements",
+      "query": {
+        "statementId": "9ec75a96-792a-40a5-87c7-87a7f365f24f"
+      },
+      "status": 204,
+      "handled": true,
+      "duration_ms": 6,
+      "request_headers": {
+        "host": "localhost:8001",
+        "connection": "keep-alive",
+        "content-length": "826",
+        "sec-ch-ua-platform": "\"Linux\"",
+        "authorization": "[redacted]",
+        "user-agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/144.0.0.0 Safari/537.36",
+        "x-experience-api-version": "1.0.2",
+        "sec-ch-ua": "\"Not(A:Brand\";v=\"8\", \"Chromium\";v=\"144\", \"Google Chrome\";v=\"144\"",
+        "content-type": "application/json",
+        "sec-ch-ua-mobile": "?0",
+        "accept": "*/*",
+        "origin": "http://localhost:8001",
+        "sec-fetch-site": "same-origin",
+        "sec-fetch-mode": "cors",
+        "sec-fetch-dest": "empty",
+        "referer": "http://localhost:8001/storage/content-packages/893631b5-8f29-478a-877d-b56469fdd289/index_lms.html?endpoint=http%3A%2F%2Flocalhost%3A8001%2Fapi%2Fcmi5%2Flrs%2F&fetch=http%3A%2F%2Flocalhost%3A8001%2Fapi%2Fcmi5%2Ffetch%3Ftoken%3Dcd5iELSDMxM31lpqHKLv2i2V4h4lMRMFx1AnRSwYsHx4LWQk7LBeeMLvdY2PV0oV&actor=%7B%22objectType%22%3A%22Agent%22%2C%22name%22%3A%22Admin+User%22%2C%22account%22%3A%7B%22homePage%22%3A%22http%3A%2F%2Flocalhost%3A8001%22%2C%22name%22%3A%2201a01f8c-06cd-735a-b643-75a44be798af%22%7D%7D&registration=77fb113e-ba74-4f67-8fe2-8d4a1b11ea5c&activityId=https%3A%2F%2Fexample.com%2Factivity%2F6obWpQKIKgf_course_id",
+        "accept-encoding": "gzip, deflate, br, zstd",
+        "accept-language": "en-US,en;q=0.9",
+        "cookie": "[redacted]"
+      },
+      "request_body": "{\"id\":\"9ec75a96-792a-40a5-87c7-87a7f365f24f\",\"timestamp\":\"2026-08-20T14:22:41.230Z\",\"actor\":{\"objectType\":\"Agent\",\"account\":{\"name\":\"01a01f8c-06cd-735a-b643-75a44be798af\",\"homePage\":\"http://localhost:8001\"},\"name\":\"Admin User\"},\"verb\":{\"id\":\"http://activitystrea.ms/schema/1.0/leave\",\"display\":{\"en-US\":\"left\"}},\"result\":{\"duration\":\"PT0.79S\"},\"context\":{\"registration\":\"77fb113e-ba74-4f67-8fe2-8d4a1b11ea5c\",\"extensions\":{\"https://w3id.org/xapi/cmi5/context/extensions/sessionid\":\"01a01f8d-62e5-7126-9918-ad2bc8c9ee24\"},\"contextActivities\":{\"grouping\":[{\"id\":\"https://example.com/course/6obWpQKIKgf_course_id\",\"objectType\":\"Activity\"}]}},\"object\":{\"id\":\"https://example.com/activity/6obWpQKIKgf_course_id\",\"objectType\":\"Activity\",\"definition\":{\"type\":\"http://adlnet.gov/expapi/activities/module\",\"name\":{},\"description\":{}}}}",
+      "request_bytes": 826,
+      "response_body": "",
+      "response_bytes": 0
+    },
+    {
+      "id": "01a01f8d-7c8c-72f3-a8e8-910ae62db543",
+      "at": "2026-08-20T14:22:41.286804Z",
+      "method": "PUT",
+      "path": "/api/cmi5/lrs/statements",
+      "query": {
+        "statementId": "3bc47a65-bbbb-4ade-a721-2d3237800127"
+      },
+      "status": 204,
+      "handled": true,
+      "duration_ms": 5,
+      "request_headers": {
+        "host": "localhost:8001",
+        "connection": "keep-alive",
+        "content-length": "801",
+        "sec-ch-ua-platform": "\"Linux\"",
+        "authorization": "[redacted]",
+        "user-agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/144.0.0.0 Safari/537.36",
+        "x-experience-api-version": "1.0.2",
+        "sec-ch-ua": "\"Not(A:Brand\";v=\"8\", \"Chromium\";v=\"144\", \"Google Chrome\";v=\"144\"",
+        "content-type": "application/json",
+        "sec-ch-ua-mobile": "?0",
+        "accept": "*/*",
+        "origin": "http://localhost:8001",
+        "sec-fetch-site": "same-origin",
+        "sec-fetch-mode": "cors",
+        "sec-fetch-dest": "empty",
+        "referer": "http://localhost:8001/storage/content-packages/893631b5-8f29-478a-877d-b56469fdd289/index_lms.html?endpoint=http%3A%2F%2Flocalhost%3A8001%2Fapi%2Fcmi5%2Flrs%2F&fetch=http%3A%2F%2Flocalhost%3A8001%2Fapi%2Fcmi5%2Ffetch%3Ftoken%3Dcd5iELSDMxM31lpqHKLv2i2V4h4lMRMFx1AnRSwYsHx4LWQk7LBeeMLvdY2PV0oV&actor=%7B%22objectType%22%3A%22Agent%22%2C%22name%22%3A%22Admin+User%22%2C%22account%22%3A%7B%22homePage%22%3A%22http%3A%2F%2Flocalhost%3A8001%22%2C%22name%22%3A%2201a01f8c-06cd-735a-b643-75a44be798af%22%7D%7D&registration=77fb113e-ba74-4f67-8fe2-8d4a1b11ea5c&activityId=https%3A%2F%2Fexample.com%2Factivity%2F6obWpQKIKgf_course_id",
+        "accept-encoding": "gzip, deflate, br, zstd",
+        "accept-language": "en-US,en;q=0.9",
+        "cookie": "[redacted]"
+      },
+      "request_body": "{\"id\":\"3bc47a65-bbbb-4ade-a721-2d3237800127\",\"timestamp\":\"2026-08-20T14:22:41.278Z\",\"actor\":{\"objectType\":\"Agent\",\"account\":{\"name\":\"01a01f8c-06cd-735a-b643-75a44be798af\",\"homePage\":\"http://localhost:8001\"},\"name\":\"Admin User\"},\"verb\":{\"id\":\"http://adlnet.gov/expapi/verbs/experienced\",\"display\":{\"und\":\"experienced\"}},\"context\":{\"registration\":\"77fb113e-ba74-4f67-8fe2-8d4a1b11ea5c\",\"extensions\":{\"https://w3id.org/xapi/cmi5/context/extensions/sessionid\":\"01a01f8d-62e5-7126-9918-ad2bc8c9ee24\"},\"contextActivities\":{\"grouping\":[{\"id\":\"https://example.com/course/6obWpQKIKgf_course_id\",\"objectType\":\"Activity\"}]}},\"object\":{\"id\":\"https://example.com/activity/6obWpQKIKgf_course_id\",\"objectType\":\"Activity\",\"definition\":{\"type\":\"http://adlnet.gov/expapi/activities/module\",\"name\":{},\"description\":{}}}}",
+      "request_bytes": 801,
+      "response_body": "",
+      "response_bytes": 0
+    },
+    {
+      "id": "01a01f8d-7e8e-7318-aee6-03a0185e969a",
+      "at": "2026-08-20T14:22:41.801904Z",
+      "method": "PUT",
+      "path": "/api/cmi5/lrs/activities/state",
+      "query": {
+        "stateId": "generic_data",
+        "activityId": "https://example.com/activity/6obWpQKIKgf_course_id",
+        "agent": "{\"objectType\":\"Agent\",\"account\":{\"name\":\"01a01f8c-06cd-735a-b643-75a44be798af\",\"homePage\":\"http://localhost:8001\"},\"name\":\"Admin User\"}",
+        "registration": "77fb113e-ba74-4f67-8fe2-8d4a1b11ea5c"
+      },
+      "status": 204,
+      "handled": true,
+      "duration_ms": 4,
+      "request_headers": {
+        "host": "localhost:8001",
+        "connection": "keep-alive",
+        "content-length": "426",
+        "sec-ch-ua-platform": "\"Linux\"",
+        "authorization": "[redacted]",
+        "user-agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/144.0.0.0 Safari/537.36",
+        "x-experience-api-version": "1.0.2",
+        "sec-ch-ua": "\"Not(A:Brand\";v=\"8\", \"Chromium\";v=\"144\", \"Google Chrome\";v=\"144\"",
+        "content-type": "text/plain",
+        "sec-ch-ua-mobile": "?0",
+        "accept": "*/*",
+        "origin": "http://localhost:8001",
+        "sec-fetch-site": "same-origin",
+        "sec-fetch-mode": "cors",
+        "sec-fetch-dest": "empty",
+        "referer": "http://localhost:8001/storage/content-packages/893631b5-8f29-478a-877d-b56469fdd289/index_lms.html?endpoint=http%3A%2F%2Flocalhost%3A8001%2Fapi%2Fcmi5%2Flrs%2F&fetch=http%3A%2F%2Flocalhost%3A8001%2Fapi%2Fcmi5%2Ffetch%3Ftoken%3Dcd5iELSDMxM31lpqHKLv2i2V4h4lMRMFx1AnRSwYsHx4LWQk7LBeeMLvdY2PV0oV&actor=%7B%22objectType%22%3A%22Agent%22%2C%22name%22%3A%22Admin+User%22%2C%22account%22%3A%7B%22homePage%22%3A%22http%3A%2F%2Flocalhost%3A8001%22%2C%22name%22%3A%2201a01f8c-06cd-735a-b643-75a44be798af%22%7D%7D&registration=77fb113e-ba74-4f67-8fe2-8d4a1b11ea5c&activityId=https%3A%2F%2Fexample.com%2Factivity%2F6obWpQKIKgf_course_id",
+        "accept-encoding": "gzip, deflate, br, zstd",
+        "accept-language": "en-US,en;q=0.9",
+        "cookie": "[redacted]"
+      },
+      "request_body": "2D610e30406050708090PNM1001013E01011010120121201112013120101301113010130D2001^1^v_player.6iGUtcGjBJ7.6B8SyWe7DGe00ML62Ld2102Ycw340034403000340034003400340034000000~2m1~2i162472102H6~20134003400340034403440340034403440340034403440340034403440340034000000~2B2~2r1i2$t210b001010420202Kt_3400x71040o0J0f0181^h_default_Selected9410o000e09410o0q1g03400200000~211d2pc21060000002wbE3400340034003400340034003400340034003400300000002000",
+      "request_bytes": 426,
+      "response_body": "",
+      "response_bytes": 0
+    },
+    {
+      "id": "01a01f8d-818d-709d-b8f6-8e7deedfac46",
+      "at": "2026-08-20T14:22:42.568976Z",
+      "method": "PUT",
+      "path": "/api/cmi5/lrs/activities/state",
+      "query": {
+        "stateId": "https://example.com/activity/6obWpQKIKgf_course_id#Scene3_Slide1_MultiChoice_0_0",
+        "activityId": "https://example.com/activity/6obWpQKIKgf_course_id",
+        "agent": "{\"objectType\":\"Agent\",\"account\":{\"name\":\"01a01f8c-06cd-735a-b643-75a44be798af\",\"homePage\":\"http://localhost:8001\"},\"name\":\"Admin User\"}",
+        "registration": "77fb113e-ba74-4f67-8fe2-8d4a1b11ea5c"
+      },
+      "status": 204,
+      "handled": true,
+      "duration_ms": 4,
+      "request_headers": {
+        "host": "localhost:8001",
+        "connection": "keep-alive",
+        "content-length": "298",
+        "sec-ch-ua-platform": "\"Linux\"",
+        "authorization": "[redacted]",
+        "user-agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/144.0.0.0 Safari/537.36",
+        "x-experience-api-version": "1.0.2",
+        "sec-ch-ua": "\"Not(A:Brand\";v=\"8\", \"Chromium\";v=\"144\", \"Google Chrome\";v=\"144\"",
+        "content-type": "application/json",
+        "sec-ch-ua-mobile": "?0",
+        "accept": "*/*",
+        "origin": "http://localhost:8001",
+        "sec-fetch-site": "same-origin",
+        "sec-fetch-mode": "cors",
+        "sec-fetch-dest": "empty",
+        "referer": "http://localhost:8001/storage/content-packages/893631b5-8f29-478a-877d-b56469fdd289/index_lms.html?endpoint=http%3A%2F%2Flocalhost%3A8001%2Fapi%2Fcmi5%2Flrs%2F&fetch=http%3A%2F%2Flocalhost%3A8001%2Fapi%2Fcmi5%2Ffetch%3Ftoken%3Dcd5iELSDMxM31lpqHKLv2i2V4h4lMRMFx1AnRSwYsHx4LWQk7LBeeMLvdY2PV0oV&actor=%7B%22objectType%22%3A%22Agent%22%2C%22name%22%3A%22Admin+User%22%2C%22account%22%3A%7B%22homePage%22%3A%22http%3A%2F%2Flocalhost%3A8001%22%2C%22name%22%3A%2201a01f8c-06cd-735a-b643-75a44be798af%22%7D%7D&registration=77fb113e-ba74-4f67-8fe2-8d4a1b11ea5c&activityId=https%3A%2F%2Fexample.com%2Factivity%2F6obWpQKIKgf_course_id",
+        "accept-encoding": "gzip, deflate, br, zstd",
+        "accept-language": "en-US,en;q=0.9",
+        "cookie": "[redacted]"
+      },
+      "request_body": "{\"type\":\"choice\",\"timestamp\":\"2026-08-20T14:22:42.558Z\",\"correctResponses\":\"https://example.com/activity/6obWpQKIKgf_course_id#Blue\",\"learnerResponses\":\"https://example.com/activity/6obWpQKIKgf_course_id#Blue\",\"weighting\":10,\"result\":\"CORRECT\",\"latency\":7080,\"description\":\"What color is the sky?\"}",
+      "request_bytes": 298,
+      "response_body": "",
+      "response_bytes": 0
+    },
+    {
+      "id": "01a01f8d-837d-7140-9de5-cc6f4a2bb633",
+      "at": "2026-08-20T14:22:43.063509Z",
+      "method": "PUT",
+      "path": "/api/cmi5/lrs/activities/state",
+      "query": {
+        "stateId": "generic_data",
+        "activityId": "https://example.com/activity/6obWpQKIKgf_course_id",
+        "agent": "{\"objectType\":\"Agent\",\"account\":{\"name\":\"01a01f8c-06cd-735a-b643-75a44be798af\",\"homePage\":\"http://localhost:8001\"},\"name\":\"Admin User\"}",
+        "registration": "77fb113e-ba74-4f67-8fe2-8d4a1b11ea5c"
+      },
+      "status": 204,
+      "handled": true,
+      "duration_ms": 6,
+      "request_headers": {
+        "host": "localhost:8001",
+        "connection": "keep-alive",
+        "content-length": "458",
+        "sec-ch-ua-platform": "\"Linux\"",
+        "authorization": "[redacted]",
+        "user-agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/144.0.0.0 Safari/537.36",
+        "x-experience-api-version": "1.0.2",
+        "sec-ch-ua": "\"Not(A:Brand\";v=\"8\", \"Chromium\";v=\"144\", \"Google Chrome\";v=\"144\"",
+        "content-type": "text/plain",
+        "sec-ch-ua-mobile": "?0",
+        "accept": "*/*",
+        "origin": "http://localhost:8001",
+        "sec-fetch-site": "same-origin",
+        "sec-fetch-mode": "cors",
+        "sec-fetch-dest": "empty",
+        "referer": "http://localhost:8001/storage/content-packages/893631b5-8f29-478a-877d-b56469fdd289/index_lms.html?endpoint=http%3A%2F%2Flocalhost%3A8001%2Fapi%2Fcmi5%2Flrs%2F&fetch=http%3A%2F%2Flocalhost%3A8001%2Fapi%2Fcmi5%2Ffetch%3Ftoken%3Dcd5iELSDMxM31lpqHKLv2i2V4h4lMRMFx1AnRSwYsHx4LWQk7LBeeMLvdY2PV0oV&actor=%7B%22objectType%22%3A%22Agent%22%2C%22name%22%3A%22Admin+User%22%2C%22account%22%3A%7B%22homePage%22%3A%22http%3A%2F%2Flocalhost%3A8001%22%2C%22name%22%3A%2201a01f8c-06cd-735a-b643-75a44be798af%22%7D%7D&registration=77fb113e-ba74-4f67-8fe2-8d4a1b11ea5c&activityId=https%3A%2F%2Fexample.com%2Factivity%2F6obWpQKIKgf_course_id",
+        "accept-encoding": "gzip, deflate, br, zstd",
+        "accept-language": "en-US,en;q=0.9",
+        "cookie": "[redacted]"
+      },
+      "request_body": "27710e30406050708090PNM1001013E01011010120121201112013120101301113010130D2001^1^v_player.6iGUtcGjBJ7.6B8SyWe7DGe00ML62Ld2102Ycw340034403000340034003400340034000000~2m1~2i162472102H6~20134003400340034403440340034403440340034403440340034403440340034000000~253~2X1i2uO210b101001a1a123aN0_3400x71040o0J0f0181^h_default_Selected9410o000e09410o0q1g03400v0t10o3400340034003400340034000021100~211d2pc21060000002wbE3400340034003400340034003400340034003400300000002000",
+      "request_bytes": 458,
+      "response_body": "",
+      "response_bytes": 0
+    },
+    {
+      "id": "01a01f8d-8a90-7002-9ffd-c073bf760cd8",
+      "at": "2026-08-20T14:22:44.867028Z",
+      "method": "PUT",
+      "path": "/api/cmi5/lrs/statements",
+      "query": {
+        "statementId": "8097f139-fafc-460b-b2fe-96c26f93f7b5"
+      },
+      "status": 204,
+      "handled": true,
+      "duration_ms": 13,
+      "request_headers": {
+        "host": "localhost:8001",
+        "connection": "keep-alive",
+        "content-length": "826",
+        "sec-ch-ua-platform": "\"Linux\"",
+        "authorization": "[redacted]",
+        "user-agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/144.0.0.0 Safari/537.36",
+        "x-experience-api-version": "1.0.2",
+        "sec-ch-ua": "\"Not(A:Brand\";v=\"8\", \"Chromium\";v=\"144\", \"Google Chrome\";v=\"144\"",
+        "content-type": "application/json",
+        "sec-ch-ua-mobile": "?0",
+        "accept": "*/*",
+        "origin": "http://localhost:8001",
+        "sec-fetch-site": "same-origin",
+        "sec-fetch-mode": "cors",
+        "sec-fetch-dest": "empty",
+        "referer": "http://localhost:8001/storage/content-packages/893631b5-8f29-478a-877d-b56469fdd289/index_lms.html?endpoint=http%3A%2F%2Flocalhost%3A8001%2Fapi%2Fcmi5%2Flrs%2F&fetch=http%3A%2F%2Flocalhost%3A8001%2Fapi%2Fcmi5%2Ffetch%3Ftoken%3Dcd5iELSDMxM31lpqHKLv2i2V4h4lMRMFx1AnRSwYsHx4LWQk7LBeeMLvdY2PV0oV&actor=%7B%22objectType%22%3A%22Agent%22%2C%22name%22%3A%22Admin+User%22%2C%22account%22%3A%7B%22homePage%22%3A%22http%3A%2F%2Flocalhost%3A8001%22%2C%22name%22%3A%2201a01f8c-06cd-735a-b643-75a44be798af%22%7D%7D&registration=77fb113e-ba74-4f67-8fe2-8d4a1b11ea5c&activityId=https%3A%2F%2Fexample.com%2Factivity%2F6obWpQKIKgf_course_id",
+        "accept-encoding": "gzip, deflate, br, zstd",
+        "accept-language": "en-US,en;q=0.9",
+        "cookie": "[redacted]"
+      },
+      "request_body": "{\"id\":\"8097f139-fafc-460b-b2fe-96c26f93f7b5\",\"timestamp\":\"2026-08-20T14:22:44.854Z\",\"actor\":{\"objectType\":\"Agent\",\"account\":{\"name\":\"01a01f8c-06cd-735a-b643-75a44be798af\",\"homePage\":\"http://localhost:8001\"},\"name\":\"Admin User\"},\"verb\":{\"id\":\"http://activitystrea.ms/schema/1.0/leave\",\"display\":{\"en-US\":\"left\"}},\"result\":{\"duration\":\"PT5.53S\"},\"context\":{\"registration\":\"77fb113e-ba74-4f67-8fe2-8d4a1b11ea5c\",\"extensions\":{\"https://w3id.org/xapi/cmi5/context/extensions/sessionid\":\"01a01f8d-62e5-7126-9918-ad2bc8c9ee24\"},\"contextActivities\":{\"grouping\":[{\"id\":\"https://example.com/course/6obWpQKIKgf_course_id\",\"objectType\":\"Activity\"}]}},\"object\":{\"id\":\"https://example.com/activity/6obWpQKIKgf_course_id\",\"objectType\":\"Activity\",\"definition\":{\"type\":\"http://adlnet.gov/expapi/activities/module\",\"name\":{},\"description\":{}}}}",
+      "request_bytes": 826,
+      "response_body": "",
+      "response_bytes": 0
+    },
+    {
+      "id": "01a01f8d-8ab7-71b4-86d2-633bb0b2cf1e",
+      "at": "2026-08-20T14:22:44.913035Z",
+      "method": "PUT",
+      "path": "/api/cmi5/lrs/statements",
+      "query": {
+        "statementId": "79f31a5a-4e15-4d20-a265-8789bb3c4849"
+      },
+      "status": 204,
+      "handled": true,
+      "duration_ms": 6,
+      "request_headers": {
+        "host": "localhost:8001",
+        "connection": "keep-alive",
+        "content-length": "801",
+        "sec-ch-ua-platform": "\"Linux\"",
+        "authorization": "[redacted]",
+        "user-agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/144.0.0.0 Safari/537.36",
+        "x-experience-api-version": "1.0.2",
+        "sec-ch-ua": "\"Not(A:Brand\";v=\"8\", \"Chromium\";v=\"144\", \"Google Chrome\";v=\"144\"",
+        "content-type": "application/json",
+        "sec-ch-ua-mobile": "?0",
+        "accept": "*/*",
+        "origin": "http://localhost:8001",
+        "sec-fetch-site": "same-origin",
+        "sec-fetch-mode": "cors",
+        "sec-fetch-dest": "empty",
+        "referer": "http://localhost:8001/storage/content-packages/893631b5-8f29-478a-877d-b56469fdd289/index_lms.html?endpoint=http%3A%2F%2Flocalhost%3A8001%2Fapi%2Fcmi5%2Flrs%2F&fetch=http%3A%2F%2Flocalhost%3A8001%2Fapi%2Fcmi5%2Ffetch%3Ftoken%3Dcd5iELSDMxM31lpqHKLv2i2V4h4lMRMFx1AnRSwYsHx4LWQk7LBeeMLvdY2PV0oV&actor=%7B%22objectType%22%3A%22Agent%22%2C%22name%22%3A%22Admin+User%22%2C%22account%22%3A%7B%22homePage%22%3A%22http%3A%2F%2Flocalhost%3A8001%22%2C%22name%22%3A%2201a01f8c-06cd-735a-b643-75a44be798af%22%7D%7D&registration=77fb113e-ba74-4f67-8fe2-8d4a1b11ea5c&activityId=https%3A%2F%2Fexample.com%2Factivity%2F6obWpQKIKgf_course_id",
+        "accept-encoding": "gzip, deflate, br, zstd",
+        "accept-language": "en-US,en;q=0.9",
+        "cookie": "[redacted]"
+      },
+      "request_body": "{\"id\":\"79f31a5a-4e15-4d20-a265-8789bb3c4849\",\"timestamp\":\"2026-08-20T14:22:44.903Z\",\"actor\":{\"objectType\":\"Agent\",\"account\":{\"name\":\"01a01f8c-06cd-735a-b643-75a44be798af\",\"homePage\":\"http://localhost:8001\"},\"name\":\"Admin User\"},\"verb\":{\"id\":\"http://adlnet.gov/expapi/verbs/experienced\",\"display\":{\"und\":\"experienced\"}},\"context\":{\"registration\":\"77fb113e-ba74-4f67-8fe2-8d4a1b11ea5c\",\"extensions\":{\"https://w3id.org/xapi/cmi5/context/extensions/sessionid\":\"01a01f8d-62e5-7126-9918-ad2bc8c9ee24\"},\"contextActivities\":{\"grouping\":[{\"id\":\"https://example.com/course/6obWpQKIKgf_course_id\",\"objectType\":\"Activity\"}]}},\"object\":{\"id\":\"https://example.com/activity/6obWpQKIKgf_course_id\",\"objectType\":\"Activity\",\"definition\":{\"type\":\"http://adlnet.gov/expapi/activities/module\",\"name\":{},\"description\":{}}}}",
+      "request_bytes": 801,
+      "response_body": "",
+      "response_bytes": 0
+    },
+    {
+      "id": "01a01f8d-8cdc-709d-8c77-d5c79638c569",
+      "at": "2026-08-20T14:22:45.459217Z",
+      "method": "PUT",
+      "path": "/api/cmi5/lrs/activities/state",
+      "query": {
+        "stateId": "generic_data",
+        "activityId": "https://example.com/activity/6obWpQKIKgf_course_id",
+        "agent": "{\"objectType\":\"Agent\",\"account\":{\"name\":\"01a01f8c-06cd-735a-b643-75a44be798af\",\"homePage\":\"http://localhost:8001\"},\"name\":\"Admin User\"}",
+        "registration": "77fb113e-ba74-4f67-8fe2-8d4a1b11ea5c"
+      },
+      "status": 204,
+      "handled": true,
+      "duration_ms": 9,
+      "request_headers": {
+        "host": "localhost:8001",
+        "connection": "keep-alive",
+        "content-length": "547",
+        "sec-ch-ua-platform": "\"Linux\"",
+        "authorization": "[redacted]",
+        "user-agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/144.0.0.0 Safari/537.36",
+        "x-experience-api-version": "1.0.2",
+        "sec-ch-ua": "\"Not(A:Brand\";v=\"8\", \"Chromium\";v=\"144\", \"Google Chrome\";v=\"144\"",
+        "content-type": "text/plain",
+        "sec-ch-ua-mobile": "?0",
+        "accept": "*/*",
+        "origin": "http://localhost:8001",
+        "sec-fetch-site": "same-origin",
+        "sec-fetch-mode": "cors",
+        "sec-fetch-dest": "empty",
+        "referer": "http://localhost:8001/storage/content-packages/893631b5-8f29-478a-877d-b56469fdd289/index_lms.html?endpoint=http%3A%2F%2Flocalhost%3A8001%2Fapi%2Fcmi5%2Flrs%2F&fetch=http%3A%2F%2Flocalhost%3A8001%2Fapi%2Fcmi5%2Ffetch%3Ftoken%3Dcd5iELSDMxM31lpqHKLv2i2V4h4lMRMFx1AnRSwYsHx4LWQk7LBeeMLvdY2PV0oV&actor=%7B%22objectType%22%3A%22Agent%22%2C%22name%22%3A%22Admin+User%22%2C%22account%22%3A%7B%22homePage%22%3A%22http%3A%2F%2Flocalhost%3A8001%22%2C%22name%22%3A%2201a01f8c-06cd-735a-b643-75a44be798af%22%7D%7D&registration=77fb113e-ba74-4f67-8fe2-8d4a1b11ea5c&activityId=https%3A%2F%2Fexample.com%2Factivity%2F6obWpQKIKgf_course_id",
+        "accept-encoding": "gzip, deflate, br, zstd",
+        "accept-language": "en-US,en;q=0.9",
+        "cookie": "[redacted]"
+      },
+      "request_body": "2w810e30406050708090USR1001113J0101101012012120111201312010130111301013011130D2001^1^v_player.6iGUtcGjBJ7.6L8AnJgoSlN00ML62Ld2102Ycw340034403000340034003400340034000000~2m1~2i162472102H6~20134003400340034403440340034403440340034403440340034403440340034000000~2p4~2f3j3om1210b101001a1a123vN0~2T13400G79050o0J0f01c1^q_default_Selected_Disabledx79000o000e0141^h_default_Disabledx79000o0q1g0141^h_default_Disabled3400U0S3Wz0L34003400340034003400q70020181^g_default_Visited00000~211d2pc21060000002wbE3400340034003400340034003400340034003400300000002000",
+      "request_bytes": 547,
+      "response_body": "",
+      "response_bytes": 0
+    },
+    {
+      "id": "01a01f8d-9481-717b-a7f2-2a25b8ce6b4a",
+      "at": "2026-08-20T14:22:47.415679Z",
+      "method": "PUT",
+      "path": "/api/cmi5/lrs/activities/state",
+      "query": {
+        "stateId": "https://example.com/activity/6obWpQKIKgf_course_id#Scene3_Slide2_MultiChoice_0_0",
+        "activityId": "https://example.com/activity/6obWpQKIKgf_course_id",
+        "agent": "{\"objectType\":\"Agent\",\"account\":{\"name\":\"01a01f8c-06cd-735a-b643-75a44be798af\",\"homePage\":\"http://localhost:8001\"},\"name\":\"Admin User\"}",
+        "registration": "77fb113e-ba74-4f67-8fe2-8d4a1b11ea5c"
+      },
+      "status": 204,
+      "handled": true,
+      "duration_ms": 9,
+      "request_headers": {
+        "host": "localhost:8001",
+        "connection": "keep-alive",
+        "content-length": "491",
+        "sec-ch-ua-platform": "\"Linux\"",
+        "authorization": "[redacted]",
+        "user-agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/144.0.0.0 Safari/537.36",
+        "x-experience-api-version": "1.0.2",
+        "sec-ch-ua": "\"Not(A:Brand\";v=\"8\", \"Chromium\";v=\"144\", \"Google Chrome\";v=\"144\"",
+        "content-type": "application/json",
+        "sec-ch-ua-mobile": "?0",
+        "accept": "*/*",
+        "origin": "http://localhost:8001",
+        "sec-fetch-site": "same-origin",
+        "sec-fetch-mode": "cors",
+        "sec-fetch-dest": "empty",
+        "referer": "http://localhost:8001/storage/content-packages/893631b5-8f29-478a-877d-b56469fdd289/index_lms.html?endpoint=http%3A%2F%2Flocalhost%3A8001%2Fapi%2Fcmi5%2Flrs%2F&fetch=http%3A%2F%2Flocalhost%3A8001%2Fapi%2Fcmi5%2Ffetch%3Ftoken%3Dcd5iELSDMxM31lpqHKLv2i2V4h4lMRMFx1AnRSwYsHx4LWQk7LBeeMLvdY2PV0oV&actor=%7B%22objectType%22%3A%22Agent%22%2C%22name%22%3A%22Admin+User%22%2C%22account%22%3A%7B%22homePage%22%3A%22http%3A%2F%2Flocalhost%3A8001%22%2C%22name%22%3A%2201a01f8c-06cd-735a-b643-75a44be798af%22%7D%7D&registration=77fb113e-ba74-4f67-8fe2-8d4a1b11ea5c&activityId=https%3A%2F%2Fexample.com%2Factivity%2F6obWpQKIKgf_course_id",
+        "accept-encoding": "gzip, deflate, br, zstd",
+        "accept-language": "en-US,en;q=0.9",
+        "cookie": "[redacted]"
+      },
+      "request_body": "{\"type\":\"choice\",\"timestamp\":\"2026-08-20T14:22:47.393Z\",\"correctResponses\":\"https://example.com/activity/6obWpQKIKgf_course_id#Keep%20your%20questions%20simple%20and%20direct.\",\"learnerResponses\":\"https://example.com/activity/6obWpQKIKgf_course_id#Keep%20your%20questions%20simple%20and%20direct.\",\"weighting\":10,\"result\":\"CORRECT\",\"latency\":11922,\"description\":\"Take care when writing questions so that learners are able to interpret them correctly. Use simple, straightforward language. \"}",
+      "request_bytes": 491,
+      "response_body": "",
+      "response_bytes": 0
+    },
+    {
+      "id": "01a01f8d-966b-71f1-acd8-0a58d66560a3",
+      "at": "2026-08-20T14:22:47.906005Z",
+      "method": "PUT",
+      "path": "/api/cmi5/lrs/activities/state",
+      "query": {
+        "stateId": "generic_data",
+        "activityId": "https://example.com/activity/6obWpQKIKgf_course_id",
+        "agent": "{\"objectType\":\"Agent\",\"account\":{\"name\":\"01a01f8c-06cd-735a-b643-75a44be798af\",\"homePage\":\"http://localhost:8001\"},\"name\":\"Admin User\"}",
+        "registration": "77fb113e-ba74-4f67-8fe2-8d4a1b11ea5c"
+      },
+      "status": 204,
+      "handled": true,
+      "duration_ms": 9,
+      "request_headers": {
+        "host": "localhost:8001",
+        "connection": "keep-alive",
+        "content-length": "700",
+        "sec-ch-ua-platform": "\"Linux\"",
+        "authorization": "[redacted]",
+        "user-agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/144.0.0.0 Safari/537.36",
+        "x-experience-api-version": "1.0.2",
+        "sec-ch-ua": "\"Not(A:Brand\";v=\"8\", \"Chromium\";v=\"144\", \"Google Chrome\";v=\"144\"",
+        "content-type": "text/plain",
+        "sec-ch-ua-mobile": "?0",
+        "accept": "*/*",
+        "origin": "http://localhost:8001",
+        "sec-fetch-site": "same-origin",
+        "sec-fetch-mode": "cors",
+        "sec-fetch-dest": "empty",
+        "referer": "http://localhost:8001/storage/content-packages/893631b5-8f29-478a-877d-b56469fdd289/index_lms.html?endpoint=http%3A%2F%2Flocalhost%3A8001%2Fapi%2Fcmi5%2Flrs%2F&fetch=http%3A%2F%2Flocalhost%3A8001%2Fapi%2Fcmi5%2Ffetch%3Ftoken%3Dcd5iELSDMxM31lpqHKLv2i2V4h4lMRMFx1AnRSwYsHx4LWQk7LBeeMLvdY2PV0oV&actor=%7B%22objectType%22%3A%22Agent%22%2C%22name%22%3A%22Admin+User%22%2C%22account%22%3A%7B%22homePage%22%3A%22http%3A%2F%2Flocalhost%3A8001%22%2C%22name%22%3A%2201a01f8c-06cd-735a-b643-75a44be798af%22%7D%7D&registration=77fb113e-ba74-4f67-8fe2-8d4a1b11ea5c&activityId=https%3A%2F%2Fexample.com%2Factivity%2F6obWpQKIKgf_course_id",
+        "accept-encoding": "gzip, deflate, br, zstd",
+        "accept-language": "en-US,en;q=0.9",
+        "cookie": "[redacted]"
+      },
+      "request_body": "2Va10e30406050708090USR1001113J0101101012012120111201312010130111301013011130D2001^1^v_player.6iGUtcGjBJ7.6L8AnJgoSlN00ML62Ld2102Ycw340034403000340034003400340034000000~2m1~2i162472102H6~20134003400340034403440340034403440340034403440340034403440340034000000~2O6~2f3j3om1210b101001a1a123vN0~2T13400G79050o0J0f01c1^q_default_Selected_Disabledx79000o000e0141^h_default_Disabledx79000o0q1g0141^h_default_Disabled3400U0S3Wz0L34003400340034003400q70020181^g_default_Visited00000~2q3i2TT210b101001a1a103MN0~2h2340034013400r78000141^h_default_Disabledr78000141^h_default_Disabledr78000141^h_default_DisabledA780501c1^q_default_Selected_Disabled340034003400E00B10w34003400340034003400340034003400002120002000",
+      "request_bytes": 700,
+      "response_body": "",
+      "response_bytes": 0
+    },
+    {
+      "id": "01a01f8d-9a48-7024-afdc-1c19824aa404",
+      "at": "2026-08-20T14:22:48.896597Z",
+      "method": "PUT",
+      "path": "/api/cmi5/lrs/statements",
+      "query": {
+        "statementId": "cb829a23-77a8-428e-9df8-db61ca439955"
+      },
+      "status": 204,
+      "handled": true,
+      "duration_ms": 8,
+      "request_headers": {
+        "host": "localhost:8001",
+        "connection": "keep-alive",
+        "content-length": "826",
+        "sec-ch-ua-platform": "\"Linux\"",
+        "authorization": "[redacted]",
+        "user-agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/144.0.0.0 Safari/537.36",
+        "x-experience-api-version": "1.0.2",
+        "sec-ch-ua": "\"Not(A:Brand\";v=\"8\", \"Chromium\";v=\"144\", \"Google Chrome\";v=\"144\"",
+        "content-type": "application/json",
+        "sec-ch-ua-mobile": "?0",
+        "accept": "*/*",
+        "origin": "http://localhost:8001",
+        "sec-fetch-site": "same-origin",
+        "sec-fetch-mode": "cors",
+        "sec-fetch-dest": "empty",
+        "referer": "http://localhost:8001/storage/content-packages/893631b5-8f29-478a-877d-b56469fdd289/index_lms.html?endpoint=http%3A%2F%2Flocalhost%3A8001%2Fapi%2Fcmi5%2Flrs%2F&fetch=http%3A%2F%2Flocalhost%3A8001%2Fapi%2Fcmi5%2Ffetch%3Ftoken%3Dcd5iELSDMxM31lpqHKLv2i2V4h4lMRMFx1AnRSwYsHx4LWQk7LBeeMLvdY2PV0oV&actor=%7B%22objectType%22%3A%22Agent%22%2C%22name%22%3A%22Admin+User%22%2C%22account%22%3A%7B%22homePage%22%3A%22http%3A%2F%2Flocalhost%3A8001%22%2C%22name%22%3A%2201a01f8c-06cd-735a-b643-75a44be798af%22%7D%7D&registration=77fb113e-ba74-4f67-8fe2-8d4a1b11ea5c&activityId=https%3A%2F%2Fexample.com%2Factivity%2F6obWpQKIKgf_course_id",
+        "accept-encoding": "gzip, deflate, br, zstd",
+        "accept-language": "en-US,en;q=0.9",
+        "cookie": "[redacted]"
+      },
+      "request_body": "{\"id\":\"cb829a23-77a8-428e-9df8-db61ca439955\",\"timestamp\":\"2026-08-20T14:22:48.886Z\",\"actor\":{\"objectType\":\"Agent\",\"account\":{\"name\":\"01a01f8c-06cd-735a-b643-75a44be798af\",\"homePage\":\"http://localhost:8001\"},\"name\":\"Admin User\"},\"verb\":{\"id\":\"http://activitystrea.ms/schema/1.0/leave\",\"display\":{\"en-US\":\"left\"}},\"result\":{\"duration\":\"PT4.81S\"},\"context\":{\"registration\":\"77fb113e-ba74-4f67-8fe2-8d4a1b11ea5c\",\"extensions\":{\"https://w3id.org/xapi/cmi5/context/extensions/sessionid\":\"01a01f8d-62e5-7126-9918-ad2bc8c9ee24\"},\"contextActivities\":{\"grouping\":[{\"id\":\"https://example.com/course/6obWpQKIKgf_course_id\",\"objectType\":\"Activity\"}]}},\"object\":{\"id\":\"https://example.com/activity/6obWpQKIKgf_course_id\",\"objectType\":\"Activity\",\"definition\":{\"type\":\"http://adlnet.gov/expapi/activities/module\",\"name\":{},\"description\":{}}}}",
+      "request_bytes": 826,
+      "response_body": "",
+      "response_bytes": 0
+    },
+    {
+      "id": "01a01f8d-9a74-7156-804a-ff4938705453",
+      "at": "2026-08-20T14:22:48.944217Z",
+      "method": "PUT",
+      "path": "/api/cmi5/lrs/activities/state",
+      "query": {
+        "stateId": "status",
+        "activityId": "https://example.com/activity/6obWpQKIKgf_course_id",
+        "agent": "{\"objectType\":\"Agent\",\"account\":{\"name\":\"01a01f8c-06cd-735a-b643-75a44be798af\",\"homePage\":\"http://localhost:8001\"},\"name\":\"Admin User\"}",
+        "registration": "77fb113e-ba74-4f67-8fe2-8d4a1b11ea5c"
+      },
+      "status": 204,
+      "handled": true,
+      "duration_ms": 4,
+      "request_headers": {
+        "host": "localhost:8001",
+        "connection": "keep-alive",
+        "content-length": "108",
+        "sec-ch-ua-platform": "\"Linux\"",
+        "authorization": "[redacted]",
+        "user-agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/144.0.0.0 Safari/537.36",
+        "x-experience-api-version": "1.0.2",
+        "sec-ch-ua": "\"Not(A:Brand\";v=\"8\", \"Chromium\";v=\"144\", \"Google Chrome\";v=\"144\"",
+        "content-type": "application/json",
+        "sec-ch-ua-mobile": "?0",
+        "accept": "*/*",
+        "origin": "http://localhost:8001",
+        "sec-fetch-site": "same-origin",
+        "sec-fetch-mode": "cors",
+        "sec-fetch-dest": "empty",
+        "referer": "http://localhost:8001/storage/content-packages/893631b5-8f29-478a-877d-b56469fdd289/index_lms.html?endpoint=http%3A%2F%2Flocalhost%3A8001%2Fapi%2Fcmi5%2Flrs%2F&fetch=http%3A%2F%2Flocalhost%3A8001%2Fapi%2Fcmi5%2Ffetch%3Ftoken%3Dcd5iELSDMxM31lpqHKLv2i2V4h4lMRMFx1AnRSwYsHx4LWQk7LBeeMLvdY2PV0oV&actor=%7B%22objectType%22%3A%22Agent%22%2C%22name%22%3A%22Admin+User%22%2C%22account%22%3A%7B%22homePage%22%3A%22http%3A%2F%2Flocalhost%3A8001%22%2C%22name%22%3A%2201a01f8c-06cd-735a-b643-75a44be798af%22%7D%7D&registration=77fb113e-ba74-4f67-8fe2-8d4a1b11ea5c&activityId=https%3A%2F%2Fexample.com%2Factivity%2F6obWpQKIKgf_course_id",
+        "accept-encoding": "gzip, deflate, br, zstd",
+        "accept-language": "en-US,en;q=0.9",
+        "cookie": "[redacted]"
+      },
+      "request_body": "{\"completion\":true,\"success\":true,\"score\":{\"raw\":100,\"max\":100,\"min\":0,\"scaled\":1},\"launchModes\":[\"Normal\"]}",
+      "request_bytes": 108,
+      "response_body": "",
+      "response_bytes": 0
+    },
+    {
+      "id": "01a01f8d-9a8d-7240-92e9-a0ff553ada6f",
+      "at": "2026-08-20T14:22:48.960111Z",
+      "method": "POST",
+      "path": "/api/cmi5/lrs/statements",
+      "query": null,
+      "status": 200,
+      "handled": true,
+      "duration_ms": 13,
+      "request_headers": {
+        "host": "localhost:8001",
+        "connection": "keep-alive",
+        "content-length": "6242",
+        "sec-ch-ua-platform": "\"Linux\"",
+        "authorization": "[redacted]",
+        "user-agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/144.0.0.0 Safari/537.36",
+        "x-experience-api-version": "1.0.2",
+        "sec-ch-ua": "\"Not(A:Brand\";v=\"8\", \"Chromium\";v=\"144\", \"Google Chrome\";v=\"144\"",
+        "content-type": "application/json",
+        "sec-ch-ua-mobile": "?0",
+        "accept": "*/*",
+        "origin": "http://localhost:8001",
+        "sec-fetch-site": "same-origin",
+        "sec-fetch-mode": "cors",
+        "sec-fetch-dest": "empty",
+        "referer": "http://localhost:8001/storage/content-packages/893631b5-8f29-478a-877d-b56469fdd289/index_lms.html?endpoint=http%3A%2F%2Flocalhost%3A8001%2Fapi%2Fcmi5%2Flrs%2F&fetch=http%3A%2F%2Flocalhost%3A8001%2Fapi%2Fcmi5%2Ffetch%3Ftoken%3Dcd5iELSDMxM31lpqHKLv2i2V4h4lMRMFx1AnRSwYsHx4LWQk7LBeeMLvdY2PV0oV&actor=%7B%22objectType%22%3A%22Agent%22%2C%22name%22%3A%22Admin+User%22%2C%22account%22%3A%7B%22homePage%22%3A%22http%3A%2F%2Flocalhost%3A8001%22%2C%22name%22%3A%2201a01f8c-06cd-735a-b643-75a44be798af%22%7D%7D&registration=77fb113e-ba74-4f67-8fe2-8d4a1b11ea5c&activityId=https%3A%2F%2Fexample.com%2Factivity%2F6obWpQKIKgf_course_id",
+        "accept-encoding": "gzip, deflate, br, zstd",
+        "accept-language": "en-US,en;q=0.9",
+        "cookie": "[redacted]"
+      },
+      "request_body": "[{\"id\":\"6412d252-ad88-44ab-9a27-84345215d86c\",\"timestamp\":\"2026-08-20T14:22:42.558Z\",\"actor\":{\"objectType\":\"Agent\",\"account\":{\"name\":\"01a01f8c-06cd-735a-b643-75a44be798af\",\"homePage\":\"http://localhost:8001\"},\"name\":\"Admin User\"},\"verb\":{\"id\":\"http://adlnet.gov/expapi/verbs/answered\",\"display\":{\"und\":\"answered\"}},\"result\":{\"success\":true,\"duration\":\"PT7.08S\",\"response\":\"https://example.com/activity/6obWpQKIKgf_course_id#Blue\",\"extensions\":{\"http://id.tincanapi.com/extension/cmi-interaction-weighting\":10}},\"context\":{\"registration\":\"77fb113e-ba74-4f67-8fe2-8d4a1b11ea5c\",\"extensions\":{\"https://w3id.org/xapi/cmi5/context/extensions/sessionid\":\"01a01f8d-62e5-7126-9918-ad2bc8c9ee24\"},\"contextActivities\":{\"parent\":[{\"id\":\"https://example.com/activity/6obWpQKIKgf_course_id\",\"objectType\":\"Activity\",\"definition\":{\"type\":\"http://adlnet.gov/expapi/activities/module\",\"name\":{},\"description\":{}}}],\"grouping\":[{\"id\":\"https://example.com/course/6obWpQKIKgf_course_id\",\"objectType\":\"Activity\"},{\"id\":\"https://example.com/activity/6obWpQKIKgf_course_id#Using%20States%2C%20Layers%2C%20and%20Triggers\",\"objectType\":\"Activity\"},{\"id\":\"http://id.tincanapi.com/activity/software/scormdriver/7.12.0\",\"objectType\":\"Activity\",\"definition\":{\"type\":\"http://id.tincanapi.com/activitytype/source\",\"name\":{\"und\":\"ScormDriver (7.12.0)\"},\"description\":{\"en\":\"ScormDriver (7.12.0)\"}}}]}},\"object\":{\"id\":\"https://example.com/activity/6obWpQKIKgf_course_id#Scene3_Slide1_MultiChoice_0_0\",\"objectType\":\"Activity\",\"definition\":{\"type\":\"http://adlnet.gov/expapi/activities/cmi.interaction\",\"description\":{\"und\":\"What color is the sky?\"},\"interactionType\":\"choice\",\"correctResponsesPattern\":[\"https://example.com/activity/6obWpQKIKgf_course_id#Blue\"]}}},{\"id\":\"bcf24c0f-0e8e-40c3-af97-e385b2914d90\",\"timestamp\":\"2026-08-20T14:22:47.394Z\",\"actor\":{\"objectType\":\"Agent\",\"account\":{\"name\":\"01a01f8c-06cd-735a-b643-75a44be798af\",\"homePage\":\"http://localhost:8001\"},\"name\":\"Admin User\"},\"verb\":{\"id\":\"http://adlnet.gov/expapi/verbs/answered\",\"display\":{\"und\":\"answered\"}},\"result\":{\"success\":true,\"duration\":\"PT11.92S\",\"response\":\"https://example.com/activity/6obWpQKIKgf_course_id#Keep%20your%20questions%20simple%20and%20direct.\",\"extensions\":{\"http://id.tincanapi.com/extension/cmi-interaction-weighting\":10}},\"context\":{\"registration\":\"77fb113e-ba74-4f67-8fe2-8d4a1b11ea5c\",\"extensions\":{\"https://w3id.org/xapi/cmi5/context/extensions/sessionid\":\"01a01f8d-62e5-7126-9918-ad2bc8c9ee24\"},\"contextActivities\":{\"parent\":[{\"id\":\"https://example.com/activity/6obWpQKIKgf_course_id\",\"objectType\":\"Activity\",\"definition\":{\"type\":\"http://adlnet.gov/expapi/activities/module\",\"name\":{},\"description\":{}}}],\"grouping\":[{\"id\":\"https://example.com/course/6obWpQKIKgf_course_id\",\"objectType\":\"Activity\"},{\"id\":\"https://example.com/activity/6obWpQKIKgf_course_id#Using%20States%2C%20Layers%2C%20and%20Triggers\",\"objectType\":\"Activity\"},{\"id\":\"http://id.tincanapi.com/activity/software/scormdriver/7.12.0\",\"objectType\":\"Activity\",\"definition\":{\"type\":\"http://id.tincanapi.com/activitytype/source\",\"name\":{\"und\":\"ScormDriver (7.12.0)\"},\"description\":{\"en\":\"ScormDriver (7.12.0)\"}}}]}},\"object\":{\"id\":\"https://example.com/activity/6obWpQKIKgf_course_id#Scene3_Slide2_MultiChoice_0_0\",\"objectType\":\"Activity\",\"definition\":{\"type\":\"http://adlnet.gov/expapi/activities/cmi.interaction\",\"description\":{\"und\":\"Take care when writing questions so that learners are able to interpret them correctly. Use simple, straightforward language. \"},\"interactionType\":\"choice\",\"correctResponsesPattern\":[\"https://example.com/activity/6obWpQKIKgf_course_id#Keep%20your%20questions%20simple%20and%20direct.\"]}}},{\"id\":\"b2f94971-8081-41d6-8bbc-5442544d1090\",\"timestamp\":\"2026-08-20T14:22:48.935Z\",\"actor\":{\"objectType\":\"Agent\",\"account\":{\"name\":\"01a01f8c-06cd-735a-b643-75a44be798af\",\"homePage\":\"http://localhost:8001\"},\"name\":\"Admin User\"},\"verb\":{\"id\":\"http://adlnet.gov/expapi/verbs/completed\",\"display\":{\"und\":\"completed\"}},\"result\":{\"duration\":\"PT13.84S\",\"completion\":true},\"context\":{\"registration\":\"77fb113e-ba74-4f67-8fe2-8d4a1b11ea5c\",\"extensions\":{\"https://w3id.org/xapi/cmi5/context/extensions/sessionid\":\"01a01f8d-62e5-7126-9918-ad2bc8c9ee24\"},\"contextActivities\":{\"grouping\":[{\"id\":\"https://example.com/course/6obWpQKIKgf_course_id\",\"objectType\":\"Activity\"},{\"id\":\"http://id.tincanapi.com/activity/software/scormdriver/7.12.0\",\"objectType\":\"Activity\",\"definition\":{\"type\":\"http://id.tincanapi.com/activitytype/source\",\"name\":{\"und\":\"ScormDriver (7.12.0)\"},\"description\":{\"en\":\"ScormDriver (7.12.0)\"}}}],\"category\":[{\"id\":\"https://w3id.org/xapi/cmi5/context/categories/cmi5\",\"objectType\":\"Activity\"},{\"id\":\"https://w3id.org/xapi/cmi5/context/categories/moveon\",\"objectType\":\"Activity\"}]}},\"object\":{\"id\":\"https://example.com/activity/6obWpQKIKgf_course_id\",\"objectType\":\"Activity\",\"definition\":{\"type\":\"http://adlnet.gov/expapi/activities/module\",\"name\":{},\"description\":{}}}},{\"id\":\"99734426-2cc8-4e97-bb55-058fe65ad292\",\"timestamp\":\"2026-08-20T14:22:48.935Z\",\"actor\":{\"objectType\":\"Agent\",\"account\":{\"name\":\"01a01f8c-06cd-735a-b643-75a44be798af\",\"homePage\":\"http://localhost:8001\"},\"name\":\"Admin User\"},\"verb\":{\"id\":\"http://adlnet.gov/expapi/verbs/passed\",\"display\":{\"und\":\"passed\"}},\"result\":{\"success\":true,\"duration\":\"PT13.84S\",\"score\":{\"scaled\":1,\"raw\":100,\"min\":0,\"max\":100}},\"context\":{\"registration\":\"77fb113e-ba74-4f67-8fe2-8d4a1b11ea5c\",\"extensions\":{\"https://w3id.org/xapi/cmi5/context/extensions/sessionid\":\"01a01f8d-62e5-7126-9918-ad2bc8c9ee24\"},\"contextActivities\":{\"grouping\":[{\"id\":\"https://example.com/course/6obWpQKIKgf_course_id\",\"objectType\":\"Activity\"},{\"id\":\"http://id.tincanapi.com/activity/software/scormdriver/7.12.0\",\"objectType\":\"Activity\",\"definition\":{\"type\":\"http://id.tincanapi.com/activitytype/source\",\"name\":{\"und\":\"ScormDriver (7.12.0)\"},\"description\":{\"en\":\"ScormDriver (7.12.0)\"}}}],\"category\":[{\"id\":\"https://w3id.org/xapi/cmi5/context/categories/cmi5\",\"objectType\":\"Activity\"},{\"id\":\"https://w3id.org/xapi/cmi5/context/categories/moveon\",\"objectType\":\"Activity\"}]}},\"object\":{\"id\":\"https://example.com/activity/6obWpQKIKgf_course_id\",\"objectType\":\"Activity\",\"definition\":{\"type\":\"http://adlnet.gov/expapi/activities/module\",\"name\":{},\"description\":{}}}}]",
+      "request_bytes": 6242,
+      "response_body": "[\"6412d252-ad88-44ab-9a27-84345215d86c\",\"bcf24c0f-0e8e-40c3-af97-e385b2914d90\",\"b2f94971-8081-41d6-8bbc-5442544d1090\",\"99734426-2cc8-4e97-bb55-058fe65ad292\"]",
+      "response_bytes": 157
+    },
+    {
+      "id": "01a01f8d-9a9c-7060-ac5e-62a5d367299b",
+      "at": "2026-08-20T14:22:48.984542Z",
+      "method": "PUT",
+      "path": "/api/cmi5/lrs/statements",
+      "query": {
+        "statementId": "2f15d4d0-96bd-4122-9558-59f5df834eca"
+      },
+      "status": 204,
+      "handled": true,
+      "duration_ms": 4,
+      "request_headers": {
+        "host": "localhost:8001",
+        "connection": "keep-alive",
+        "content-length": "801",
+        "sec-ch-ua-platform": "\"Linux\"",
+        "authorization": "[redacted]",
+        "user-agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/144.0.0.0 Safari/537.36",
+        "x-experience-api-version": "1.0.2",
+        "sec-ch-ua": "\"Not(A:Brand\";v=\"8\", \"Chromium\";v=\"144\", \"Google Chrome\";v=\"144\"",
+        "content-type": "application/json",
+        "sec-ch-ua-mobile": "?0",
+        "accept": "*/*",
+        "origin": "http://localhost:8001",
+        "sec-fetch-site": "same-origin",
+        "sec-fetch-mode": "cors",
+        "sec-fetch-dest": "empty",
+        "referer": "http://localhost:8001/storage/content-packages/893631b5-8f29-478a-877d-b56469fdd289/index_lms.html?endpoint=http%3A%2F%2Flocalhost%3A8001%2Fapi%2Fcmi5%2Flrs%2F&fetch=http%3A%2F%2Flocalhost%3A8001%2Fapi%2Fcmi5%2Ffetch%3Ftoken%3Dcd5iELSDMxM31lpqHKLv2i2V4h4lMRMFx1AnRSwYsHx4LWQk7LBeeMLvdY2PV0oV&actor=%7B%22objectType%22%3A%22Agent%22%2C%22name%22%3A%22Admin+User%22%2C%22account%22%3A%7B%22homePage%22%3A%22http%3A%2F%2Flocalhost%3A8001%22%2C%22name%22%3A%2201a01f8c-06cd-735a-b643-75a44be798af%22%7D%7D&registration=77fb113e-ba74-4f67-8fe2-8d4a1b11ea5c&activityId=https%3A%2F%2Fexample.com%2Factivity%2F6obWpQKIKgf_course_id",
+        "accept-encoding": "gzip, deflate, br, zstd",
+        "accept-language": "en-US,en;q=0.9",
+        "cookie": "[redacted]"
+      },
+      "request_body": "{\"id\":\"2f15d4d0-96bd-4122-9558-59f5df834eca\",\"timestamp\":\"2026-08-20T14:22:48.977Z\",\"actor\":{\"objectType\":\"Agent\",\"account\":{\"name\":\"01a01f8c-06cd-735a-b643-75a44be798af\",\"homePage\":\"http://localhost:8001\"},\"name\":\"Admin User\"},\"verb\":{\"id\":\"http://adlnet.gov/expapi/verbs/experienced\",\"display\":{\"und\":\"experienced\"}},\"context\":{\"registration\":\"77fb113e-ba74-4f67-8fe2-8d4a1b11ea5c\",\"extensions\":{\"https://w3id.org/xapi/cmi5/context/extensions/sessionid\":\"01a01f8d-62e5-7126-9918-ad2bc8c9ee24\"},\"contextActivities\":{\"grouping\":[{\"id\":\"https://example.com/course/6obWpQKIKgf_course_id\",\"objectType\":\"Activity\"}]}},\"object\":{\"id\":\"https://example.com/activity/6obWpQKIKgf_course_id\",\"objectType\":\"Activity\",\"definition\":{\"type\":\"http://adlnet.gov/expapi/activities/module\",\"name\":{},\"description\":{}}}}",
+      "request_bytes": 801,
+      "response_body": "",
+      "response_bytes": 0
+    },
+    {
+      "id": "01a01f8d-9aa8-72c1-8182-2508b54bcb52",
+      "at": "2026-08-20T14:22:48.996893Z",
+      "method": "PUT",
+      "path": "/api/cmi5/lrs/activities/state",
+      "query": {
+        "stateId": "status",
+        "activityId": "https://example.com/activity/6obWpQKIKgf_course_id",
+        "agent": "{\"objectType\":\"Agent\",\"account\":{\"name\":\"01a01f8c-06cd-735a-b643-75a44be798af\",\"homePage\":\"http://localhost:8001\"},\"name\":\"Admin User\"}",
+        "registration": "77fb113e-ba74-4f67-8fe2-8d4a1b11ea5c"
+      },
+      "status": 204,
+      "handled": true,
+      "duration_ms": 3,
+      "request_headers": {
+        "host": "localhost:8001",
+        "connection": "keep-alive",
+        "content-length": "108",
+        "sec-ch-ua-platform": "\"Linux\"",
+        "authorization": "[redacted]",
+        "user-agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/144.0.0.0 Safari/537.36",
+        "x-experience-api-version": "1.0.2",
+        "sec-ch-ua": "\"Not(A:Brand\";v=\"8\", \"Chromium\";v=\"144\", \"Google Chrome\";v=\"144\"",
+        "content-type": "application/json",
+        "sec-ch-ua-mobile": "?0",
+        "accept": "*/*",
+        "origin": "http://localhost:8001",
+        "sec-fetch-site": "same-origin",
+        "sec-fetch-mode": "cors",
+        "sec-fetch-dest": "empty",
+        "referer": "http://localhost:8001/storage/content-packages/893631b5-8f29-478a-877d-b56469fdd289/index_lms.html?endpoint=http%3A%2F%2Flocalhost%3A8001%2Fapi%2Fcmi5%2Flrs%2F&fetch=http%3A%2F%2Flocalhost%3A8001%2Fapi%2Fcmi5%2Ffetch%3Ftoken%3Dcd5iELSDMxM31lpqHKLv2i2V4h4lMRMFx1AnRSwYsHx4LWQk7LBeeMLvdY2PV0oV&actor=%7B%22objectType%22%3A%22Agent%22%2C%22name%22%3A%22Admin+User%22%2C%22account%22%3A%7B%22homePage%22%3A%22http%3A%2F%2Flocalhost%3A8001%22%2C%22name%22%3A%2201a01f8c-06cd-735a-b643-75a44be798af%22%7D%7D&registration=77fb113e-ba74-4f67-8fe2-8d4a1b11ea5c&activityId=https%3A%2F%2Fexample.com%2Factivity%2F6obWpQKIKgf_course_id",
+        "accept-encoding": "gzip, deflate, br, zstd",
+        "accept-language": "en-US,en;q=0.9",
+        "cookie": "[redacted]"
+      },
+      "request_body": "{\"completion\":true,\"success\":true,\"score\":{\"raw\":100,\"max\":100,\"min\":0,\"scaled\":1},\"launchModes\":[\"Normal\"]}",
+      "request_bytes": 108,
+      "response_body": "",
+      "response_bytes": 0
+    },
+    {
+      "id": "01a01f8d-9add-73c6-9dc2-1c2424433322",
+      "at": "2026-08-20T14:22:49.048051Z",
+      "method": "PUT",
+      "path": "/api/cmi5/lrs/activities/state",
+      "query": {
+        "stateId": "generic_data",
+        "activityId": "https://example.com/activity/6obWpQKIKgf_course_id",
+        "agent": "{\"objectType\":\"Agent\",\"account\":{\"name\":\"01a01f8c-06cd-735a-b643-75a44be798af\",\"homePage\":\"http://localhost:8001\"},\"name\":\"Admin User\"}",
+        "registration": "77fb113e-ba74-4f67-8fe2-8d4a1b11ea5c"
+      },
+      "status": 204,
+      "handled": true,
+      "duration_ms": 5,
+      "request_headers": {
+        "host": "localhost:8001",
+        "connection": "keep-alive",
+        "content-length": "781",
+        "sec-ch-ua-platform": "\"Linux\"",
+        "authorization": "[redacted]",
+        "user-agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/144.0.0.0 Safari/537.36",
+        "x-experience-api-version": "1.0.2",
+        "sec-ch-ua": "\"Not(A:Brand\";v=\"8\", \"Chromium\";v=\"144\", \"Google Chrome\";v=\"144\"",
+        "content-type": "text/plain",
+        "sec-ch-ua-mobile": "?0",
+        "accept": "*/*",
+        "origin": "http://localhost:8001",
+        "sec-fetch-site": "same-origin",
+        "sec-fetch-mode": "cors",
+        "sec-fetch-dest": "empty",
+        "referer": "http://localhost:8001/storage/content-packages/893631b5-8f29-478a-877d-b56469fdd289/index_lms.html?endpoint=http%3A%2F%2Flocalhost%3A8001%2Fapi%2Fcmi5%2Flrs%2F&fetch=http%3A%2F%2Flocalhost%3A8001%2Fapi%2Fcmi5%2Ffetch%3Ftoken%3Dcd5iELSDMxM31lpqHKLv2i2V4h4lMRMFx1AnRSwYsHx4LWQk7LBeeMLvdY2PV0oV&actor=%7B%22objectType%22%3A%22Agent%22%2C%22name%22%3A%22Admin+User%22%2C%22account%22%3A%7B%22homePage%22%3A%22http%3A%2F%2Flocalhost%3A8001%22%2C%22name%22%3A%2201a01f8c-06cd-735a-b643-75a44be798af%22%7D%7D&registration=77fb113e-ba74-4f67-8fe2-8d4a1b11ea5c&activityId=https%3A%2F%2Fexample.com%2Factivity%2F6obWpQKIKgf_course_id",
+        "accept-encoding": "gzip, deflate, br, zstd",
+        "accept-language": "en-US,en;q=0.9",
+        "cookie": "[redacted]"
+      },
+      "request_body": "2ac10g30406050708090a0ZXW1001213O010110101201212011120131201013011130101301113012130D2001^1^v_player.6iGUtcGjBJ7.6Sq47nexnbV00ML62Ld2102Ycw340034403000340034003400340034000000~2m1~2i162472102H6~20134003400340034403440340034403440340034403440340034403440340034000000~2Y7~2f3j3om1210b101001a1a123vN0~2T13400G79050o0J0f01c1^q_default_Selected_Disabledx79000o000e0141^h_default_Disabledx79000o0q1g0141^h_default_Disabled3400U0S3Wz0L34003400340034003400q70020181^g_default_Visited00000~2Q3j38b1210b101001a1a103jO0~2h2340034003400r78000141^h_default_Disabledr78000141^h_default_Disabledr78000141^h_default_DisabledA780501c1^q_default_Selected_Disabled340034003400~20100Z2gjT34003400340034003400q70020181^g_default_Visited3400340000000M62Y121010w340034003400340034003400340034000211002110",
+      "request_bytes": 781,
+      "response_body": "",
+      "response_bytes": 0
+    },
+    {
+      "id": "01a01f8d-9aed-7194-b9b3-b7f43e68529f",
+      "at": "2026-08-20T14:22:49.066178Z",
+      "method": "PUT",
+      "path": "/api/cmi5/lrs/activities/state",
+      "query": {
+        "stateId": "status",
+        "activityId": "https://example.com/activity/6obWpQKIKgf_course_id",
+        "agent": "{\"objectType\":\"Agent\",\"account\":{\"name\":\"01a01f8c-06cd-735a-b643-75a44be798af\",\"homePage\":\"http://localhost:8001\"},\"name\":\"Admin User\"}",
+        "registration": "77fb113e-ba74-4f67-8fe2-8d4a1b11ea5c"
+      },
+      "status": 204,
+      "handled": true,
+      "duration_ms": 3,
+      "request_headers": {
+        "host": "localhost:8001",
+        "connection": "keep-alive",
+        "content-length": "108",
+        "sec-ch-ua-platform": "\"Linux\"",
+        "authorization": "[redacted]",
+        "user-agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/144.0.0.0 Safari/537.36",
+        "x-experience-api-version": "1.0.2",
+        "sec-ch-ua": "\"Not(A:Brand\";v=\"8\", \"Chromium\";v=\"144\", \"Google Chrome\";v=\"144\"",
+        "content-type": "application/json",
+        "sec-ch-ua-mobile": "?0",
+        "accept": "*/*",
+        "origin": "http://localhost:8001",
+        "sec-fetch-site": "same-origin",
+        "sec-fetch-mode": "cors",
+        "sec-fetch-dest": "empty",
+        "referer": "http://localhost:8001/storage/content-packages/893631b5-8f29-478a-877d-b56469fdd289/index_lms.html?endpoint=http%3A%2F%2Flocalhost%3A8001%2Fapi%2Fcmi5%2Flrs%2F&fetch=http%3A%2F%2Flocalhost%3A8001%2Fapi%2Fcmi5%2Ffetch%3Ftoken%3Dcd5iELSDMxM31lpqHKLv2i2V4h4lMRMFx1AnRSwYsHx4LWQk7LBeeMLvdY2PV0oV&actor=%7B%22objectType%22%3A%22Agent%22%2C%22name%22%3A%22Admin+User%22%2C%22account%22%3A%7B%22homePage%22%3A%22http%3A%2F%2Flocalhost%3A8001%22%2C%22name%22%3A%2201a01f8c-06cd-735a-b643-75a44be798af%22%7D%7D&registration=77fb113e-ba74-4f67-8fe2-8d4a1b11ea5c&activityId=https%3A%2F%2Fexample.com%2Factivity%2F6obWpQKIKgf_course_id",
+        "accept-encoding": "gzip, deflate, br, zstd",
+        "accept-language": "en-US,en;q=0.9",
+        "cookie": "[redacted]"
+      },
+      "request_body": "{\"completion\":true,\"success\":true,\"score\":{\"raw\":100,\"max\":100,\"min\":0,\"scaled\":1},\"launchModes\":[\"Normal\"]}",
+      "request_bytes": 108,
+      "response_body": "",
+      "response_bytes": 0
+    }
+  ],
+  "summary": {
+    "statements": 26,
+    "state_documents": 5,
+    "agent_profiles": 0,
+    "calls": 44,
+    "unhandled_calls": 0,
+    "bytes_received": 28462,
+    "unimplemented": [],
+    "trace_enabled": true
+  }
+}

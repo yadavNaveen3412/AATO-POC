@@ -1,32 +1,17 @@
+# Database only.
+#
+# The backend and frontend run natively — `bash scripts/start.sh`. MariaDB stays
+# containerised because the audit engine depends on server configuration, not
+# just on schema: the event scheduler has to be ON for the discovery and
+# integrity events to fire at all, and server-audit logging is part of what this
+# POC is demonstrating. Reproducing that on a host install is fiddly and easy to
+# get subtly wrong.
+
 services:
-  app:
-    build:
-      context: ./backend
-    container_name: aato_poc_app
-    user: "${DOCKER_UID}:${DOCKER_GID}"
-    stdin_open: true
-    tty: true
-    environment:
-      HOME: /tmp
-    ports:
-      - "8000:8000"
-    volumes:
-      - ./backend:/var/www
-    depends_on:
-      - db
-  frontend:
-    build:
-      context: ./frontend
-    container_name: aato_poc_frontend
-    ports:
-      - "5173:5173"
-    volumes:
-      - ./frontend:/app
-      - /app/node_modules # Anonymous volume to protect container node_modules
   db:
     image: mariadb:latest
     container_name: aato_poc_db
-    restart: always
+    restart: unless-stopped
     environment:
       MARIADB_ROOT_PASSWORD: argusadmin
       MARIADB_DATABASE: aatopoc
@@ -37,14 +22,19 @@ services:
       - "3306:3306"
     volumes:
       - aatopoc_mariadb_data:/var/lib/mysql
-      - ./logs:/var/log/mysql # 1. Bind-mount a host folder for logs
-    # 2. Tell MariaDB where to put the audit file using a startup flag
+      # Host folder for the server-audit log, read by the audit-trail POC.
+      - ./logs:/var/log/mysql
     command: >
-      --event-scheduler=ON 
+      --event-scheduler=ON
       --server-audit-file-path=/var/log/mysql/mariadb-audit.log
       --server-audit-logging=ON
       --server-audit-events=QUERY,TABLE
       --server-audit-excl-users=event_scheduler,root
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
 
 volumes:
   aatopoc_mariadb_data:

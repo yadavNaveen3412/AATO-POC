@@ -9,6 +9,7 @@ import {
   DollarSign,
   GitBranch,
   Lock,
+  Layers,
 } from "lucide-react";
 import { SidebarPermissionFilter } from "./SidebarPermissionFilter";
 import { useAuth } from "../hooks/useAuth";
@@ -25,6 +26,7 @@ const ICON_MAP = {
   DollarSign,
   GitBranch,
   Lock,
+  Layers,
 };
 
 function NavIcon({ name, size = 16 }) {

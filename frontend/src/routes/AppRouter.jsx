@@ -16,6 +16,7 @@ const RolesPage            = lazy(() => import('../features/roles/RolesPage'))
 const PermissionMatrixPage = lazy(() => import('../features/permissions/PermissionMatrixPage'))
 const UsersPage            = lazy(() => import('../features/users/UsersPage'))
 const CoursesPage          = lazy(() => import('../features/courses/CoursesPage'))
+const ContentPage          = lazy(() => import('../features/content/ContentPage'))
 const ExamsPage            = lazy(() => import('../features/exams/ExamsPage'))
 const FinancePage          = lazy(() => import('../features/finance/FinancePage'))
 const WorkflowsPage        = lazy(() => import('../features/workflows/WorkflowsPage'))
@@ -49,6 +50,7 @@ export function AppRouter() {
             <Route path={ROUTES.PERMISSION_MATRIX} element={<PermissionMatrixPage />} />
             <Route path={ROUTES.USERS}             element={<UsersPage />} />
             <Route path={ROUTES.COURSES}           element={<CoursesPage />} />
+            <Route path={ROUTES.CONTENT}           element={<ContentPage />} />
             <Route path={ROUTES.EXAMS}             element={<ExamsPage />} />
             <Route path={ROUTES.FINANCE}           element={<FinancePage />} />
             <Route path={ROUTES.WORKFLOWS}         element={<WorkflowsPage />} />

@@ -9,6 +9,12 @@ export const PERMISSION_COMPONENTS = {
     label: "Courses",
     capabilities: ["view", "create", "edit", "delete"],
   },
+  content: {
+    // upload and approve are separate authorities: uploading a version changes
+    // nothing a learner sees, approving one is what puts it in front of them.
+    label: "Course Content",
+    capabilities: ["view", "upload", "approve"],
+  },
   exams: {
     label: "Exams",
     capabilities: ["view", "review"],
@@ -45,6 +51,11 @@ export const PERMISSIONS = {
   COURSES_CREATE: "courses.create",
   COURSES_EDIT: "courses.edit",
   COURSES_DELETE: "courses.delete",
+
+  // Course Content
+  CONTENT_VIEW: "content.view",
+  CONTENT_UPLOAD: "content.upload",
+  CONTENT_APPROVE: "content.approve",
 
   // Exams
   EXAMS_VIEW: "exams.view",
@@ -94,4 +105,6 @@ export const ALL_CAPABILITIES = [
   "export",
   "sign",
   "manage",
+  "upload",
+  "approve",
 ];

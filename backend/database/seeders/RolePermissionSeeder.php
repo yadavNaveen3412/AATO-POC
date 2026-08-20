@@ -44,6 +44,12 @@ class RolePermissionSeeder extends Seeder
             ['courses', 'create', 'own'],
             ['courses', 'edit', 'own'],
             ['exams', 'view', 'own'],
+
+            // Authors upload their own published packages. Notably absent:
+            // content,approve — an instructor cannot put their own material in
+            // front of a student.
+            ['content', 'view', 'own'],
+            ['content', 'upload', 'own'],
         ];
 
         foreach ($instructorPermissions as [$component, $capability, $scope]) {
@@ -70,6 +76,15 @@ class RolePermissionSeeder extends Seeder
             ['exams', 'create', 'own'],
             ['exams', 'edit', 'own'],
             ['certificates', 'sign', 'all'],
+
+            // Reviews and approves content someone else authored. The POC has
+            // no dedicated quality role yet; when one exists this moves there.
+            //
+            // courses,view comes with it: content is listed per course, so
+            // without it the reviewer cannot reach the thing they approve.
+            ['courses', 'view', 'all'],
+            ['content', 'view', 'all'],
+            ['content', 'approve', 'all'],
         ];
 
         foreach ($examinerPermissions as [$component, $capability, $scope]) {

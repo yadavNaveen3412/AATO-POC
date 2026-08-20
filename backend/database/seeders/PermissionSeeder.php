@@ -69,10 +69,28 @@ class PermissionSeeder extends Seeder
                 'component' => 'certificates',
                 'capability' => 'sign',
             ],
+
+            // Content Module — Articulate cmi5 packages.
+            //
+            // upload and approve are separate because they are separate
+            // authorities. Uploading a version changes nothing a learner sees;
+            // approving one is what puts content in front of a student.
+            [
+                'component' => 'content',
+                'capability' => 'view',
+            ],
+            [
+                'component' => 'content',
+                'capability' => 'upload',
+            ],
+            [
+                'component' => 'content',
+                'capability' => 'approve',
+            ],
         ];
 
         foreach ($permissions as $permission) {
-            Permission::create($permission);
+            Permission::firstOrCreate($permission);
         }
     }
 }

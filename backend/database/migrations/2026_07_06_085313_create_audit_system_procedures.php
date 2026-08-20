@@ -9,6 +9,15 @@ return new class extends Migration {
      */
     public function up(): void
     {
+        // The audit engine is stored functions, procedures, triggers and
+        // scheduled events — MariaDB features with no sqlite equivalent, so
+        // there is nothing to translate. Skipping keeps the test suite able to
+        // build a schema on the sqlite connection phpunit.xml configures;
+        // anything that needs the audit trail itself has to run against MariaDB.
+        if (! $this->supported()) {
+            return;
+        }
+
         /*
         |--------------------------------------------------------------------------
         | Helper Functions
@@ -93,6 +102,10 @@ return new class extends Migration {
      */
     public function down(): void
     {
+        if (! $this->supported()) {
+            return;
+        }
+
         /*
         |--------------------------------------------------------------------------
         | Events
@@ -126,5 +139,11 @@ return new class extends Migration {
         DB::unprepared('DROP FUNCTION IF EXISTS get_identity_column_names');
         DB::unprepared('DROP FUNCTION IF EXISTS get_identity_columns');
         DB::unprepared('DROP FUNCTION IF EXISTS get_schema_hash');
+    }
+
+    /** MariaDB and MySQL only — everything in this migration is server-side code. */
+    private function supported(): bool
+    {
+        return DB::connection()->getDriverName() === 'mysql';
     }
 };

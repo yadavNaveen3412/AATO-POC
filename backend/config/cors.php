@@ -19,7 +19,21 @@ return [
 
     'allowed_methods' => ['*'],
 
-    'allowed_origins' => [env('FRONTEND_URL', 'http://localhost:5173')],
+    /*
+     * The content host is listed alongside the frontend because a published
+     * Articulate package calls the cmi5 endpoints from wherever it is served.
+     * Once that is a separate origin — which it should be, so third-party
+     * JavaScript is not running on the application's own domain — those calls
+     * are cross-origin and preflighted.
+     *
+     * Null when CMI5_CONTENT_BASE_URL is unset (content served same-origin,
+     * acceptable only for a local POC), and filtered out rather than becoming
+     * a wildcard.
+     */
+    'allowed_origins' => array_values(array_filter([
+        env('FRONTEND_URL', 'http://localhost:5174'),
+        env('CMI5_CONTENT_BASE_URL'),
+    ])),
 
     'allowed_origins_patterns' => [],
 
