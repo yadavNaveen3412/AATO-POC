@@ -516,6 +516,18 @@ function Options({ question }) {
         not reported. Said plainly, because a reader will otherwise assume the
         blank means the learner did nothing.
       */}
+      {/*
+        Storyline sends no choice list, so what is shown is the answer given
+        and the answer expected — never the options passed over. Said plainly,
+        because a two-row list otherwise reads as a two-option question.
+      */}
+      {question.options_partial && (
+        <Text size="10px" c="dimmed">
+          The content reported the answer given and the answer expected, but not
+          the other options — Storyline does not send them.
+        </Text>
+      )}
+
       {unrecorded && (
         <Text size="10px" c="dimmed">
           The learner completed this question, but Articulate records only that

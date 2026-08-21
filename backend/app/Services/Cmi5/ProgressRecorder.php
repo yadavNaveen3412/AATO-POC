@@ -46,8 +46,20 @@ class ProgressRecorder
             $after = ArticulateSuspendData::progress($incoming);
 
             if ($after === null) {
-                // Not a resume document we can read — a Storyline package, or a
-                // format change. Nothing to record, and nothing wrong.
+                /*
+                | Not Rise's format. Try Storyline's, which records something
+                | narrower — which slides were reached — but records it the same
+                | way: as events, at the moment they arrive.
+                |
+                | That matters more here than anywhere else. A resume document
+                | is overwritten on every write, so a report that reads only the
+                | latest one is one bad document away from showing nothing at
+                | all — and Storyline rewrites it on submit. Stamping each
+                | change as it lands means the history survives whatever the
+                | final document turns out to be.
+                */
+                $this->storyline($session, $previous, $incoming);
+
                 return;
             }
 
@@ -77,6 +89,114 @@ class ProgressRecorder
                 throw $e;
             }
         }
+    }
+
+    /**
+     * Slides a Storyline course has reached, recorded as they are reached.
+     *
+     * Only forwards, and only what is new. The document lists slides by their
+     * position in the course's slide map, so this resolves each against the
+     * outline before recording — a position with no slide behind it is dropped
+     * rather than filed against slide zero.
+     */
+    private function storyline(
+        ContentPackageSession $session,
+        ?string $previous,
+        ?string $incoming,
+    ): void {
+        $after = StorylineSuspendData::parse($incoming);
+
+        if ($after === null) {
+            return;
+        }
+
+        // Indexed separately: parse() returns null for a document that is not
+        // Storyline's, and subscripting null warns rather than yielding [].
+        $earlier = StorylineSuspendData::parse($previous);
+        $before = $earlier['visited'] ?? [];
+
+        $session->loadMissing('package');
+        $outline = $session->package?->outline;
+
+        /*
+        | Storyline's bookmark, which is not a bookmark document.
+        |
+        | It writes no `bookmark` state at all — the position lives inside the
+        | resume document instead, and changes every time the learner moves. So
+        | the navigation trail that Rise gets from its bookmark is here too,
+        | one level down, and it is the only thing that can answer how long a
+        | slide held someone or how many times they came back to it.
+        |
+        | Recorded only when the position actually changes: the content rewrites
+        | this document on save as well as on navigation, and counting those
+        | would turn one long stay into a dozen visits.
+        */
+        $moved = $after['position'] ?? null;
+
+        if (is_string($moved) && $moved !== ($earlier['position'] ?? null)) {
+            $arrived = $this->resolve($outline, $moved);
+
+            if ($arrived !== null) {
+                ContentPackageProgressEvent::create([
+                    'content_package_session_id' => $session->id,
+                    'lesson_index' => $arrived['lesson_index'],
+                    'block_index' => $arrived['block_index'],
+                    'event' => 'navigated',
+                    'detail' => ['location' => Str::limit($moved, 300)],
+                    'at' => now(),
+                ]);
+            }
+        }
+
+        // Slides reached for the first time, which the position trail alone
+        // would miss: a learner can pass through a slide between two saves.
+        $new = array_diff($after['visited'], $before);
+
+        if ($new === []) {
+            return;
+        }
+
+        $map = $this->slideMap($outline);
+        $at = now();
+
+        foreach ($new as $slideRef) {
+            $target = $map[$slideRef] ?? null;
+
+            if ($target === null) {
+                continue;
+            }
+
+            ContentPackageProgressEvent::create([
+                'content_package_session_id' => $session->id,
+                'lesson_index' => $target[0],
+                'block_index' => $target[1],
+                'event' => 'viewed',
+                'detail' => ['slide_ref' => $slideRef],
+                'at' => $at,
+            ]);
+        }
+    }
+
+    /**
+     * Slide-map position to the lesson and slide it belongs to.
+     *
+     * @return array<int, array{0: int, 1: int}>
+     */
+    private function slideMap(?array $outline): array
+    {
+        $map = [];
+
+        foreach ($outline['lessons'] ?? [] as $lesson) {
+            foreach ($lesson['blocks'] ?? [] as $block) {
+                $ref = $block['slide_ref'] ?? null;
+
+                if (is_int($ref)) {
+                    $map[$ref] = [(int) ($lesson['index'] ?? 0), (int) ($block['index'] ?? 0)];
+                }
+            }
+        }
+
+        return $map;
     }
 
     /**

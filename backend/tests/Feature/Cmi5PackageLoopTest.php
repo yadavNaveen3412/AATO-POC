@@ -207,12 +207,21 @@ class Cmi5PackageLoopTest extends TestCase
      * none of them. Each of these is a different mistake with a different fix,
      * and the person holding the file already believes they exported a course.
      */
-    public function test_a_scorm_publish_is_rejected_with_a_usable_message(): void
+    /**
+     * SCORM is accepted now, so what is left to test is the manifest being
+     * unusable rather than the standard being unwelcome.
+     *
+     * A manifest with no organization and no resources names nothing to open.
+     * The message has to say that, because "no cmi5.xml" — the old answer —
+     * would send someone to republish a package that is already the right kind
+     * of thing.
+     */
+    public function test_a_scorm_package_with_nothing_launchable_says_so(): void
     {
         $author = User::factory()->create();
         $course = Course::create(['title' => 'M7 Maintenance Practices']);
 
-        $this->expectExceptionMessageMatches('/SCORM package/');
+        $this->expectExceptionMessageMatches('/names no launchable resource/');
 
         app(PackageIngestService::class)->ingest(
             $this->zip(['imsmanifest.xml' => '<manifest/>', 'index_lms.html' => '<html></html>']),

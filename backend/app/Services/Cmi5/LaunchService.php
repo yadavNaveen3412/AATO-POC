@@ -64,14 +64,30 @@ class LaunchService
                 'user_agent' => Str::limit((string) $request->userAgent(), 250, ''),
             ]);
 
+            $token = $this->issueToken($session);
+
+            /*
+            | SCORM stops here.
+            |
+            | There is no launch data to write and no `launched` statement to
+            | record: SCORM content reads nothing before it starts and reports
+            | through a data model rather than a journal. The learner is sent to
+            | the player page — which IS the runtime — holding a single-use
+            | token it exchanges for the attempt's credential.
+            */
+            if ($package->standard === 'scorm') {
+                return [
+                    'session' => $session,
+                    'launch_url' => route('scorm.play', ['token' => $token]),
+                ];
+            }
+
             $this->writeLaunchData($package, $session, $user);
 
             $this->statements->record(
                 $this->launchedStatement($package, $session, $user),
                 $session
             );
-
-            $token = $this->issueToken($session);
 
             return [
                 'session' => $session,

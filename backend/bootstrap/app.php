@@ -25,6 +25,13 @@ return Application::configure(basePath: dirname(__DIR__))
          */
         $middleware->validateCsrfTokens(except: [
             'api/cmi5/*',
+
+            /*
+             * The SCORM player's calls come from a page we serve but carry a
+             * launch credential rather than a session — and a sendBeacon on
+             * unload cannot attach a CSRF token at all.
+             */
+            'api/scorm/*',
         ]);
         $middleware->alias([
             'permission' => \App\Http\Middleware\PermissionMiddleware::class,
@@ -33,6 +40,7 @@ return Application::configure(basePath: dirname(__DIR__))
             'audit.user' => \App\Http\Middleware\SetAuditUserContext::class,
             'cmi5.token' => \App\Http\Middleware\Cmi5TokenAuth::class,
             'cmi5.trace' => \App\Http\Middleware\Cmi5Trace::class,
+            'scorm.token' => \App\Http\Middleware\ScormTokenAuth::class,
         ]);
     })
     ->withExceptions(function (Exceptions $exceptions): void {

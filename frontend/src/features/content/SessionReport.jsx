@@ -271,8 +271,16 @@ function Position({ progress, pkg }) {
     Saying which it is costs a sentence and stops someone hunting a bug that
     is not there.
   */
+  /*
+    Storyline is decoded now — by its own decoder, since its resume format
+    shares nothing with Rise's. So "we do not read this format" is only true
+    for a third tool, and claiming it for Storyline would send someone hunting
+    a limitation that no longer exists.
+  */
   const foreignFormat =
-    progress.source === "unreadable" && pkg?.authoring_tool !== "rise";
+    progress.source === "unreadable" &&
+    pkg?.authoring_tool !== "rise" &&
+    pkg?.authoring_tool !== "storyline";
 
   return (
     <div>
@@ -288,7 +296,7 @@ function Position({ progress, pkg }) {
           {progress.source !== "unreadable"
             ? "The content has not saved any resume state for this attempt, so how far the learner got is unknown."
             : foreignFormat
-              ? `The content saved ${progress.bytes} bytes of resume state in a format this LMS does not decode. Per-lesson progress is only read for Articulate Rise packages${pkg?.authoring_tool ? ` — this one was published from ${pkg.authoring_tool}` : ""}. Everything else on this page is unaffected: it comes from the statements, not from this document.`
+              ? `The content saved ${progress.bytes} bytes of resume state in a format this LMS does not decode${pkg?.authoring_tool ? ` — this one was published from ${pkg.authoring_tool}` : ""}. Articulate Rise and Storyline are both read; anything else is not. The rest of this page is unaffected, since it comes from the statements rather than from this document.`
               : `The content saved ${progress.bytes} bytes of resume state that could not be read, so how far the learner got is unknown. It is not a record of a learner who did nothing.`}
         </Alert>
       )}

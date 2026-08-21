@@ -6,6 +6,7 @@ use App\Http\Controllers\Cmi5RuntimeController;
 use App\Http\Controllers\ContentPackageController;
 use App\Http\Controllers\CourseController;
 use App\Http\Controllers\ExamController;
+use App\Http\Controllers\ScormRuntimeController;
 use App\Http\Controllers\SlackOAuthController;
 use App\Services\PermissionResolverService;
 use Illuminate\Support\Facades\Route;
@@ -298,4 +299,25 @@ Route::prefix('cmi5')->middleware('cmi5.trace')->group(function () {
     | feed as something Articulate wanted and did not get.
     */
     Route::any('/{path}', [Cmi5RuntimeController::class, 'unhandled'])->where('path', '.*');
+});
+
+/*
+|--------------------------------------------------------------------------
+| SCORM runtime
+|--------------------------------------------------------------------------
+|
+| Called by the player page, not by the content — SCORM content has no idea an
+| HTTP API exists. It reads and writes an in-memory data model, and the player
+| flushes that here in batches, because SCORM's own API is synchronous and
+| cannot wait on a request.
+|
+| Outside Sanctum for the same reason as the cmi5 endpoints: the caller holds a
+| credential scoped to one attempt and never the learner's own session.
+*/
+Route::prefix('scorm')->middleware('scorm.token')->group(function () {
+    Route::get('/state', [ScormRuntimeController::class, 'state']);
+    Route::post('/initialize', [ScormRuntimeController::class, 'initialize']);
+    Route::post('/set', [ScormRuntimeController::class, 'store']);
+    Route::post('/commit', [ScormRuntimeController::class, 'commit']);
+    Route::post('/terminate', [ScormRuntimeController::class, 'terminate']);
 });

@@ -37,12 +37,29 @@ class StorylineCourseOutline
         $blocks = 0;
         $questions = 0;
 
+        /*
+        | Where each slide sits in the course's own slide map.
+        |
+        | This is the join to the resume document, which records what the
+        | learner reached as positions in that map and never as slide ids. It
+        | is counted from one, matching what the player writes.
+        */
+        $order = [];
+
+        foreach ($data['slideMap']['slideRefs'] ?? [] as $position => $ref) {
+            $id = is_array($ref) ? ($ref['id'] ?? null) : null;
+
+            if (is_string($id) && $id !== '') {
+                $order[$id] = $position + 1;
+            }
+        }
+
         foreach ($data['scenes'] ?? [] as $index => $scene) {
             if (! is_array($scene)) {
                 continue;
             }
 
-            $slides = self::slides($scene, count($lessons) + 1);
+            $slides = self::slides($scene, count($lessons) + 1, $order);
 
             /*
             | Scenes made entirely of the player's own machinery are dropped.
@@ -91,9 +108,10 @@ class StorylineCourseOutline
     }
 
     /** @return list<array> */
-    private static function slides(array $scene, int $sceneNumber): array
+    private static function slides(array $scene, int $sceneNumber, array $order): array
     {
         $slides = [];
+        $sceneId = is_string($scene['id'] ?? null) ? $scene['id'] : '';
 
         foreach ($scene['slides'] ?? [] as $slide) {
             if (! is_array($slide)) {
@@ -133,6 +151,14 @@ class StorylineCourseOutline
                 */
                 'ref' => 'Scene'.($sceneNumber).'_Slide'.$number,
 
+                /*
+                | The slide's place in the slide map, which is what the resume
+                | document lists. Null where the map does not mention it — the
+                | report then has no way to say whether it was reached, and says
+                | so rather than assuming it was not.
+                */
+                'slide_ref' => self::slideRef($order, $sceneId, $slide['id'] ?? null),
+
                 'title' => $title ?: $lmsTitle ?: null,
 
                 // Storyline's own reference for the slide, e.g. "Slide3".
@@ -148,6 +174,33 @@ class StorylineCourseOutline
         }
 
         return $slides;
+    }
+
+    /**
+     * Match a slide to its slide-map position.
+     *
+     * The map keys entries as `<sceneId>.<slideId>`, so the exact pair is tried
+     * first and a bare slide id only as a fallback — two scenes can hold slides
+     * with the same identifier, and matching loosely would credit a visit to
+     * the wrong one.
+     */
+    private static function slideRef(array $order, string $sceneId, mixed $slideId): ?int
+    {
+        if (! is_string($slideId) || $slideId === '') {
+            return null;
+        }
+
+        if ($sceneId !== '' && isset($order["{$sceneId}.{$slideId}"])) {
+            return $order["{$sceneId}.{$slideId}"];
+        }
+
+        foreach ($order as $key => $position) {
+            if (str_ends_with($key, '.'.$slideId)) {
+                return $position;
+            }
+        }
+
+        return null;
     }
 
     /**

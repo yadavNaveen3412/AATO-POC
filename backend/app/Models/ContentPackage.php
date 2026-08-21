@@ -21,6 +21,8 @@ class ContentPackage extends Model
         'description',
         'language',
         'authoring_tool',
+        'standard',
+        'scorm_version',
         'storage_path',
         'entry_path',
         'activity_id',

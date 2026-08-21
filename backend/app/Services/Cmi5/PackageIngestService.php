@@ -4,6 +4,7 @@ namespace App\Services\Cmi5;
 
 use App\Models\ContentPackage;
 use App\Models\User;
+use App\Services\Scorm\ScormManifest;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
@@ -56,13 +57,25 @@ class PackageIngestService
         }
 
         try {
-            $manifest = $this->readManifest($zip, $file);
-            $descriptor = $this->parseManifest($manifest);
+            /*
+            | Which standard this is, decided by which manifest the archive
+            | carries rather than by anything the uploader says. A package is
+            | cmi5 or SCORM as a fact about its contents.
+            */
+            $located = $this->locateManifest($zip);
+
+            if ($located === null) {
+                throw new RuntimeException($this->whyNotAPackage($zip, $file));
+            }
+
+            $descriptor = $located['standard'] === 'cmi5'
+                ? $this->parseManifest($located['xml']) + ['standard' => 'cmi5', 'scorm_version' => null]
+                : $this->scormDescriptor($located['xml']);
 
             $packageId = (string) Str::uuid();
             $storagePath = trim(config('cmi5.prefix'), '/')."/{$packageId}";
 
-            $this->extract($zip, $storagePath);
+            $this->extract($zip, $storagePath, $located['prefix']);
 
             // The entry path came out of cmi5.xml; make sure it actually landed.
             $disk = Storage::disk(config('cmi5.disk'));
@@ -85,7 +98,7 @@ class PackageIngestService
             | never of an attempt: it is the same for every learner, and it is
             | the only source of a denominator.
             */
-            $descriptor['outline'] = CourseOutline::read(
+            $descriptor['outline'] ??= CourseOutline::read(
                 $disk,
                 $storagePath,
                 $descriptor['authoring_tool'] ?? null,
@@ -111,6 +124,8 @@ class PackageIngestService
                 'description' => $descriptor['description'],
                 'language' => $descriptor['language'],
                 'authoring_tool' => $descriptor['authoring_tool'],
+                'standard' => $descriptor['standard'],
+                'scorm_version' => $descriptor['scorm_version'],
                 'storage_path' => $storagePath,
                 'entry_path' => $descriptor['entry_path'],
                 'activity_id' => $descriptor['activity_id'],
@@ -188,6 +203,16 @@ class PackageIngestService
     private function reportingWarnings(ContentPackage $package): array
     {
         $warnings = [];
+
+        /*
+        | SCORM is checked on different grounds, because it offers different
+        | guarantees — there is no export-settings blob to read and no moveOn to
+        | evaluate, and the gaps that matter are its own.
+        */
+        if ($package->standard === 'scorm') {
+            return $this->scormWarnings($package);
+        }
+
         $config = $package->driver_config;
 
         if (is_array($config)) {
@@ -257,15 +282,65 @@ class PackageIngestService
     }
 
     /** Pull cmi5.xml out of the archive. It is required to sit at the root. */
-    private function readManifest(ZipArchive $zip, UploadedFile $file): string
+    /**
+     * Find the manifest, and with it the standard and the package root.
+     *
+     * Three things go wrong with real uploads and all of them look identical
+     * from the outside — "no manifest":
+     *
+     *  - the archive wraps everything in a folder, because whoever zipped it
+     *    selected the folder rather than its contents
+     *  - the filename is cased differently; the specifications say lowercase
+     *    and not every tool listens
+     *  - there genuinely is no manifest
+     *
+     * Only the third is the uploader's problem, so the first two are handled
+     * rather than reported. The shallowest manifest wins, and cmi5 wins a tie:
+     * a package carrying both is an Articulate cmi5 publish that also ships an
+     * imsmanifest, and reading it as SCORM would throw away the better runtime.
+     *
+     * @return array{standard: string, xml: string, prefix: string}|null
+     */
+    private function locateManifest(ZipArchive $zip): ?array
     {
-        $xml = $zip->getFromName('cmi5.xml');
+        $found = [];
 
-        if ($xml === false) {
-            throw new RuntimeException($this->whyNotAPackage($zip, $file));
+        for ($i = 0; $i < $zip->numFiles; $i++) {
+            $name = (string) $zip->getNameIndex($i);
+            $base = strtolower(basename($name));
+
+            if ($base !== 'cmi5.xml' && $base !== 'imsmanifest.xml') {
+                continue;
+            }
+
+            $directory = dirname($name);
+            $prefix = ($directory === '.' || $directory === '' || $directory === '/')
+                ? ''
+                : rtrim($directory, '/').'/';
+
+            $found[] = [
+                'standard' => $base === 'cmi5.xml' ? 'cmi5' : 'scorm',
+                'name' => $name,
+                'prefix' => $prefix,
+                'depth' => $prefix === '' ? 0 : substr_count($prefix, '/'),
+            ];
         }
 
-        return $xml;
+        if ($found === []) {
+            return null;
+        }
+
+        usort($found, fn (array $a, array $b) => [$a['depth'], $a['standard'] === 'cmi5' ? 0 : 1]
+            <=> [$b['depth'], $b['standard'] === 'cmi5' ? 0 : 1]);
+
+        $best = $found[0];
+        $xml = $zip->getFromName($best['name']);
+
+        return $xml === false ? null : [
+            'standard' => $best['standard'],
+            'xml' => $xml,
+            'prefix' => $best['prefix'],
+        ];
     }
 
     /**
@@ -285,7 +360,12 @@ class PackageIngestService
             for ($i = 0; $i < $zip->numFiles; $i++) {
                 $entry = strtolower((string) $zip->getNameIndex($i));
 
-                if ($entry === $needle || str_starts_with($entry, $needle)) {
+                // Matched anywhere in the archive, not only at its root: a
+                // wrapped package is still the kind of thing it is, and saying
+                // "nothing recognisable" about one would be wrong.
+                if ($entry === $needle
+                    || str_starts_with($entry, $needle)
+                    || str_contains($entry, '/'.$needle)) {
                     return true;
                 }
             }
@@ -307,10 +387,10 @@ class PackageIngestService
         }
 
         if ($has('imsmanifest.xml')) {
-            return 'This is a SCORM package — it carries imsmanifest.xml. Republish from Articulate '
-                .'choosing cmi5 rather than SCORM. SCORM content has to reach the LMS through the '
-                .'browser window it was opened in, which is the coupling cmi5 exists to remove and '
-                .'the reason this system does not accept it.';
+            // Reached only when the manifest is present but unreadable — a
+            // readable one is now accepted and takes the SCORM path.
+            return 'This looks like a SCORM package, but its imsmanifest.xml could not be read. '
+                .'Check the zip was not repacked with the manifest inside a subfolder.';
         }
 
         if ($has('tincan.xml')) {
@@ -323,6 +403,24 @@ class PackageIngestService
             return 'This looks like a Storyline Web publish — it has the course files but no LMS '
                 .'manifest, so nothing it does can be reported or recorded. Republish from '
                 .'Storyline: Publish → LMS, with cmi5 as the output.';
+        }
+
+        /*
+        | Rise's raw/web export: the course itself, with no LMS wrapper of any
+        | kind. runtime-data.js is Rise's own, so this IS Rise content — it just
+        | has no manifest, no driver, and nothing capable of reporting.
+        |
+        | Worth naming, because the generic message sends someone looking for a
+        | packaging fault when the actual problem is the output option chosen at
+        | publish time. The filename usually says so too: Articulate names these
+        | "…-raw-XXXX.zip" where an LMS publish says "…-cmi5-XXXX.zip".
+        */
+        if ($has('runtime-data.js') || $has('lib/rise/')) {
+            return 'This is a Rise web export — the course files with no LMS wrapper. It carries no '
+                .'manifest, no runtime and nothing able to report, so a learner could open it but '
+                .'nothing they did would be recorded. In Rise: Export → LMS, choose cmi5, and upload '
+                .'the zip that produces. Articulate names those "…-cmi5-….zip"; a "…-raw-….zip" is '
+                .'this one.';
         }
 
         if ($has('scormcontent/') || $has('scormdriver/')) {
@@ -401,6 +499,92 @@ class PackageIngestService
             'lessons' => $this->parseObjectives($root),
             'driver_config' => null,
             'outline' => null,
+        ];
+    }
+
+    /**
+     * What a SCORM upload needs a human to decide about.
+     *
+     * @return list<string>
+     */
+    private function scormWarnings(ContentPackage $package): array
+    {
+        $warnings = [
+            'This is a SCORM package. SCORM content reaches the LMS through the browser window it '
+            .'was opened in, so it has to run on this application\'s own origin and cannot be served '
+            .'from an isolated content host the way a cmi5 package can. That is a property of the '
+            .'standard, not of this package.',
+        ];
+
+        if ($package->scorm_version === '1.2') {
+            $warnings[] = 'SCORM 1.2 reports completion and pass/fail in a single field, so a course '
+                .'that reports a failure has said nothing about whether the learner saw the material. '
+                .'It also caps resume data at 4,096 characters, which a long course can silently '
+                .'exceed. Publish as SCORM 2004 4th Edition or cmi5 where the authoring tool allows it.';
+        }
+
+        if ($package->mastery_score === null) {
+            $warnings[] = 'The manifest declares no mastery score, so the content applies whatever pass '
+                .'mark was set inside the authoring tool and never says what it was. Set a required '
+                .'score on this version before approving it — unlike cmi5, SCORM gives us no way to '
+                .'send ours to the content, so it is the record that has to apply it.';
+        }
+
+        return $warnings;
+    }
+
+    /**
+     * A SCORM package, described in the same terms as a cmi5 one.
+     *
+     * Deliberately the same shape. The two standards share almost no mechanism,
+     * but a version row, an approval, a pass mark and a training record mean
+     * the same thing either way — and the moment the descriptor forks, so does
+     * everything downstream of it.
+     *
+     * @return array<string, mixed>
+     */
+    private function scormDescriptor(string $manifest): array
+    {
+        $scorm = ScormManifest::parse($manifest);
+
+        return [
+            'standard' => 'scorm',
+            'scorm_version' => $scorm['version'],
+
+            'title' => $scorm['title'] ?? 'Untitled course',
+            'description' => null,
+            'language' => 'en',
+
+            'entry_path' => $scorm['entry_path'],
+            'launch_method' => null,
+
+            /*
+            | SCORM's manifest identifier stands in for cmi5's activity id. It
+            | is what ties a republished version to the same course, so the
+            | identifier-changed warning works for SCORM exactly as it does for
+            | cmi5 — and an author who regenerates it splits the learner history
+            | either way.
+            */
+            'activity_id' => $scorm['identifier'] ?? 'urn:scorm:'.sha1($manifest),
+            'au_id' => null,
+
+            /*
+            | SCORM has no moveOn. There is no element in which an author can
+            | declare what finishing means, so completion rests on our policy
+            | rather than on the package — which is the thing moveOn exists to
+            | avoid, and worth a warning at upload rather than a discovery at
+            | audit.
+            */
+            'move_on' => null,
+
+            'mastery_score' => $scorm['mastery_score'],
+            'authoring_tool' => $this->detectAuthoringTool($scorm['entry_path']),
+
+            // cmi5 gets its lesson map from <objectives>; SCORM states its
+            // structure properly, in the organization, so the outline carries it.
+            'lessons' => [],
+            'driver_config' => null,
+            'outline' => $scorm['outline'],
         ];
     }
 
@@ -696,7 +880,7 @@ class PackageIngestService
      * input, and an entry called ../../.env extracted blindly writes wherever
      * the relative path lands.
      */
-    private function extract(ZipArchive $zip, string $storagePath): void
+    private function extract(ZipArchive $zip, string $storagePath, string $prefix = ''): void
     {
         if ($zip->numFiles > self::MAX_ENTRIES) {
             throw new RuntimeException('The archive contains more files than a course package plausibly needs.');
@@ -713,6 +897,27 @@ class PackageIngestService
                 continue;
             }
 
+            /*
+            | Unwrap the folder the manifest was found in.
+            |
+            | Zipping a published course by selecting its folder rather than its
+            | contents puts everything one level down, which is easy to do and
+            | produces an archive that is otherwise perfectly good. Stored as-is
+            | it would break every relative path in the package, so the wrapper
+            | is stripped and what lands on disk is the package root either way.
+            */
+            if ($prefix !== '') {
+                if (! str_starts_with($name, $prefix)) {
+                    continue;
+                }
+
+                $name = substr($name, strlen($prefix));
+
+                if ($name === '') {
+                    continue;
+                }
+            }
+
             $safe = $this->safeRelativePath($name);
             $total += $stat['size'];
 
@@ -722,12 +927,12 @@ class PackageIngestService
                 throw new RuntimeException('The archive expands beyond the size limit for a course package.');
             }
 
-            $stream = $zip->getStream($name);
+            $stream = $zip->getStream($stat['name']);
 
             if ($stream === false) {
                 $disk->deleteDirectory($storagePath);
 
-                throw new RuntimeException("Could not read '{$name}' from the archive.");
+                throw new RuntimeException("Could not read '{$stat['name']}' from the archive.");
             }
 
             $disk->writeStream("{$storagePath}/{$safe}", $stream);

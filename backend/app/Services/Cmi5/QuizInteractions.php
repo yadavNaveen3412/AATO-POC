@@ -227,7 +227,9 @@ class QuizInteractions
      */
     private function describe(string $token, array ...$maps): string
     {
-        foreach ($this->idForms($token) as $form) {
+        $forms = $this->idForms($token);
+
+        foreach ($forms as $form) {
             foreach ($maps as $map) {
                 if (isset($map[$form])) {
                     return $map[$form];
@@ -235,7 +237,18 @@ class QuizInteractions
             }
         }
 
-        return $token;
+        /*
+        | Nothing named it, so show the identifier's own words rather than the
+        | identifier itself.
+        |
+        | Storyline writes an answer as `<activityId>#<the answer text>`,
+        | url-encoded, and sends no choice list to resolve it against — so
+        | returning the token unchanged printed a learner's answer as a URL.
+        | The words are in the fragment, which idForms() has already decoded.
+        */
+        $tail = end($forms);
+
+        return is_string($tail) && $tail !== '' ? $this->readableId($tail) : $token;
     }
 
     /**

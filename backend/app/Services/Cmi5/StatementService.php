@@ -4,6 +4,7 @@ namespace App\Services\Cmi5;
 
 use App\Models\ContentPackageSession;
 use App\Models\ContentPackageStatement;
+use App\Services\Content\AttemptVerdict;
 use Illuminate\Support\Arr;
 use Illuminate\Support\Str;
 
@@ -22,7 +23,10 @@ use Illuminate\Support\Str;
  */
 class StatementService
 {
-    public function __construct(private QuizInteractions $interactions) {}
+    public function __construct(
+        private QuizInteractions $interactions,
+        private AttemptVerdict $verdict,
+    ) {}
 
     /**
      * Store one statement and update the attempt it belongs to.
@@ -217,7 +221,7 @@ class StatementService
 
         $session->fill($changes)->save();
 
-        $this->evaluateSuccess($session);
+        $this->verdict->apply($session);
         $this->evaluateMoveOn($session);
     }
 
@@ -227,94 +231,6 @@ class StatementService
         $type = Arr::get($statement, 'object.definition.type');
 
         return is_string($type) && $type === config('cmi5.interaction_activity_type');
-    }
-
-    /**
-     * Decide pass or fail, and record who decided.
-     *
-     * The content's verdict is kept in au_success and is never overwritten.
-     * `success` is the training record's own finding, and where a pass mark
-     * exists it is reached by comparing the reported score against it rather
-     * than by believing the verb.
-     *
-     * That distinction is not pedantic. A Rise package published to track
-     * course completion sends `passed` when the last page is viewed, sends no
-     * score at all, and — with Passed/Incomplete reporting — has no way to send
-     * `failed` under any circumstances. Its `passed` says the learner reached
-     * the end. It says nothing about whether they can do the job.
-     */
-    private function evaluateSuccess(ContentPackageSession $session): void
-    {
-        $session->loadMissing('package');
-
-        $required = $session->package?->effectiveMasteryScore();
-        $claimed = $session->au_success;
-
-        if ($required === null) {
-            $session->fill([
-                'success' => $claimed,
-                'success_source' => 'au',
-                'success_note' => null,
-            ])->save();
-
-            return;
-        }
-
-        $mark = round($required * 100);
-
-        // Nothing has been claimed and nothing has been finished, so there is
-        // no verdict to reach yet. Saying so beats stamping every attempt with
-        // a complaint about a missing score the moment it is launched.
-        if ($claimed === 'unknown' && $session->completion !== 'completed') {
-            $session->fill([
-                'success' => 'unknown',
-                'success_source' => 'au',
-                'success_note' => null,
-            ])->save();
-
-            return;
-        }
-
-        if ($session->score_scaled === null) {
-            /*
-            | A pass mark applies and nothing scored against it. An unevidenced
-            | pass is not recorded as a pass: putting one in the training record
-            | asserts something the journal cannot support, and the record is
-            | the artifact that gets audited.
-            */
-            $session->fill([
-                'success' => $claimed === 'failed' ? 'failed' : 'unknown',
-                'success_source' => 'lms',
-                'success_note' => $claimed === 'passed'
-                    ? "The content reported a pass but sent no score, so the {$mark}% pass mark could not be applied. Not recorded as a pass."
-                    : "No score was reported, so the {$mark}% pass mark could not be applied.",
-            ])->save();
-
-            return;
-        }
-
-        $scored = round($session->score_scaled * 100);
-        $passed = $session->score_scaled >= $required;
-
-        // Where the number came from belongs in the sentence. A mark this LMS
-        // reconstructed from question statements is not the same evidence as
-        // one the assessment engine graded and sent, and a reader must not have
-        // to go looking to find out which they are being shown.
-        $origin = $session->score_source === 'derived'
-            ? ' (worked out from the recorded answers, not reported by the content)'
-            : '';
-
-        $note = match (true) {
-            $passed && $claimed === 'failed' => "Scored {$scored}%{$origin}, at or above the {$mark}% pass mark, although the content reported a failure.",
-            ! $passed && $claimed === 'passed' => "Scored {$scored}%{$origin}, below the {$mark}% pass mark. The content reported a pass; the pass mark decides.",
-            default => "Scored {$scored}%{$origin} against a {$mark}% pass mark.",
-        };
-
-        $session->fill([
-            'success' => $passed ? 'passed' : 'failed',
-            'success_source' => 'lms',
-            'success_note' => $note,
-        ])->save();
     }
 
     /**

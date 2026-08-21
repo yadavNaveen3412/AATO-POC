@@ -36,7 +36,17 @@ class AttemptOverview
         $statements = $session->statements()->orderBy('received_at')->orderBy('id')->get();
         $answers = $this->interactions->summarise($statements);
 
-        $resume = ArticulateSuspendData::progress($this->resumeDocument($session));
+        $document = $this->resumeDocument($session);
+        $resume = ArticulateSuspendData::progress($document);
+
+        /*
+        | Storyline writes a different resume format entirely, so it gets its
+        | own decoder. What comes back is narrower than Rise's — which slides
+        | were reached and where the learner stopped, and no per-block detail —
+        | but it is the only record of either: Storyline's statements name the
+        | module and never the slide.
+        */
+        $storyline = $slideLevel ? StorylineSuspendData::parse($document) : null;
 
         /*
         | Navigation from every session of this attempt, not only this one.
@@ -55,7 +65,7 @@ class AttemptOverview
         // silently dropped.
         $used = [];
 
-        $units = $this->units($outline, $slideLevel, $events, $resume, $items, $used);
+        $units = $this->units($outline, $slideLevel, $events, $resume, $items, $used, $storyline);
 
         return [
             'learner' => $session->user?->only('id', 'name'),
@@ -64,7 +74,7 @@ class AttemptOverview
             // 'slide' or 'lesson' — what one row below stands for.
             'granularity' => $slideLevel ? 'slide' : 'lesson',
             'outline_available' => $outline !== null,
-            'trail_available' => $events->isNotEmpty(),
+            'trail_available' => $events->isNotEmpty() || $storyline !== null,
 
             'completion' => $this->completion($session, $resume, $units),
             'units' => $units,
@@ -149,9 +159,30 @@ class AttemptOverview
         ?array $resume,
         array $answers,
         array &$used,
+        ?array $storyline = null,
     ): array {
         if ($outline === null) {
             return [];
+        }
+
+        // Slides the Storyline resume document says were reached, by their
+        // position in the course's slide map.
+        $reached = array_flip($storyline['visited'] ?? []);
+
+        /*
+        | And the ones recorded as they happened.
+        |
+        | The union of the two, deliberately. The live document is whatever
+        | arrived last — and Storyline rewrites it on submit, which is how a
+        | finished attempt came to report nothing viewed. The events cannot be
+        | rewritten, so a slide once reached stays reached.
+        */
+        $seen = [];
+
+        foreach ($events->where('event', 'viewed') as $event) {
+            if ($event->block_index !== null) {
+                $seen["{$event->lesson_index}:{$event->block_index}"] = true;
+            }
         }
 
         $time = $this->timeAndVisits($events);
@@ -198,13 +229,29 @@ class AttemptOverview
                     )
                     : [];
 
+                $slideRef = $block['slide_ref'] ?? null;
+
+                /*
+                | Storyline sends no bookmark, so the navigation trail that
+                | gives Rise its visit counts never fires — but the resume
+                | document says which slides were reached. One visit, then,
+                | rather than a count: it records that they got there, not how
+                | many times.
+                */
+                $visits = $time[$key]['visits'] ?? 0;
+
+                if ($visits === 0
+                    && ((($slideRef !== null) && isset($reached[$slideRef])) || isset($seen[$key]))) {
+                    $visits = 1;
+                }
+
                 $units[] = [
                     'key' => $key,
                     'title' => $block['title'] ?? $block['label'] ?? 'Slide',
                     'section' => $lesson['title'] ?? null,
                     'kind' => $block['is_question'] ? 'question' : null,
                     'seconds' => $time[$key]['seconds'] ?? null,
-                    'visits' => $time[$key]['visits'] ?? 0,
+                    'visits' => $visits,
                     'complete' => null,
                     'percent' => null,
                     'questions' => $questions,
@@ -446,6 +493,24 @@ class AttemptOverview
         | send. Where the statement carried no list but the package declared
         | one, the package's is used, so the right answer is still shown.
         */
+        /*
+        | Storyline sends no choice list at all — `choices: null` on every
+        | interaction — and its slide data holds the option text only as
+        | anonymous text objects, indistinguishable from the question, the
+        | button labels and the feedback. So the distractors are genuinely not
+        | recoverable.
+        |
+        | What IS known is what the learner picked and what was right, and those
+        | are shown in the same shape as a full list so the screen reads the
+        | same either way — with the gap stated rather than implied.
+        */
+        $partial = false;
+
+        if ($options === [] && ($question['options'] ?? []) === []) {
+            $options = $this->fromResponses($answer);
+            $partial = $options !== [];
+        }
+
         if ($options === [] && ($question['options'] ?? []) !== []) {
             $chosen = $this->normalise($answer['response'] ?? null);
 
@@ -470,7 +535,51 @@ class AttemptOverview
             'options' => $options,
             'source' => 'statement',
             'choice_recorded' => ($answer['response'] ?? null) !== null,
+
+            // The list shows the answer given and the answer expected, but not
+            // the options passed over — the content never sent them.
+            'options_partial' => $partial,
         ];
+    }
+
+    /**
+     * An option list built from just the two answers that are known.
+     *
+     * One row when they got it right, two when they did not, and one — the
+     * right answer — when they never picked anything. Which is exactly the
+     * three states the full list renders, so nothing downstream has to care
+     * that this one is shorter.
+     *
+     * @return list<array{text: string, chosen: bool, correct: bool}>
+     */
+    private function fromResponses(array $answer): array
+    {
+        $given = $answer['response'] ?? null;
+        $right = $answer['correct_response'] ?? null;
+        $correct = $answer['correct'] ?? null;
+
+        $rows = [];
+
+        if (is_string($given) && trim($given) !== '') {
+            $rows[] = [
+                'text' => $given,
+                'chosen' => true,
+                'correct' => $correct === true,
+            ];
+        }
+
+        // Only when it differs from what they chose — otherwise a correct
+        // answer would be listed twice, once as theirs and once as the answer.
+        if (is_string($right) && trim($right) !== ''
+            && $this->normalise($right) !== $this->normalise(is_string($given) ? $given : null)) {
+            $rows[] = [
+                'text' => $right,
+                'chosen' => false,
+                'correct' => true,
+            ];
+        }
+
+        return $rows;
     }
 
     /**
