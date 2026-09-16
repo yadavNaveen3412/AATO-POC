@@ -23,4 +23,13 @@ export const ROUTES = {
   FINANCE: "/finance",
 
   WORKFLOWS: "/workflows",
+
+  ZOOM_POC: "/zoom-poc",
+
+  /*
+   * The learner portal — a separate shell, not a page inside the staff one.
+   * Nothing under /learner is reachable from the staff sidebar, and nothing
+   * under the staff shell is mounted inside it.
+   */
+  LEARNER_MEETINGS: "/learner",
 };

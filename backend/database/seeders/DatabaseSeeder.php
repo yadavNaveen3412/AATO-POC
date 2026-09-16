@@ -22,6 +22,7 @@ class DatabaseSeeder extends Seeder
             CourseSeeder::class,
             ExamSeeder::class,
             WorkflowSeeder::class,
+            ZoomHostAccountSeeder::class,
         ]);
     }
 }

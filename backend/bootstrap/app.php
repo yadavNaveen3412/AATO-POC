@@ -32,6 +32,13 @@ return Application::configure(basePath: dirname(__DIR__))
              * unload cannot attach a CSRF token at all.
              */
             'api/scorm/*',
+
+            /*
+             * Zoom posts webhooks from its own infrastructure with no session
+             * and no CSRF token. It authenticates with an HMAC over the raw
+             * body instead — see App\Services\Zoom\ZoomSignature.
+             */
+            'api/zoom-poc/zoom/webhook',
         ]);
         $middleware->alias([
             'permission' => \App\Http\Middleware\PermissionMiddleware::class,
@@ -41,6 +48,10 @@ return Application::configure(basePath: dirname(__DIR__))
             'cmi5.token' => \App\Http\Middleware\Cmi5TokenAuth::class,
             'cmi5.trace' => \App\Http\Middleware\Cmi5Trace::class,
             'scorm.token' => \App\Http\Middleware\ScormTokenAuth::class,
+
+            // Role, not capability — see the middlewares' own docblocks.
+            'learner' => \App\Http\Middleware\EnsureLearner::class,
+            'staff' => \App\Http\Middleware\EnsureStaff::class,
         ]);
     })
     ->withExceptions(function (Exceptions $exceptions): void {

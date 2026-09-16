@@ -39,7 +39,15 @@ export function AuthProvider({ children }) {
     const { user: loggedInUser } = await AuthService.login(credentials)
     // Fetch full user object (with permissions) after login
     const fullUser = await AuthService.me()
-    setUser(fullUser ?? loggedInUser)
+    const signedIn = fullUser ?? loggedInUser
+    setUser(signedIn)
+
+    /*
+     * Returned as well as stored, because the caller needs it IMMEDIATELY to
+     * decide which shell to land in — and the state set above is not readable
+     * until the next render, by which time the navigate has already happened.
+     */
+    return signedIn
   }, [])
 
   // ── Logout ─────────────────────────────────────────────────────────────

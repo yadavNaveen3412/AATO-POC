@@ -8,6 +8,8 @@ use App\Http\Controllers\CourseController;
 use App\Http\Controllers\ExamController;
 use App\Http\Controllers\ScormRuntimeController;
 use App\Http\Controllers\SlackOAuthController;
+use App\Http\Controllers\LearnerMeetingController;
+use App\Http\Controllers\ZoomPocController;
 use App\Services\PermissionResolverService;
 use Illuminate\Support\Facades\Route;
 
@@ -233,6 +235,108 @@ Route::middleware(['auth:sanctum', 'audit.user'])->group(function () {
         ->middleware('permission:content,approve');
 
 });
+
+/*
+|--------------------------------------------------------------------------
+| Zoom host pool — POC
+|--------------------------------------------------------------------------
+|
+| The claim: an instructor who holds no Zoom licence starts and hosts a class
+| on a pool account they do not own and never sign into, and a learner joins
+| it through AATO.
+|
+| ⚠️ GATED ON `staff`, NOT ON auth ALONE. Without it a signed-in learner could
+| POST a new class to the scheduling endpoint — the learner portal has no button
+| for it, but a missing button is not an authorisation rule.
+|
+| Within the group, WHO MAY START A CLASS is narrower still and is not a role at
+| all: only the instructor the class is assigned to, enforced in startTicket()
+| and again when the ticket is redeemed. An administrator can schedule a class
+| onto any instructor and still cannot host it.
+*/
+Route::middleware(['auth:sanctum', 'audit.user', 'staff'])->prefix('zoom-poc')->group(function () {
+
+    // ?scope=upcoming|live|past — one register under a filter, never three lists.
+    Route::get('/meetings', [ZoomPocController::class, 'index']);
+
+    // Who a class can be assigned to. Holding the instructor role is the whole
+    // qualification — owning a Zoom licence is not, which is the point.
+    Route::get('/instructors', [ZoomPocController::class, 'instructors']);
+
+    // Allocates a pool account and creates the meeting at Zoom, now — not at
+    // start time. A bad scope or a Zoom outage surfaces here, hours before it
+    // would have surfaced in front of waiting learners.
+    Route::post('/meetings', [ZoomPocController::class, 'store']);
+
+    // Instructor only. Returns an AATO URL, never a Zoom one.
+    Route::post('/meetings/{meeting}/start-ticket', [ZoomPocController::class, 'startTicket']);
+
+});
+
+/*
+|--------------------------------------------------------------------------
+| The learner's own timetable
+|--------------------------------------------------------------------------
+|
+| A DIFFERENT APPLICATION, not a filtered view of the one above. A learner
+| signing in lands in a portal with no sidebar, no staff screens and no route
+| into them — the staff pages are not hidden from them by permission checks,
+| they are simply not part of what this person is using.
+|
+| GATED BY ROLE, NOT BY CAPABILITY. Attending the class you are on is not a
+| privilege an administrator grants, so there is no permission to check; see
+| App\Http\Middleware\EnsureLearner for the full argument.
+|
+| ⚠️ NO STAFF ROUTES HERE, AND NO SHARED PRESENTER WITH THE GROUP ABOVE. The
+| staff view answers which licence a class runs on and what its Zoom meeting
+| number is; a learner is answered with a title, a time and a door. Two
+| presenters that never knew about each other cannot leak into each other.
+*/
+Route::middleware(['auth:sanctum', 'audit.user', 'learner'])->prefix('zoom-poc/me')->group(function () {
+
+    Route::get('/meetings', [LearnerMeetingController::class, 'index']);
+
+    Route::get('/meetings/{meeting}/join', [LearnerMeetingController::class, 'join']);
+});
+
+/*
+| The hand-off. Burns the ticket, mints a ZAK for the POOL account, and 302s
+| into Zoom — so the credential never touches the React app.
+|
+| Opened in a NEW TAB by the frontend, deliberately: AATO stays open behind it,
+| which makes a failed hand-off a tab switch rather than a renavigation, and
+| leaves the try-again button one click away.
+|
+| ⚠️ OUTSIDE auth:sanctum, AND THAT IS NOT AN OVERSIGHT — IT IS FORCED BY THIS
+| APP'S AUTH MODEL. The POC authenticates with a Sanctum personal access token
+| held in localStorage and attached by an axios interceptor; it establishes no
+| session cookie. A new tab carries no interceptor, so an authenticated route
+| here would 401 every hand-off and bounce the instructor to the login page.
+|
+| Fetching this over XHR instead would authenticate fine and defeat the entire
+| point: the ZAK would land in the React app's memory and network log, which is
+| exactly what the redirect exists to prevent.
+|
+| So the TICKET is the credential, and it is built to carry that weight: 64
+| random characters, single use (pulled from the cache, so a replay gets 410),
+| two-minute life, and bound to the user who minted it — the meeting's
+| instructor, re-checked in the handler. Port this to staff/, which is
+| cookie-session based, and the route goes back inside the auth group with the
+| ticket demoted to the extra factor it was meant to be.
+*/
+Route::get('/zoom-poc/start/{ticket}', [ZoomPocController::class, 'start']);
+
+/*
+| Zoom's events. Outside the auth group because Zoom holds no session and
+| cannot be issued one — the HMAC signature IS the authentication here.
+|
+| ⚠️ IF YOU EVER RATE-LIMIT THIS, USE A NAMED LIMITER, NOT throttle:60,1. A
+| numeric throttle keys on domain + IP with the ROUTE left out of the key, so
+| every unauthenticated numeric-throttled route on the host shares one counter
+| — and a burst of Zoom events would start 429-ing the login endpoint for
+| everybody.
+*/
+Route::post('/zoom-poc/zoom/webhook', [ZoomPocController::class, 'webhook']);
 
 Route::get('/slack/callback', [SlackOAuthController::class, 'callback']);
 

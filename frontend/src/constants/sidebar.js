@@ -97,4 +97,18 @@ export const SIDEBAR_TOP_ITEMS = [
     path: ROUTES.DASHBOARD,
     icon: "LayoutDashboard",
   },
+
+  /*
+   * Always visible, with no permission behind it, because the demo shows one
+   * screen playing both roles — instructor and learner — and gating it would
+   * turn a single-page walkthrough into two logins.
+   *
+   * A real module would sit under a capability like the rest.
+   */
+  {
+    id: "zoom-poc",
+    label: "Digital Classrooms",
+    path: ROUTES.ZOOM_POC,
+    icon: "Video",
+  },
 ];

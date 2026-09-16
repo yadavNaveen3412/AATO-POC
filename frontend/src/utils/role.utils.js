@@ -141,3 +141,48 @@ export function mergeRolePermissions(roles) {
   });
   return Array.from(set);
 }
+
+/* ── Which application does this person belong in? ──────────────────────── */
+
+/**
+ * Role keys that mean "learner".
+ *
+ * ⚠️ THE SAME PAIR THE BACKEND HOLDS, in App\Http\Middleware\EnsureLearner.
+ * That duplication crosses a language boundary and cannot be avoided; keeping
+ * both lists to two literals with a pointer at each other is the best available.
+ *
+ * Only `learner` is seeded. `student` is a defensive alias — role keys are free
+ * text, and an AATO renaming the role should not silently lock its learners out.
+ */
+export const LEARNER_ROLES = ["learner", "student"];
+
+/** Does this user hold a learner role? */
+export function isLearner(user) {
+  return Boolean(
+    user?.roles?.some((role) => LEARNER_ROLES.includes(String(role.key).toLowerCase())),
+  );
+}
+
+/**
+ * Does this user belong in the STAFF shell?
+ *
+ * ⚠️ NOT THE INVERSE OF isLearner(), and the asymmetry is deliberate. Someone
+ * can hold both — an instructor enrolled on a course is genuinely a learner too
+ * — and a user who is both lands in the STAFF shell, because the learner portal
+ * has no route back out of it. Treating "is a learner" as disqualifying would
+ * strand them.
+ *
+ * ⚠️ NOT A STAFF WHITELIST EITHER. A list of staff role keys only ever grows,
+ * and every newly seeded role would silently misroute to the learner portal
+ * until somebody remembered to add it. Anything that is not a learner role is
+ * staff.
+ *
+ * A user with no roles at all counts as staff.
+ */
+export function isStaff(user) {
+  if (!user) return false;
+  if (!user.roles?.length) return true;
+  return user.roles.some(
+    (role) => !LEARNER_ROLES.includes(String(role.key).toLowerCase()),
+  );
+}

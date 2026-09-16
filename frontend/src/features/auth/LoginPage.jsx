@@ -11,6 +11,7 @@ import {
 import { ShieldCheck, AlertCircle } from "lucide-react";
 import { useAuth } from "../../hooks/useAuth";
 import { ROUTES } from "../../constants/routes";
+import { isStaff } from "../../utils/role.utils";
 
 export default function LoginPage() {
   const { login } = useAuth();
@@ -35,8 +36,15 @@ export default function LoginPage() {
 
     setLoading(true);
     try {
-      await login({ email, password });
-      navigate(from, { replace: true });
+      const signedIn = await login({ email, password });
+
+      /*
+       * Staff and learners use different applications, so sign-in has to choose
+       * one. `from` is only honoured for staff: a learner who was bounced off a
+       * staff URL would otherwise be sent straight back to it, and ping-pong
+       * between the login page and ProtectedRoute's redirect.
+       */
+      navigate(isStaff(signedIn) ? from : ROUTES.LEARNER_MEETINGS, { replace: true });
     } catch (err) {
       setError(err.message || "Invalid credentials. Please try again.");
     } finally {

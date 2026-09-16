@@ -448,3 +448,16 @@ body {
   color: var(--text-secondary);
   max-width: 420px;
 }
+
+/*
+ * The "Live now" dot.
+ *
+ * Paired with a text label, never carrying the meaning alone — colour and
+ * motion are both lost to a projector, a colour-vision difference, or a printed
+ * screenshot, and "is this class running" is exactly the question somebody is
+ * scanning the list to answer.
+ */
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50%      { opacity: 0.35; }
+}

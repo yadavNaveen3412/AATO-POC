@@ -2,8 +2,10 @@ import { lazy, Suspense } from 'react'
 import { Routes, Route, Navigate } from 'react-router-dom'
 import { Center, Loader } from '@mantine/core'
 import { ProtectedRoute } from './ProtectedRoute'
+import { LearnerRoute } from './LearnerRoute'
 import { GuestRoute } from './GuestRoute'
 import { AppLayout } from '../layouts/AppLayout'
+import { LearnerLayout } from '../layouts/LearnerLayout'
 import { ROUTES } from '../constants/routes'
 
 // ── Lazy-loaded pages ──────────────────────────────────────────────────
@@ -20,6 +22,8 @@ const ContentPage          = lazy(() => import('../features/content/ContentPage'
 const ExamsPage            = lazy(() => import('../features/exams/ExamsPage'))
 const FinancePage          = lazy(() => import('../features/finance/FinancePage'))
 const WorkflowsPage        = lazy(() => import('../features/workflows/WorkflowsPage'))
+const ZoomPocPage          = lazy(() => import('../features/zoom-poc/ZoomPocPage'))
+const LearnerMeetingsPage  = lazy(() => import('../features/zoom-poc/LearnerMeetingsPage'))
 
 // ── Fallback spinner shown during lazy-load ────────────────────────────
 function PageLoader() {
@@ -41,6 +45,17 @@ export function AppRouter() {
           <Route path={ROUTES.LOGIN} element={<LoginPage />} />
         </Route>
 
+        {/* ── The learner portal ────────────────────────────────────────
+            A separate shell with its own guard and its own layout. Deliberately
+            NOT nested inside the staff tree: a staff page added later and left
+            ungated is still unreachable from here, because it is not mounted in
+            this branch at all. */}
+        <Route element={<LearnerRoute />}>
+          <Route element={<LearnerLayout />}>
+            <Route path={ROUTES.LEARNER_MEETINGS} element={<LearnerMeetingsPage />} />
+          </Route>
+        </Route>
+
         {/* ── Protected routes (redirect to login if not authenticated) ── */}
         <Route element={<ProtectedRoute />}>
           <Route element={<AppLayout />}>
@@ -54,6 +69,7 @@ export function AppRouter() {
             <Route path={ROUTES.EXAMS}             element={<ExamsPage />} />
             <Route path={ROUTES.FINANCE}           element={<FinancePage />} />
             <Route path={ROUTES.WORKFLOWS}         element={<WorkflowsPage />} />
+            <Route path={ROUTES.ZOOM_POC}          element={<ZoomPocPage />} />
 
             {/* Catch-all → dashboard */}
             <Route path="*" element={<Navigate to={ROUTES.DASHBOARD} replace />} />

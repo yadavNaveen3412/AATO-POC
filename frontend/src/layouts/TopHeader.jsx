@@ -21,6 +21,7 @@ const PAGE_TITLES = {
   [ROUTES.EXAMS]: "Exams",
   [ROUTES.FINANCE]: "Finance",
   [ROUTES.WORKFLOWS]: "Workflows",
+  [ROUTES.ZOOM_POC]: "Digital Classrooms",
 };
 
 function getPageTitle(pathname) {

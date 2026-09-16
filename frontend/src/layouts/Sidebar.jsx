@@ -10,6 +10,7 @@ import {
   GitBranch,
   Lock,
   Layers,
+  Video,
 } from "lucide-react";
 import { SidebarPermissionFilter } from "./SidebarPermissionFilter";
 import { useAuth } from "../hooks/useAuth";
@@ -27,6 +28,7 @@ const ICON_MAP = {
   GitBranch,
   Lock,
   Layers,
+  Video,
 };
 
 function NavIcon({ name, size = 16 }) {

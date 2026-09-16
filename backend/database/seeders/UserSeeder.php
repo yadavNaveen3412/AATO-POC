@@ -7,23 +7,19 @@ use App\Models\User;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\Hash;
 
+/**
+ * The demo cast.
+ *
+ * ⚠️ IDEMPOTENT ON PURPOSE — firstOrCreate and syncWithoutDetaching rather than
+ * create and attach. Seeders get re-run against databases that already have
+ * rows, and the create/attach pair turns that into a duplicate-key crash
+ * partway through DatabaseSeeder, leaving the run half-applied.
+ */
 class UserSeeder extends Seeder
 {
-    /**
-     * Run the database seeds.
-     */
     public function run(): void
     {
-        $admin = User::create([
-            'name' => 'Admin User',
-            'email' => 'admin@test.com',
-            'password' => Hash::make('123456789'),
-        ]);
-
-        // Assign Instructor role
-        $adminRole = Role::where('key', 'admin')->first();
-
-        $admin->roles()->attach($adminRole->id);
+        $this->make('Admin User', 'admin@test.com', 'admin');
 
         /*
         | Two more, because content approval needs two people.
@@ -32,21 +28,33 @@ class UserSeeder extends Seeder
         | approved by whoever uploaded it, so a single account (admin included)
         | cannot walk the flow on its own.
         */
+        $this->make('Instructor User', 'instructor@test.com', 'instructor');
+        $this->make('Examiner User', 'examiner@test.com', 'examiner');
 
-        $instructor = User::create([
-            'name' => 'Instructor User',
-            'email' => 'instructor@test.com',
-            'password' => Hash::make('123456789'),
-        ]);
+        /*
+        | The learner, who sees a different application entirely.
+        |
+        | Signing in as this account lands in the learner portal — a list of
+        | classes and a Join button, with no sidebar and no route into the staff
+        | shell. That separation is the point: the staff screens are not hidden
+        | from them by permission checks, they are simply not part of the
+        | application this person is using.
+        */
+        $this->make('Learner User', 'learner@test.com', 'learner');
+    }
 
-        $instructor->roles()->attach(Role::where('key', 'instructor')->first()->id);
+    /** A user with one role, created if absent and left alone if present. */
+    protected function make(string $name, string $email, string $roleKey): void
+    {
+        $user = User::firstOrCreate(
+            ['email' => $email],
+            ['name' => $name, 'password' => Hash::make('123456789')],
+        );
 
-        $examiner = User::create([
-            'name' => 'Examiner User',
-            'email' => 'examiner@test.com',
-            'password' => Hash::make('123456789'),
-        ]);
+        $role = Role::where('key', $roleKey)->first();
 
-        $examiner->roles()->attach(Role::where('key', 'examiner')->first()->id);
+        if ($role) {
+            $user->roles()->syncWithoutDetaching([$role->id]);
+        }
     }
 }
